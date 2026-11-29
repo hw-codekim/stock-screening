@@ -1,10 +1,10 @@
-// 사모수급 페이지 - data/pe_flow.json (collector/export_pe_flow.py)
+// 사모·투신·연기금·외국인수급 공통 - <body data-flow="data/xxx_flow.json"> (collector/export_pe_flow.py)
 let pfData = null;
 
 async function pfLoad() {
     const body = document.getElementById("pf-body");
     try {
-        const res = await fetch("data/pe_flow.json");
+        const res = await fetch(document.body.dataset.flow || "data/pe_flow.json");
         pfData = await res.json();
     } catch (e) {
         body.innerHTML = '<p class="placeholder">데이터를 불러오지 못했습니다.</p>';
@@ -37,32 +37,33 @@ function pfShow(key) {
     const body = document.getElementById("pf-body");
     if (key.startsWith("d")) {
         const d = pfData.daily[+key.slice(1)];
-        title.textContent = `${d.date} 사모 순매수 ÷ 시총 상위 ${d.items.length} (대상 ${pfData.universe}종목)`;
+        title.textContent = `${d.date} ${pfData.investor || "사모"} 순매수 ÷ 시총 상위 ${d.items.length} (대상 ${pfData.universe}종목)`;
         body.innerHTML = pfTable(d.items, false);
     } else {
         const s = pfData[key];
-        title.textContent = `${s.from} ~ ${s.to} 사모 누적 순매수 ÷ 시총 상위 ${s.items.length} (대상 ${pfData.universe}종목)`;
+        title.textContent = `${s.from} ~ ${s.to} ${pfData.investor || "사모"} 누적 순매수 ÷ 시총 상위 ${s.items.length} (대상 ${pfData.universe}종목)`;
         body.innerHTML = pfTable(s.items, true);
     }
 }
 
 function pfTable(items, cum) {
     if (!items.length) return '<p class="placeholder">데이터가 없습니다.</p>';
+    const oth = pfData.others || ["외국인", "기관계"];
     const head = `<tr><th class="l">#</th><th class="l">종목</th><th class="c">시장</th><th class="c">업종</th>
-        <th>시총(억)</th><th>사모 순매수(억)</th><th>순매수/시총</th><th>${cum ? "기간 등락" : "등락"}</th>
-        ${cum ? "<th>순매수일</th><th>상위일</th>" : ""}<th>외국인(억)</th><th>기관계(억)</th></tr>`;
+        <th>시총(억)</th><th>${pfData.investor || "사모"} 순매수(억)</th><th>순매수/시총</th><th>${cum ? "기간 등락" : "등락"}</th>
+        ${cum ? "<th>순매수일</th><th>상위일</th>" : ""}<th>${oth[0]}(억)</th><th>${oth[1]}(억)</th></tr>`;
     const rows = items.map((it, i) => `<tr>
         <td class="l rank">${i + 1}</td>
         <td class="l name">${it.name}<span class="pf-code">${it.code}</span></td>
         <td class="c">${it.market === "KOSPI" ? "코스피" : it.market === "KOSDAQ" ? "코스닥" : it.market}</td>
         <td class="c">${it.sector}</td>
         <td>${it.mktcap.toLocaleString()}</td>
-        ${pfAmt(it.pe)}
+        ${pfAmt(it.amt ?? it.pe)}
         <td class="ratio">${it.ratio.toFixed(2)}%</td>
         ${pfPct(cum ? it.ret : it.chg)}
         ${cum ? `<td>${it.buy_days}/${it.n_days}</td><td class="${it.top_days >= 3 ? "hot" : ""}">${it.top_days || "-"}</td>` : ""}
-        ${pfAmt(it.frgn)}
-        ${pfAmt(it.orgn)}
+        ${pfAmt(it.o1 ?? it.frgn)}
+        ${pfAmt(it.o2 ?? it.orgn)}
     </tr>`).join("");
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
