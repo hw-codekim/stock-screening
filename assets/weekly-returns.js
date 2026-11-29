@@ -78,7 +78,48 @@ async function wrLoad() {
                 </table>
             </div>
         </div>`
-    ).join("");
+    ).join("") + wrMidAvgHtml(items, weekHead);
+}
+
+// 중분류별 주간 평균 등락률 (2026-11-29 사용자 요청) - 페이지 맨 아래.
+// 같은 대분류·중분류 종목들의 단순 평균(값이 없는 종목은 그 주에서 제외), 순서는 위 표와 같은 대분류→중분류 시총 순
+function wrMidAvgHtml(items, weekHead) {
+    const groups = [];
+    const byKey = {};
+    for (const it of items) {
+        const key = it.sector_large + "|" + it.sector_mid;
+        if (!byKey[key]) {
+            byKey[key] = { large: it.sector_large, mid: it.sector_mid, items: [] };
+            groups.push(byKey[key]);
+        }
+        byKey[key].items.push(it);
+    }
+    const avg = vals => {
+        const v = vals.filter(x => x !== null && x !== undefined);
+        return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    };
+    const nWeeks = items[0].rets.length;
+    return `
+        <div class="wr-section">
+            <div class="wr-section-title">중분류별 주간 평균 등락률<span class="wr-section-count">${groups.length}개 중분류</span></div>
+            <div class="wr-table-wrap">
+                <table class="wr-table">
+                    <thead><tr>
+                        <th>대분류</th><th>중분류</th><th>종목 수</th><th>YTD</th>${weekHead}
+                    </tr></thead>
+                    <tbody>
+                        ${groups.map(g => `
+                        <tr>
+                            <td>${g.large}</td>
+                            <td>${g.mid}</td>
+                            <td>${g.items.length}</td>
+                            ${wrCell(avg(g.items.map(it => it.ytd)))}
+                            ${Array.from({ length: nWeeks }, (_, i) => wrCell(avg(g.items.map(it => it.rets[i])), true)).join("")}
+                        </tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+        </div>`;
 }
 
 function wrCell(pct, highlight) {
