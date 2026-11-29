@@ -21,6 +21,7 @@
             ["buy-candidates.html", "매수후보"],
             ["canslim.html", "캔슬림"],
             ["weekly-returns.html", "주별등락률"],
+            ["pe-flow.html", "사모수급"],
         ] },
         { name: "지수", pages: [
             ["index-detail.html", "지수분석"],
