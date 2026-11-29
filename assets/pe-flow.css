@@ -20,15 +20,30 @@ table.pf-table th {
 }
 table.pf-table td { text-align: right; padding: 7px 7px; border-bottom: 1px solid #F0F1F3; color: #14151A; }
 table.pf-table tr:last-child td { border-bottom: none; }
-table.pf-table tr:nth-child(even) td { background: #FAFBFD; }
+table.pf-table tr.alt td { background: #FAFBFD; }
 table.pf-table th.l, table.pf-table td.l { text-align: left; }
 table.pf-table th.c, table.pf-table td.c { text-align: center; color: #7a869a; font-size: 0.72rem; }
 table.pf-table td.rank { color: #9AA3AF; width: 28px; }
 table.pf-table td.name { font-weight: 600; position: sticky; left: 0; background: #fff; box-shadow: 1px 0 0 #E5E7EB; }
-table.pf-table tr:nth-child(even) td.name { background: #FAFBFD; }
+table.pf-table tr.alt td.name { background: #FAFBFD; }
 table.pf-table td.name .pf-code { color: #999; font-weight: 400; font-size: 0.7rem; margin-left: 4px; }
 table.pf-table td.ratio { font-weight: 700; color: #14315C; }
 table.pf-table td.up { color: #B4342A; }
 table.pf-table td.down { color: #2E5FA3; }
 table.pf-table td.na { color: #C5C9D0; }
 table.pf-table td.hot { background: #FFF4D6 !important; }
+
+/* 종목 클릭 → 최근 5일 펼침 */
+table.pf-table tr.pf-row { cursor: pointer; }
+table.pf-table tr.pf-row:hover td { background: #F2F6FC; }
+table.pf-table tr.pf-row.open td { background: #EAF1FB; }
+table.pf-table .pf-tog { display: inline-block; width: 12px; color: #9AA3AF; font-size: 0.7rem; transition: transform .15s; }
+table.pf-table tr.open .pf-tog { transform: rotate(90deg); color: #14315C; }
+table.pf-table tr.pf-detail > td { background: #F7F9FC !important; padding: 6px 10px 10px 40px; text-align: left; }
+table.pf-hist { border-collapse: collapse; font-size: 0.76rem; background: #fff; border: 1px solid #E1E6EE; }
+table.pf-hist th { text-align: right; font-weight: 600; font-size: 0.7rem; color: #6B7280; padding: 5px 10px; border-bottom: 1px solid #D7E0EC; background: #FAFBFD; }
+table.pf-hist td { text-align: right; padding: 4px 10px; border-bottom: 1px solid #F0F1F3; }
+table.pf-hist th.l, table.pf-hist td.l { text-align: left; }
+table.pf-hist td.ratio { font-weight: 700; color: #14315C; }
+table.pf-hist td.up { color: #B4342A; } table.pf-hist td.down { color: #2E5FA3; } table.pf-hist td.na { color: #C5C9D0; }
+@media (prefers-reduced-motion: reduce) { table.pf-table .pf-tog { transition: none; } }

@@ -52,9 +52,10 @@ function pfTable(items, cum) {
     const head = `<tr><th class="l">#</th><th class="l">종목</th><th class="c">시장</th><th class="c">업종</th>
         <th>시총(억)</th><th>${pfData.investor || "사모"} 순매수(억)</th><th>순매수/시총</th><th>${cum ? "기간 등락" : "등락"}</th>
         ${cum ? "<th>순매수일</th><th>상위일</th>" : ""}<th>${oth[0]}(억)</th><th>${oth[1]}(억)</th></tr>`;
-    const rows = items.map((it, i) => `<tr>
+    const ncol = cum ? 12 : 10;
+    const rows = items.map((it, i) => `<tr class="pf-row${i % 2 ? " alt" : ""}" data-i="${i}">
         <td class="l rank">${i + 1}</td>
-        <td class="l name">${it.name}<span class="pf-code">${it.code}</span></td>
+        <td class="l name"><span class="pf-tog">▸</span>${it.name}<span class="pf-code">${it.code}</span></td>
         <td class="c">${it.market === "KOSPI" ? "코스피" : it.market === "KOSDAQ" ? "코스닥" : it.market}</td>
         <td class="c">${it.sector}</td>
         <td>${it.mktcap.toLocaleString()}</td>
@@ -64,9 +65,30 @@ function pfTable(items, cum) {
         ${cum ? `<td>${it.buy_days}/${it.n_days}</td><td class="${it.top_days >= 3 ? "hot" : ""}">${it.top_days || "-"}</td>` : ""}
         ${pfAmt(it.o1 ?? it.frgn)}
         ${pfAmt(it.o2 ?? it.orgn)}
-    </tr>`).join("");
+    </tr>
+    <tr class="pf-detail" hidden><td colspan="${ncol}">${pfHist(it.h, oth)}</td></tr>`).join("");
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
+
+// 종목 클릭 → 최근 5거래일 수급 펼침 (같은 열 구성)
+function pfHist(h, oth) {
+    if (!h || !h.length) return '<p class="placeholder">최근 5일 데이터가 없습니다.</p>';
+    const inv = pfData.investor || "사모";
+    const body = h.map(r => `<tr><td class="l">${pfDay(r[0])}</td>${pfAmt(r[1])}
+        ${r[2] === null ? '<td class="na">-</td>' : `<td class="ratio">${r[2].toFixed(2)}%</td>`}
+        ${pfPct(r[3])}${pfAmt(r[4])}${pfAmt(r[5])}</tr>`).join("");
+    return `<table class="pf-hist"><thead><tr><th class="l">일자</th><th>${inv} 순매수(억)</th><th>순매수/시총</th><th>등락</th>
+        <th>${oth[0]}(억)</th><th>${oth[1]}(억)</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+document.addEventListener("click", e => {
+    const tr = e.target.closest("tr.pf-row");
+    if (!tr) return;
+    const det = tr.nextElementSibling;
+    if (!det || !det.classList.contains("pf-detail")) return;
+    det.hidden = !det.hidden;
+    tr.classList.toggle("open", !det.hidden);
+});
 
 function pfAmt(v) {
     if (v === null || v === undefined) return '<td class="na">-</td>';
