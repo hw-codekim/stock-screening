@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수출입</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/trade.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>수출입</h1>
+            <div class="sub">품목별 월간 수출 — 전년 동월 대비(YoY) 히트맵, 품목을 누르면 수출액·물량·단가·국가별 추이</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=10"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tr-summary" id="tr-summary"></div>
+
+    <div class="tr-controls">
+        <div class="tr-cats" id="tr-cats"></div>
+        <div class="tr-right">
+            <input type="search" id="tr-search" placeholder="품목·HS코드 검색">
+            <select id="tr-sort">
+                <option value="yoy">최근 월 YoY 높은 순</option>
+                <option value="accel">YoY 개선폭 (3개월 전 대비)</option>
+                <option value="cumyoy">12개월 누적 YoY 높은 순</option>
+                <option value="pyoy">단가 YoY 높은 순</option>
+                <option value="v">최근 월 수출액 큰 순</option>
+                <option value="cat">분야 순</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="tr-legend" id="tr-legend"></div>
+    <div id="tr-board"><p class="placeholder">불러오는 중...</p></div>
+
+    <div class="site-footer">
+        데이터: 관세청 수출입무역통계(TRASS) 품목별 수출 — 머니레시피(moneyrecipe.blog) 집계값. 수출액은 백만 달러(M$),
+        YoY는 전년 같은 달 대비, 12개월 누적은 최근 12개월 합. 단가 = 수출액 ÷ 중량(kg). 당월 칸에 '1~N일'이 붙으면 10일·20일 속보 기준 집계라 월말에 바뀝니다.
+        관세청 발표(매월 1·11·21일) 뒤 갱신됩니다. <span id="tr-generated-at"></span>
+    </div>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/trade.js?v=1"></script>
+</body>
+</html>

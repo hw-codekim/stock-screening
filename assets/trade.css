@@ -1,0 +1,68 @@
+/* 수출입 (trade.html) */
+.tr-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tr-kpi { background: #fff; border: 1px solid #D7E0EC; border-radius: 4px; padding: 10px 12px; }
+.tr-kpi .k { font-size: 0.72rem; color: #6B7280; }
+.tr-kpi .v { font-size: 1.15rem; font-weight: 700; color: #14151A; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tr-kpi .s { font-size: 0.72rem; color: #6B7280; margin-top: 2px; }
+
+.tr-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.tr-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+.tr-cats button {
+    font: inherit; font-size: 0.8rem; font-weight: 600; color: #4B5563; background: #fff;
+    border: 1px solid #D7E0EC; border-radius: 14px; padding: 4px 11px; cursor: pointer;
+}
+.tr-cats button:hover { border-color: #5B9BFF; color: #14315C; }
+.tr-cats button.on { background: #14315C; border-color: #14315C; color: #fff; }
+.tr-cats button .n { font-weight: 400; opacity: 0.7; margin-left: 3px; }
+.tr-right { display: flex; gap: 6px; }
+.tr-right input, .tr-right select {
+    font: inherit; font-size: 0.8rem; border: 1px solid #D7E0EC; border-radius: 4px; padding: 5px 8px; background: #fff;
+}
+.tr-right input { width: 150px; }
+
+.tr-legend { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #6B7280; margin: 6px 0 8px; }
+.tr-legend .bar { display: flex; height: 10px; border-radius: 2px; overflow: hidden; }
+.tr-legend .bar span { width: 22px; }
+
+.tr-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #D7E0EC; border-radius: 3px; background: #fff; }
+table.tr-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tr-table th {
+    font-weight: 600; font-size: 0.7rem; color: #6B7280; padding: 7px 6px; text-align: right;
+    border-bottom: 2px solid #14151A; background: #FAFBFD; position: sticky; top: 0;
+}
+table.tr-table th.l, table.tr-table td.l { text-align: left; }
+table.tr-table th.m { text-align: center; padding: 7px 2px; }
+table.tr-table td { padding: 0 6px; height: 30px; text-align: right; border-bottom: 1px solid #EEF2F7; color: #14151A; }
+table.tr-table tr.tr-row { cursor: pointer; }
+table.tr-table tr.tr-row:hover td { background-color: #F5F8FC; }
+table.tr-table tr.tr-row.open td { background-color: #EEF4FC; }
+table.tr-table td.name { font-weight: 600; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+table.tr-table td.name .tog { display: inline-block; width: 12px; color: #9CA3AF; font-size: 0.7rem; }
+table.tr-table tr.open td.name .tog { transform: rotate(90deg); }
+table.tr-table td.cat { color: #6B7280; font-size: 0.72rem; }
+table.tr-table td.up { color: #B4342A; }
+table.tr-table td.down { color: #2E5FA3; }
+/* YoY 히트맵 칸: 칸 사이 2px 흰 간격 */
+table.tr-table td.h { padding: 0; width: 46px; min-width: 46px; text-align: center; font-size: 0.7rem; border-bottom: 0; }
+table.tr-table td.h div { margin: 1px; height: 26px; line-height: 26px; border-radius: 3px; }
+table.tr-table td.h.part div { outline: 1px dashed #6B7280; outline-offset: -2px; }
+table.tr-table td.spark { padding: 0 4px; }
+
+tr.tr-detail td { background: #FAFBFD; padding: 12px 12px 16px; white-space: normal; height: auto; }
+.tr-d-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 8px; }
+.tr-d-head .t { font-size: 0.95rem; font-weight: 700; color: #14151A; }
+.tr-d-head .hs { font-size: 0.75rem; color: #6B7280; }
+.tr-d-kpis { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.78rem; color: #4B5563; }
+.tr-d-kpis b { color: #14151A; font-variant-numeric: tabular-nums; }
+.tr-d-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tr-d-card { background: #fff; border: 1px solid #E1E9F3; border-radius: 4px; padding: 8px 8px 2px; }
+.tr-d-card h4 { margin: 0 0 2px 4px; font-size: 0.78rem; color: #14151A; }
+.tr-d-card .sub { margin: 0 0 0 4px; font-size: 0.7rem; color: #6B7280; }
+.tr-d-chart { height: 240px; }
+
+@media (max-width: 900px) {
+    .tr-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tr-d-grid { grid-template-columns: 1fr; }
+    .tr-right { width: 100%; }
+    .tr-right input { flex: 1; }
+}
