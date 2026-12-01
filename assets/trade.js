@@ -98,6 +98,7 @@ function trRender() {
         && (!q || x.name.toLowerCase().includes(q) || (x.hs || "").includes(q)));
     const key = {
         yoy: x => x.yoy, cumyoy: x => x.cumyoy, pyoy: x => x.pyoy, v: x => x.v, accel: x => trAccel(x),
+        trend: x => x.trend_pct,
     }[sort];
     if (key) items.sort((a, b) => (key(b) ?? -1e9) - (key(a) ?? -1e9));
     else items.sort((a, b) => (catOrder[a.cat] ?? 99) - (catOrder[b.cat] ?? 99) || (b.yoy ?? -1e9) - (a.yoy ?? -1e9));
@@ -105,8 +106,8 @@ function trRender() {
     const months = trData.months;
     const head = `<tr><th class="l">품목</th><th class="l">분야</th>
         ${months.map((m, i) => `<th class="m">${i === 0 || m.endsWith("-01") ? trYm(m) : trMon(m)}</th>`).join("")}
-        <th>최근 월 수출액</th><th>12개월 누적</th><th>누적 YoY</th><th>물량 YoY</th><th>단가 YoY</th><th class="l">13개월 수출액</th></tr>`;
-    const ncol = 2 + months.length + 6;
+        <th class="c">추세</th></tr>`;
+    const ncol = 2 + months.length + 1;
     const rows = items.map(x => {
         const cells = x.heat.map((v, i) => {
             const c = trHeatColor(v);
@@ -118,12 +119,7 @@ function trRender() {
             <td class="l name"><span class="tog">▸</span>${x.name}</td>
             <td class="l cat">${catName[x.cat] || x.cat}</td>
             ${cells}
-            <td>${trUsd(x.v)}${x.partial ? `<span style="color:${TR_SUB};font-size:0.68rem;"> 1~${x.tday}일</span>` : ""}</td>
-            <td>${trUsd(x.cum)}</td>
-            <td class="${trCls(x.cumyoy)}">${trPct(x.cumyoy, 1)}</td>
-            <td class="${trCls(x.wyoy)}">${trPct(x.wyoy, 1)}</td>
-            <td class="${trCls(x.pyoy)}">${trPct(x.pyoy, 1)}</td>
-            <td class="spark">${trSpark(x.spark)}</td>
+            ${trTrendCell(x)}
         </tr>
         <tr class="tr-detail" hidden><td colspan="${ncol}"></td></tr>`;
     }).join("");
@@ -132,17 +128,12 @@ function trRender() {
         : '<p class="placeholder">조건에 맞는 품목이 없습니다.</p>';
 }
 
-// 13개월 수출액 미니 막대 (SVG)
-function trSpark(vals) {
-    const w = 78, h = 22, n = vals.length, bw = w / n;
-    const max = Math.max(...vals.filter(v => v != null), 0) || 1;
-    const bars = vals.map((v, i) => {
-        if (v == null) return "";
-        const bh = Math.max(1, v / max * (h - 2));
-        return `<rect x="${(i * bw + 0.5).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${(bw - 1).toFixed(1)}" height="${bh.toFixed(1)}" rx="1"
-            fill="${i === n - 1 ? "#14315C" : "#9DB4D3"}"/>`;
-    }).join("");
-    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${bars}</svg>`;
+// 추세: 12개월 누적 수출액 최근 vs 6개월 전 (±5% 이상 우상향/우하향, 그 사이 횡보) - export_trade_public._trend
+const TR_TREND = { up: ["우상향", "↗", "up"], down: ["우하향", "↘", "down"], flat: ["횡보", "→", "flat"] };
+function trTrendCell(x) {
+    const t = TR_TREND[x.trend];
+    if (!t) return '<td class="c trend">-</td>';
+    return `<td class="c trend ${t[2]}" title="12개월 누적 수출액 6개월 전 대비 ${trPct(x.trend_pct, 1)}"><span>${t[1]} ${t[0]}</span></td>`;
 }
 
 // ── 품목 펼침 상세 ───────────────────────────────
@@ -180,6 +171,7 @@ function trDetail(td, d) {
         </div>
         <div class="tr-d-grid">
             <div class="tr-d-card"><h4>월별 수출액</h4><div class="sub">백만 달러 · 진한 막대 = 최근 월</div><div class="tr-d-chart" data-c="v"></div></div>
+            <div class="tr-d-card"><h4>12개월 누적 수출액</h4><div class="sub">백만 달러 · 최근 12개월 합 (계절성 제거, 추세 판단 기준)</div><div class="tr-d-chart" data-c="cum"></div></div>
             <div class="tr-d-card"><h4>성장 분해: 수출액 = 물량 × 단가</h4><div class="sub">각각의 전년 같은 달 대비 %</div><div class="tr-d-chart" data-c="yoy"></div></div>
             <div class="tr-d-card"><h4>국가별 수출 (최근 12개월 TOP 5)</h4><div class="sub">백만 달러 · 누적 막대</div><div class="tr-d-chart" data-c="cty"></div></div>
         </div>`;
@@ -214,6 +206,19 @@ function trDetail(td, d) {
             })),
             label: { show: true, position: "top", fontSize: 9, color: TR_INK,
                      formatter: p => p.dataIndex === i ? trUsd(p.value) : "" },
+        }],
+    });
+
+    // 1-2) 12개월 누적 수출액 선 (한 계열 - 범례 없음, 끝값 라벨)
+    mk("cum", {
+        tooltip: { trigger: "axis", formatter: p => `${p[0].axisValue}<br>12개월 누적 <b>${trUsd(p[0].value)}</b> · YoY ${trPct(d.cumyoy[p[0].dataIndex], 1)}` },
+        yAxis: { ...yAxis(v => v >= 1000 ? `${v / 1000}B` : v), scale: true },
+        grid: { left: 52, right: 56, top: 30, bottom: 24 },
+        series: [{
+            type: "line", data: d.cum, symbol: "circle", symbolSize: 4, showSymbol: false, connectNulls: true,
+            lineStyle: { color: "#14315C", width: 2 }, itemStyle: { color: "#14315C" },
+            areaStyle: { color: "#14315C", opacity: 0.06 },
+            endLabel: { show: true, formatter: p => trUsd(p.value), color: TR_INK, fontSize: 9 },
         }],
     });
 
