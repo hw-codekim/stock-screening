@@ -278,6 +278,8 @@ function renderSentimentCharts(sentiment) {
         { field: "us10y_yield",      containerId: "sent-us10y_yield",      color: "#2F6B4F", unit: "%" },
         { field: "btc",              containerId: "sent-btc",              color: "#E8871E", unit: "$" },
         { field: "dxy",              containerId: "sent-dxy",              color: "#4A6FA5", unit: "" },
+        // 전년 동일 대비 등락률(%) - 제목 옆 변화는 %가 아니라 전일 대비 %p, 0% 기준선 표시
+        { field: "sox_yoy",          containerId: "sent-sox_yoy",          color: "#1F7A8C", unit: "%", diff: true },
     ];
 
     specs.forEach(spec => {
@@ -296,7 +298,9 @@ function renderSentimentCharts(sentiment) {
         }
 
         let pct = null;
-        if (lastValue != null && prevValue != null && prevValue !== 0) {
+        if (spec.diff) {
+            if (lastValue != null && prevValue != null) pct = lastValue - prevValue;
+        } else if (lastValue != null && prevValue != null && prevValue !== 0) {
             pct = (lastValue - prevValue) / prevValue * 100;
         }
         const signColor = pct == null ? spec.color : (pct >= 0 ? "#B4342A" : "#2E5FA3");
@@ -307,7 +311,7 @@ function renderSentimentCharts(sentiment) {
             let changeHtml = "";
             if (pct != null) {
                 const sign = pct >= 0 ? "+" : "";
-                changeHtml = `, <span style="color:${signColor};">${sign}${pct.toFixed(2)}%</span>`;
+                changeHtml = `, <span style="color:${signColor};">${sign}${pct.toFixed(2)}${spec.diff ? "%p" : "%"}</span>`;
             }
             titleEl.innerHTML = `${baseLabel} <span style="font-weight:400;">(${sentiment.dates[lastIdx]}: <span style="color:${signColor};">${fmtNum(lastValue)}${spec.unit}</span>${changeHtml})</span>`;
         }
@@ -334,6 +338,11 @@ function renderSentimentCharts(sentiment) {
                 smooth: false, symbol: "none", connectNulls: true,
                 lineStyle: { color: spec.color, width: 1.6 },
                 areaStyle: { color: spec.color, opacity: 0.08 },
+                markLine: spec.diff ? {
+                    silent: true, symbol: "none", label: { show: false },
+                    lineStyle: { color: "#999", type: "solid", width: 1 },
+                    data: [{ yAxis: 0 }],
+                } : undefined,
                 markPoint: lastValue == null ? undefined : {
                     symbol: "circle", symbolSize: 6,
                     itemStyle: { color: signColor, borderColor: "#fff", borderWidth: 1 },
