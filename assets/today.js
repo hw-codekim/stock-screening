@@ -277,6 +277,7 @@ function renderSentimentCharts(sentiment) {
         { field: "credit_balance",   containerId: "sent-credit_balance",   color: "#9B59B6", unit: "억원" },
         { field: "us10y_yield",      containerId: "sent-us10y_yield",      color: "#2F6B4F", unit: "%" },
         { field: "btc",              containerId: "sent-btc",              color: "#E8871E", unit: "$" },
+        { field: "dxy",              containerId: "sent-dxy",              color: "#4A6FA5", unit: "" },
     ];
 
     specs.forEach(spec => {
