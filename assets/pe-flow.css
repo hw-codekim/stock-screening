@@ -47,3 +47,19 @@ table.pf-hist th.l, table.pf-hist td.l { text-align: left; }
 table.pf-hist td.ratio { font-weight: 700; color: #14315C; }
 table.pf-hist td.up { color: #B4342A; } table.pf-hist td.down { color: #2E5FA3; } table.pf-hist td.na { color: #C5C9D0; }
 @media (prefers-reduced-motion: reduce) { table.pf-table .pf-tog { transition: none; } }
+
+/* 시장 선택 (전체/코스피/코스닥) */
+.pf-mk { margin-bottom: 8px; }
+.pf-mk button.on { background: #1F7A8C; border-color: #1F7A8C; color: #fff; }
+
+/* 시장수급 (market-flow.html) */
+table.mf-table td, table.mf-table th { padding: 7px 8px; }
+table.mf-table td.mf-sep, table.mf-table th.mf-sep { border-right: 2px solid #D7E0EC; }
+table.mf-table tr.mf-prov td { background: #FFF8E6; }
+table.mf-table tr.mf-prov td[style] { box-shadow: inset 0 0 0 1px #F4E3B5; }
+table.mf-table .mf-tag { font-size: 0.68rem; font-weight: 600; color: #8A5A00; background: #FCEBC0; border-radius: 8px; padding: 1px 6px; margin-left: 4px; }
+table.mf-table tr.mf-sum td { font-weight: 700; border-top: 1px solid #14151A; background: #FAFBFD; }
+.mf-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.mf-chart-head .summary-line { margin: 0; }
+.mf-range { margin-bottom: 0; }
+.mf-chart { height: 380px; background: #fff; border: 1px solid #D7E0EC; border-radius: 3px; margin-top: 8px; }

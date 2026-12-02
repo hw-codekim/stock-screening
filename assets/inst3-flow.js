@@ -1,11 +1,12 @@
 // 기관공통수급 (사모·투신·연기금 모두 순매수) - data/inst3_flow.json (collector/export_pe_flow.py _export_inst3)
-let pfData = null;
+let pfData = null, pfRoot = null, pfMk = "all", pfKey = "d0";
 
 async function pfLoad() {
     const body = document.getElementById("pf-body");
     try {
         const res = await fetch(document.body.dataset.flow || "data/pe_flow.json");
-        pfData = await res.json();
+        pfRoot = await res.json();
+        pfData = pfRoot;
     } catch (e) {
         body.innerHTML = '<p class="placeholder">데이터를 불러오지 못했습니다.</p>';
         return;
@@ -22,7 +23,25 @@ async function pfLoad() {
     tabs.innerHTML = defs.map(t => t.sep ? '<span class="pf-sep"></span>'
         : `<button type="button" data-k="${t.key}">${t.label}</button>`).join("");
     tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => pfShow(b.dataset.k)));
+
+    // 시장 선택 (전체 / 코스피 / 코스닥, 2026-12-02) - 시장별 순위는 data의 "mk"
+    const mkBar = document.createElement("div");
+    mkBar.className = "pf-tabs pf-mk";
+    mkBar.innerHTML = [["all", "전체"], ["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]]
+        .map(([k, l]) => `<button type="button" data-m="${k}"${k === "all" ? ' class="on"' : ""}>${l}</button>`).join("");
+    tabs.parentNode.insertBefore(mkBar, tabs);
+    if (!pfRoot.mk) mkBar.hidden = true;
+    mkBar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        pfMk = b.dataset.m;
+        mkBar.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+        pfData = pfMk === "all" ? pfRoot : Object.assign({}, pfRoot, pfRoot.mk[pfMk]);
+        pfShow(pfKey);
+    }));
     pfShow("d0");
+}
+
+function pfMkName() {
+    return pfMk === "KOSPI" ? "코스피 " : pfMk === "KOSDAQ" ? "코스닥 " : "";
 }
 
 function pfDay(s) {
@@ -32,13 +51,14 @@ function pfDay(s) {
 }
 
 function pfShow(key) {
+    pfKey = key;
     document.querySelectorAll("#pf-tabs button").forEach(b => b.classList.toggle("on", b.dataset.k === key));
     const title = document.getElementById("pf-title");
     const body = document.getElementById("pf-body");
     const cum = !key.startsWith("d");
     const s = cum ? pfData[key] : pfData.daily[+key.slice(1)];
     const when = cum ? `${s.from} ~ ${s.to} 누적` : s.date;
-    title.textContent = `${when} 사모·투신·연기금 모두 순매수 ${s.n_all}종목 중 (합 ÷ 시총) 상위 ${s.items.length} (대상 ${pfData.universe}종목)`;
+    title.textContent = `${when} 사모·투신·연기금 모두 순매수 ${s.n_all}종목 중 (합 ÷ 시총) 상위 ${s.items.length} (${pfMkName()}대상 ${pfData.universe}종목)`;
     body.innerHTML = pfTable(s.items, cum);
 }
 

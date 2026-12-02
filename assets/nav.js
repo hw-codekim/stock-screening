@@ -27,6 +27,7 @@
             ["pension-flow.html", "연기금수급"],
             ["frgn-flow.html", "외국인수급"],
             ["inst3-flow.html", "기관공통수급"],
+            ["market-flow.html", "시장수급"],
         ] },
         { name: "지수", pages: [
             ["index-detail.html", "지수분석"],
