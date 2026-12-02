@@ -64,9 +64,9 @@ function pfTable(items, cum) {
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-// 종목 클릭 → 최근 5거래일 수급 펼침
+// 종목 클릭 → 최근 10거래일 수급 펼침
 function pfHist(h) {
-    if (!h || !h.length) return '<p class="placeholder">최근 5일 데이터가 없습니다.</p>';
+    if (!h || !h.length) return '<p class="placeholder">최근 데이터가 없습니다.</p>';
     const body = h.map(r => `<tr><td class="l">${pfDay(r[0])}</td>${pfAmt(r[1])}${pfAmt(r[2])}${pfAmt(r[3])}
         ${r[4] === null ? '<td class="na">-</td>' : `<td class="ratio">${r[4].toFixed(2)}%</td>`}
         ${pfPct(r[5])}${pfAmt(r[6])}</tr>`).join("");

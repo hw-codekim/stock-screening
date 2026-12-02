@@ -70,9 +70,9 @@ function pfTable(items, cum) {
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-// 종목 클릭 → 최근 5거래일 수급 펼침 (같은 열 구성)
+// 종목 클릭 → 최근 10거래일 수급 펼침 (같은 열 구성)
 function pfHist(h, oth) {
-    if (!h || !h.length) return '<p class="placeholder">최근 5일 데이터가 없습니다.</p>';
+    if (!h || !h.length) return '<p class="placeholder">최근 데이터가 없습니다.</p>';
     const inv = pfData.investor || "사모";
     const body = h.map(r => `<tr><td class="l">${pfDay(r[0])}</td>${pfAmt(r[1])}
         ${r[2] === null ? '<td class="na">-</td>' : `<td class="ratio">${r[2].toFixed(2)}%</td>`}
