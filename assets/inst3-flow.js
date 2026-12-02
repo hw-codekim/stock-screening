@@ -80,7 +80,7 @@ function pfTable(items, cum) {
         ${cum ? `<td class="${it.all_days >= Math.ceil(it.n_days / 2) ? "hot" : ""}">${it.all_days}/${it.n_days}</td>` : ""}
         ${pfAmt(it.frgn)}
     </tr>
-    <tr class="pf-detail" hidden><td colspan="${ncol}">${pfHist(it.h)}</td></tr>`).join("");
+    <tr class="pf-detail" hidden><td colspan="${ncol}"><div class="pf-det-wrap">${pfHist(it.h)}${oscSlot(it.code)}</div></td></tr>`).join("");
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 

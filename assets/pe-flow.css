@@ -63,3 +63,14 @@ table.mf-table tr.mf-sum td { font-weight: 700; border-top: 1px solid #14151A; b
 .mf-chart-head .summary-line { margin: 0; }
 .mf-range { margin-bottom: 0; }
 .mf-chart { height: 380px; background: #fff; border: 1px solid #D7E0EC; border-radius: 3px; margin-top: 8px; }
+
+/* 종목 펼침 오른쪽 수급 오실레이터 (2026-12-02, assets/flow-osc.js) */
+.pf-det-wrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.pf-osc { flex: 1 1 420px; max-width: 600px; min-width: 300px; background: #fff; border: 1px solid #E1E6EE; padding: 6px 8px; white-space: normal; }
+.pf-osc .placeholder { margin: 8px 0; font-size: 0.76rem; color: #9AA3AF; }
+.osc-svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.osc-svg .osc-ax { font-size: 10px; fill: #7a869a; }
+.osc-svg .osc-title { font-size: 12px; font-weight: 700; fill: #14315C; }
+.osc-svg .osc-leg text { font-size: 10px; fill: #4B5563; }
+.osc-svg .osc-hi { fill: #B4342A; } .osc-svg .osc-lo { fill: #2E5FA3; }
+.osc-note { font-size: 0.68rem; color: #8a93a3; margin-top: 2px; line-height: 1.4; }

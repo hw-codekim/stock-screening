@@ -86,7 +86,7 @@ function pfTable(items, cum) {
         ${pfAmt(it.o1 ?? it.frgn)}
         ${pfAmt(it.o2 ?? it.orgn)}
     </tr>
-    <tr class="pf-detail" hidden><td colspan="${ncol}">${pfHist(it.h, oth)}</td></tr>`).join("");
+    <tr class="pf-detail" hidden><td colspan="${ncol}"><div class="pf-det-wrap">${pfHist(it.h, oth)}${oscSlot(it.code)}</div></td></tr>`).join("");
     return `<div class="pf-table-wrap"><table class="pf-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
