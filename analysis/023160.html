@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태광(023160)</title>
+<link rel="stylesheet" href="../assets/style.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+.viz-root {
+    --series-blue: #2a78d6;
+    --series-orange: #eb6834;
+    --series-blue-soft: rgba(42,120,214,0.35);
+    --series-orange-soft: rgba(235,104,52,0.35);
+}
+.analysis-body, .analysis-body * { font-family: 'Noto Sans KR', sans-serif; }
+.tag-blue { font-size: 0.8rem; font-weight: 700; color: #2F5FD8; margin-bottom: 4px; }
+.analysis-title { font-size: 1.55rem; font-weight: 800; color: #14151A; margin: 2px 0 2px; }
+.analysis-sub { font-size: 0.82rem; color: #6B7280; margin-bottom: 12px; }
+.divider { border-top: 1px solid #E5E7EB; margin: 4px 0 14px; }
+.lead { font-size: 0.88rem; color: #6B7280; line-height: 1.75; max-width: 680px; margin-bottom: 18px; }
+.tnum { font-variant-numeric: tabular-nums; }
+.section-title { font-size: 1.1rem; font-weight: 800; color: #14151A; margin: 30px 0 12px; }
+.cards-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,.04); padding: 18px 20px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+.card-title { font-size: 0.95rem; font-weight: 700; color: #14151A; }
+.card-date { font-size: 0.78rem; color: #8B92A0; }
+.row, .row-block { padding: 9px 0; border-bottom: 1px solid #F0F1F3; }
+.row:last-child, .row-block:last-child, .row.no-border, .row-block.no-border { border-bottom: none; }
+.row, .row-line { display: flex; justify-content: space-between; align-items: baseline; }
+.lab { font-size: 0.85rem; color: #4B5160; }
+.val { font-size: 0.9rem; font-weight: 700; color: #14151A; }
+.sub { font-size: 0.72rem; color: #9AA1AC; margin-top: 2px; }
+.up { color: #E5484D; }
+.down { color: #2F5FD8; }
+.pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+.pill-up { background: #FDECEC; color: #E5484D; }
+.pill-down { background: #EAF0FE; color: #2F5FD8; }
+.chart-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.chart-box { flex: 1 1 420px; background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,.04); padding: 18px 20px; min-width: 0; }
+.chart-box-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chart-box-title { font-size: 0.85rem; font-weight: 700; color: #14151A; }
+.chart-stat-val { font-size: 1.05rem; font-weight: 800; color: #14151A; margin-left: 8px; }
+.chart-box canvas { max-height: 300px; }
+.legend-note { font-size: 0.7rem; color: #9AA1AC; text-align: center; margin-top: 6px; }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+table.data-table th { text-align: right; font-weight: 600; font-size: 0.75rem; color: #6B7280; padding: 8px 6px; border-bottom: 2px solid #14151A; }
+table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+table.data-table td.up { color: #E5484D; }
+table.data-table td.down { color: #2F5FD8; }
+table.data-table td { text-align: right; padding: 8px 6px; border-bottom: 1px solid #F0F1F3; color: #14151A; }
+table.data-table tr:last-child td { border-bottom: none; font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+.price-chart { width: 100%; height: 320px; background: #F5F7FA; border-radius: 2px; }
+.mini-legend { font-size: 0.7rem; color: #999; font-weight: 400; margin-left: 8px; white-space: nowrap; }
+.mini-legend .legend-dot { display: inline-block; width: 6px; height: 6px; border-radius: 2px; margin: 0 3px 0 8px; vertical-align: middle; }
+table.report-table th:nth-child(-n+3), table.report-table td:nth-child(-n+3) { text-align: left; }
+table.report-table th:nth-child(4), table.report-table td:nth-child(4) { text-align: center; }
+table.report-table tr:last-child td { font-weight: 400; }
+table.report-table td.rp-title a { color: #14151A; text-decoration: none; }
+table.report-table td.rp-title a:hover { text-decoration: underline; color: #2F5FD8; }
+table.report-table td.rp-title { white-space: normal; min-width: 220px; }
+.pill-gray { background: #F1F2F4; color: #6B7280; }
+table.report-table tr.rp-main td { border-bottom: none; padding-bottom: 2px; }
+table.report-table tr.rp-sum td { padding: 0 6px 12px; color: #6B7280; font-size: 0.78rem; line-height: 1.65; }
+table.report-table tr.rp-sum td div { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+.pill.flat { margin-left: 0; }
+table.sales-table { font-size: 0.72rem; }
+table.sales-table th, table.sales-table td { padding: 7px 4px; white-space: nowrap; }
+table.sales-table td:first-child { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+table.sales-table td.na { color: #C5C9D0; }
+table.price-table tr:last-child td { font-weight: 400; }
+table.earn-table tr:last-child td { font-weight: 400; }
+table.contract-table, table.holder-table { min-width: 760px; font-size: 0.78rem; }
+table.contract-table td, table.holder-table td { white-space: nowrap; padding: 8px 6px; }
+table.contract-table th, table.holder-table th { padding: 8px 6px; }
+table.contract-table th:nth-child(-n+3), table.contract-table td:nth-child(-n+3),
+table.contract-table th:nth-child(n+6), table.contract-table td:nth-child(n+6) { text-align: left; }
+table.contract-table td:nth-child(3) { white-space: normal; min-width: 220px; }
+table.contract-table td:nth-child(6) { white-space: normal; min-width: 130px; }
+table.holder-table th:nth-child(-n+3), table.holder-table td:nth-child(-n+3),
+table.holder-table th:nth-child(8), table.holder-table td:nth-child(8) { text-align: left; }
+table.holder-table td:nth-child(8) { white-space: normal; min-width: 200px; }
+table.contract-table tr:last-child td, table.holder-table tr:last-child td { font-weight: 400; }
+table.contract-table td a, table.holder-table td a { color: #14151A; text-decoration: none; }
+table.contract-table td a:hover, table.holder-table td a:hover { text-decoration: underline; color: #2F5FD8; }
+table.earn-table th.est-col, table.earn-table td.est-col { background: #F8F9FB; }
+table.earn-table th.est-first, table.earn-table td.est-first { border-left: 2px solid #D7DCE5; }
+table.earn-table td.na { color: #C5C9D0; }
+table.price-table tr.grp td { background: #F8F9FB; font-weight: 700; color: #14151A; text-align: left; }
+table.price-table tr.qoq td { padding-top: 2px; font-size: 0.7rem; }
+table.price-table td.est { color: #6B7280; font-style: italic; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-item { display: flex; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0F1F3; font-size: 0.85rem; }
+.news-item:last-child { border-bottom: none; }
+.news-date { flex: 0 0 62px; color: #9AA1AC; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.news-item a { flex: 1 1 auto; color: #14151A; text-decoration: none; }
+.news-item a:hover { text-decoration: underline; color: #2F5FD8; }
+.news-source { flex: 0 0 auto; font-size: 0.72rem; color: #aaa; }
+.foot-note { font-size: 0.72rem; color: #9AA1AC; margin-top: 30px; line-height: 1.6; }
+
+/* 모바일/좁은 화면: 표는 카드 안에서 가로 스크롤(첫 열 고정), 카드/차트/글자 크기 축소 */
+.cards-row > .card { min-width: 0; }
+.table-scroll { -webkit-overflow-scrolling: touch; }
+table.sales-table { min-width: 560px; }
+table.earn-table, table.price-table { min-width: 700px; }
+table.report-table { min-width: 560px; }
+table.sales-table th:first-child, table.sales-table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 #E5E7EB; }
+table.sales-table tr.grp td:first-child { background: #F8F9FB; }
+@media (max-width: 700px) {
+    .analysis-title { font-size: 1.3rem; }
+    .lead { font-size: 0.84rem; margin-bottom: 14px; }
+    .section-title { font-size: 1.02rem; margin: 24px 0 10px; }
+    .card, .chart-box { padding: 14px; border-radius: 10px; }
+    .cards-row, .chart-row { gap: 12px; }
+    .card-head { margin-bottom: 8px; }
+    .card-title { font-size: 0.9rem; }
+    .card-date { font-size: 0.72rem; }
+    .lab { font-size: 0.82rem; }
+    .val { font-size: 0.86rem; }
+    .price-chart { height: 240px; }
+    table.sales-table td:first-child { max-width: 112px; }
+    table.report-table th:nth-child(6), table.report-table td:nth-child(6) { display: none; }
+    table.report-table td.rp-title { min-width: 170px; }
+    .news-source { display: none; }
+    .news-date { flex-basis: 54px; }
+    .legend-note { font-size: 0.68rem; }
+}
+@media (max-width: 700px) {
+    .site-header { position: static; padding: 12px 14px; }
+    .header-left { width: 100%; min-width: 0; }
+    .header-left > div:first-child { min-width: 0; }
+    .site-nav { min-width: 0; max-width: 100%; gap: 20px; margin-top: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav a { font-size: 0.9rem; flex: 0 0 auto; }
+    .header-right { width: 100%; }
+}
+</style>
+</head>
+<body class="viz-root">
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>오늘의 시장</h1>
+            <div class="sub">국내 증시 데일리 요약</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="../assets/nav.js?v=7"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container analysis-body">
+    <div class="tag-blue">종목분석</div>
+    <div class="analysis-title">태광(023160)</div>
+    <div class="analysis-sub">에너지 · 플랜트 · 관이음쇠 · KOSDAQ</div>
+    <div class="divider"></div>
+    <div class="lead">당일 시세와 최근 실적, 외국인·기관 수급 흐름을 통해 태광의 현재 상태를 확인할 수 있습니다. 실적 추이와 매출 구성, 수급 강도, 직원 현황과 최근 뉴스를 한 페이지에서 비교할 수 있습니다.</div>
+
+    <div class="cards-row">
+        <div class="card" style="flex:1 1 300px;">
+        <div class="card-head"><span class="card-title">시세 정보</span><span class="card-date">2026.12.03</span></div>
+        <div class="row"><span class="lab">주가</span><span class="val tnum">23,050원<span class="pill pill-up">▲13.55%</span></span></div>
+        <div class="row"><span class="lab">시가총액</span><span class="val tnum">5,869억원</span></div>
+        <div class="row-block">
+            <div class="row-line"><span class="lab">거래량</span><span class="val tnum">338,183주</span></div>
+            <div class="sub">10일 평균 131,577주 (분석일 제외)</div>
+        </div>
+        <div class="row"><span class="lab">거래대금</span><span class="val tnum">약 78.0억원</span></div>
+        <div class="row no-border"><span class="lab">52주 최고 / 최저</span><span class="val tnum"><span class="up">56,500</span> / <span class="down">17,760</span></span></div>
+    </div>
+        <div class="card" style="flex:1 1 300px;">
+        <div class="card-head"><span class="card-title">밸류에이션·수익률</span><span class="card-date">2026.12.03</span></div>
+        <div class="row"><span class="lab">발행주식수</span><span class="val tnum">25,460,640주</span></div>
+        <div class="row"><span class="lab">유통비율</span><span class="val tnum">52.73%</span></div>
+        <div class="row"><span class="lab">외국인 지분율</span><span class="val tnum">17.71%</span></div>
+        <div class="row-block no-border">
+            <div class="row-line"><span class="lab">수익률 (1M/3M/6M/1Y)</span></div>
+            <div class="tnum" style="text-align:right; font-weight:700; font-size:0.85rem; margin-top:4px;"><span class="down">-14.94%</span> / <span class="down">-10.66%</span> / <span class="down">-21.73%</span> / <span class="down">-1.28%</span></div>
+        </div>
+    </div>
+    </div>
+    <div class="section-title">주가 차트</div>
+    <div class="card"><div class="card-head"><span class="card-title">최근 6개월 일봉<span class="mini-legend"><i class="legend-dot" style="background:#9B59B6;"></i>50일선<i class="legend-dot" style="background:#27ae60;"></i>150일선</span></span><span class="card-date">마지막 거래일 2026-12-03 · 캔들·거래량</span></div><div class="price-chart" id="priceChart"></div></div>
+
+    <div class="section-title">실적</div>
+    <div class="card" style="margin-bottom:14px;"><div class="card-head"><span class="card-title">분기 실적</span><span class="card-date">공시 실적(연결) + FnGuide 컨센서스(E, 음영)</span></div><div class="table-scroll"><table class="data-table sales-table earn-table"><thead><tr><th>항목</th><th class="">24.4Q</th><th class="">25.1Q</th><th class="">25.2Q</th><th class="">25.3Q</th><th class="">25.4Q</th><th class="">26.1Q</th><th class="">26.2Q</th><th class="">26.3Q</th><th class="est-col est-first">26.4Q(E)</th><th class="est-col">27.1Q(E)</th><th class="est-col">27.2Q(E)</th></tr></thead><tbody><tr><td>매출(억원)</td><td>662</td><td>626</td><td>723</td><td>814</td><td>806</td><td>823</td><td>837</td><td>751</td><td class="est-col est-first">854</td><td class="est-col">973</td><td class="est-col">990</td></tr><tr><td>영업이익(억원)</td><td>96</td><td>74</td><td>77</td><td>116</td><td>121</td><td>94</td><td>72</td><td>49</td><td class="est-col est-first">102</td><td class="est-col">164</td><td class="est-col">176</td></tr><tr><td>OPM(%)</td><td>14.5%</td><td>11.8%</td><td>10.7%</td><td>14.3%</td><td>15.0%</td><td>11.4%</td><td>8.6%</td><td>6.5%</td><td class="est-col est-first">11.9%</td><td class="est-col">16.9%</td><td class="est-col">17.8%</td></tr><tr><td>순이익(억원)</td><td>121</td><td>102</td><td>134</td><td>297</td><td>122</td><td>288</td><td>689</td><td class="down">-240</td><td class="est-col est-first">181</td><td class="na est-col">-</td><td class="na est-col">-</td></tr><tr><td>영업이익 YoY</td><td class="up">+28.0%</td><td class="down">-42.6%</td><td class="down">-21.4%</td><td class="up">+52.6%</td><td class="up">+26.0%</td><td class="up">+27.0%</td><td class="down">-6.5%</td><td class="down">-57.8%</td><td class="down est-col est-first">-15.7%</td><td class="up est-col">+74.5%</td><td class="up est-col">+144.4%</td></tr><tr><td>PER(배)</td><td class="na">-</td><td class="na">-</td><td class="na">-</td><td>10.4</td><td>9.0</td><td>11.5</td><td>5.2</td><td>9.6</td><td class="na est-col est-first">-</td><td class="na est-col">-</td><td class="na est-col">-</td></tr><tr><td>ROE(%)</td><td class="na">-</td><td class="na">-</td><td class="na">-</td><td>4.6%</td><td>1.6%</td><td>4.1%</td><td>8.3%</td><td class="down">-2.9%</td><td class="est-col est-first">3.5%</td><td class="na est-col">-</td><td class="na est-col">-</td></tr></tbody></table></div></div>
+    <div class="card" style="margin-bottom:14px;"><div class="card-head"><span class="card-title">연간 실적</span><span class="card-date">공시 실적(연결) + FnGuide 컨센서스(E, 음영)</span></div><div class="table-scroll"><table class="data-table sales-table earn-table"><thead><tr><th>항목</th><th class="">2023</th><th class="">2024</th><th class="">2025</th><th class="est-col est-first">2026(E)</th><th class="est-col">2027(E)</th><th class="est-col">2028(E)</th></tr></thead><tbody><tr><td>매출(억원)</td><td>3,121</td><td>2,668</td><td>2,970</td><td class="est-col est-first">3,252</td><td class="est-col">4,134</td><td class="est-col">4,660</td></tr><tr><td>영업이익(억원)</td><td>577</td><td>399</td><td>387</td><td class="est-col est-first">324</td><td class="est-col">711</td><td class="est-col">926</td></tr><tr><td>OPM(%)</td><td>18.5%</td><td>15.0%</td><td>13.0%</td><td class="est-col est-first">10.0%</td><td class="est-col">17.2%</td><td class="est-col">19.9%</td></tr><tr><td>순이익(억원)</td><td>581</td><td>461</td><td>655</td><td class="est-col est-first">1,114</td><td class="est-col">844</td><td class="est-col">980</td></tr><tr><td>영업이익 YoY</td><td class="up">+27.1%</td><td class="down">-30.8%</td><td class="down">-3.0%</td><td class="down est-col est-first">-16.3%</td><td class="up est-col">+119.4%</td><td class="up est-col">+30.2%</td></tr><tr><td>PER(배)</td><td>7.1</td><td>10.4</td><td>9.0</td><td class="est-col est-first">5.0</td><td class="est-col">6.2</td><td class="est-col">4.7</td></tr><tr><td>ROE(%)</td><td>10.2%</td><td>7.7%</td><td>10.0%</td><td class="est-col est-first">12.8%</td><td class="est-col">9.3%</td><td class="est-col">11.1%</td></tr></tbody></table></div></div>
+    <div class="legend-note" style="text-align:left;">매출·영업이익·순이익 단위는 억원. 공시 실적은 financial_results(연결 우선, 없으면 별도), (E)는 FnGuide 컨센서스 추정입니다. 영업이익 YoY는 전년 동기(연간은 전년) 대비이며, 전년이 적자(0 이하)면 %가 의미 없어 흑전(적자→흑자)·적전(흑자→적자)·적지(적자 지속)로 표기했습니다. PER은 FnGuide 값(분기는 제공되는 분기만), ROE는 EPS÷BPS(기말)로 계산한 값이며 분기 ROE는 그 분기 단독(연환산 아님)입니다.</div>
+
+    <div class="section-title">매출 실적</div>
+    <div class="cards-row">
+        <div class="card" style="flex:1 1 440px; min-width:0;"><div class="card-head"><span class="card-title">분기별 매출 (원본)</span><span class="card-date">단위: 억원</span></div><div class="table-scroll"><table class="data-table sales-table"><thead><tr><th>매출 항목 (억원)</th><th>24.4Q</th><th>25.1Q</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th><th>26.3Q</th></tr></thead><tbody><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 수 출">플랜트용기자재 · 제품 · 관이음쇠류 · 수 출</td><td>458</td><td>443</td><td>523</td><td>633</td><td>591</td><td>570</td><td>610</td><td>564</td></tr><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 내 수">플랜트용기자재 · 제품 · 관이음쇠류 · 내 수</td><td>105</td><td>114</td><td>133</td><td>96</td><td>122</td><td>169</td><td>122</td><td>65</td></tr><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 합 계">플랜트용기자재 · 제품 · 관이음쇠류 · 합 계</td><td>563</td><td>557</td><td>656</td><td>729</td><td>713</td><td>738</td><td>732</td><td>628</td></tr><tr><td title="부동산임대 외 · 점포 · 임대 외 · 내 수">부동산임대 외 · 점포 · 임대 외 · 내 수</td><td>3</td><td>4</td><td>5</td><td>3</td><td>1</td><td>1</td><td>2</td><td>1</td></tr><tr><td title="부동산임대 외 · 점포 · 임대 외 · 합 계">부동산임대 외 · 점포 · 임대 외 · 합 계</td><td>3</td><td>4</td><td>5</td><td>3</td><td>1</td><td>1</td><td>2</td><td>1</td></tr><tr><td title="합 계 · 수 출">합 계 · 수 출</td><td>594</td><td>482</td><td>561</td><td>677</td><td>642</td><td>623</td><td>668</td><td>646</td></tr><tr><td title="합 계 · 내 수">합 계 · 내 수</td><td>68</td><td>145</td><td>162</td><td>137</td><td>164</td><td>200</td><td>169</td><td>105</td></tr><tr><td title="합 계">합 계</td><td>662</td><td>626</td><td>723</td><td>814</td><td>806</td><td>823</td><td>837</td><td>751</td></tr></tbody></table></div></div>
+        <div class="card" style="flex:1 1 440px; min-width:0;"><div class="card-head"><span class="card-title">분기별 매출 비중</span><span class="card-date">총매출 대비</span></div><div class="table-scroll"><table class="data-table sales-table"><thead><tr><th>매출 항목 (%)</th><th>24.4Q</th><th>25.1Q</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th><th>26.3Q</th></tr></thead><tbody><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 수 출">플랜트용기자재 · 제품 · 관이음쇠류 · 수 출</td><td>69%</td><td>71%</td><td>72%</td><td>78%</td><td>73%</td><td>69%</td><td>73%</td><td>75%</td></tr><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 내 수">플랜트용기자재 · 제품 · 관이음쇠류 · 내 수</td><td>16%</td><td>18%</td><td>18%</td><td>12%</td><td>15%</td><td>21%</td><td>15%</td><td>9%</td></tr><tr><td title="플랜트용기자재 · 제품 · 관이음쇠류 · 합 계">플랜트용기자재 · 제품 · 관이음쇠류 · 합 계</td><td>85%</td><td>89%</td><td>91%</td><td>90%</td><td>89%</td><td>90%</td><td>87%</td><td>84%</td></tr><tr><td title="부동산임대 외 · 점포 · 임대 외 · 내 수">부동산임대 외 · 점포 · 임대 외 · 내 수</td><td>0%</td><td>1%</td><td>1%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><td title="부동산임대 외 · 점포 · 임대 외 · 합 계">부동산임대 외 · 점포 · 임대 외 · 합 계</td><td>0%</td><td>1%</td><td>1%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr><tr><td title="합 계 · 수 출">합 계 · 수 출</td><td>90%</td><td>77%</td><td>78%</td><td>83%</td><td>80%</td><td>76%</td><td>80%</td><td>86%</td></tr><tr><td title="합 계 · 내 수">합 계 · 내 수</td><td>10%</td><td>23%</td><td>22%</td><td>17%</td><td>20%</td><td>24%</td><td>20%</td><td>14%</td></tr><tr><td title="합 계">합 계</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr></tbody></table></div></div>
+    </div>
+    <div class="legend-note" style="text-align:left;">DART 정기보고서 '매출 및 수주상황' 매출실적 표 기준. 1분기·반기·3분기 보고서는 누적값이라 차감해 분기값을 만들었고 4분기는 사업보고서(연간) − 3분기 누적으로 계산했습니다. 보고서 간 품목명이 달라져 계산할 수 없는 칸은 '-'입니다. 품목명이 바뀌어 이전 보고서와 이어 붙일 수 없는 항목은 표에서 제외했습니다(표의 항목 합이 합계보다 작은 이유). 2026.3Q 보고서 누적 기준: 제품 617억.</div>
+
+
+    <div class="section-title">가동률</div>
+    <div class="card"><div class="card-head"><span class="card-title">생산능력·생산실적·가동률 (분기)</span><span class="card-date">단위는 항목별 표기</span></div><div class="table-scroll"><table class="data-table sales-table price-table cap-table"><thead><tr><th>항목</th><th>24.4Q</th><th>25.1Q</th><th>25.2Q</th><th>25.3Q</th><th>25.4Q</th><th>26.1Q</th><th>26.2Q</th><th>26.3Q</th></tr></thead><tbody><tr class="grp"><td colspan="9">본 사</td></tr><tr><td title="가동률(%)">가동률(%)</td><td>86.9</td><td>84.4</td><td>85.1</td><td class="na">-</td><td>85.7</td><td>86.8</td><td>87.3</td><td>84.0</td></tr><tr class="grp"><td colspan="9">화 전</td></tr><tr><td title="가동률(%)">가동률(%)</td><td>83.6</td><td>84.8</td><td>87.0</td><td class="na">-</td><td>87.2</td><td>87.7</td><td>87.2</td><td>85.0</td></tr><tr class="grp"><td colspan="9">(주)에이치와이티씨</td></tr><tr><td title="가동률(%)">가동률(%)</td><td>88.2</td><td>89.7</td><td>91.1</td><td class="na">-</td><td>93.6</td><td>96.7</td><td>90.8</td><td>94.5</td></tr></tbody></table></div><div class="legend-note" style="text-align:left; margin-top:6px;">DART '생산능력·생산실적 및 가동률' 표 기준. 공시값이 1분기·반기·3분기·연간 누적이라 차감해 분기값을 만들었습니다. 가동률은 생산실적÷생산능력 또는 공시된 가동시간(실제÷가능)의 비율이고, 능력·실적이 서로 맞지 않는 분기는 '-'로 뒀습니다.</div></div>
+
+    <div class="section-title">수급</div>
+    <div class="lead">외국인 지분율: 3개월전(2026-09-03) 20.28% → 2개월전(2026-10-02) 16.26% → 1개월전(2026-11-03) 16.61% → 당일 17.71%<br>최근 1개월 누적: 기관 -64,999주, 외국인 +304,423주 · 최근 6개월(2026-06-01~2026-12-03) 누적: 기관 +1,281,519주, 외국인 -1,008,119주 (한국투자증권 KIS API 기준)</div>
+    <div class="cards-row">
+        <div class="card" style="flex:1 1 300px;"><div class="card-head"><span class="card-title">외국인 순매수 상위일</span><span class="card-date">최근 6개월</span></div><div class="row-block"><div class="row-line"><span class="lab"><b>1.</b> 06-02</span><span class="val up tnum">+218,850주</span></div><div class="sub">종가 29,300원</div></div><div class="row-block"><div class="row-line"><span class="lab"><b>2.</b> 06-01</span><span class="val up tnum">+209,332주</span></div><div class="sub">종가 30,500원</div></div><div class="row-block no-border"><div class="row-line"><span class="lab"><b>3.</b> 11-25</span><span class="val up tnum">+150,560주</span></div><div class="sub">종가 18,280원</div></div></div>
+        <div class="card" style="flex:1 1 300px;"><div class="card-head"><span class="card-title">기관 순매수 상위일</span><span class="card-date">최근 6개월</span></div><div class="row-block"><div class="row-line"><span class="lab"><b>1.</b> 06-17</span><span class="val up tnum">+261,272주</span></div><div class="sub">종가 33,900원</div></div><div class="row-block"><div class="row-line"><span class="lab"><b>2.</b> 08-26</span><span class="val up tnum">+193,410주</span></div><div class="sub">종가 24,400원</div></div><div class="row-block no-border"><div class="row-line"><span class="lab"><b>3.</b> 11-02</span><span class="val up tnum">+149,641주</span></div><div class="sub">종가 29,550원</div></div></div>
+    </div>
+    <div class="chart-row">
+        <div class="chart-box" style="flex-basis:100%;"><div class="chart-box-head"><span class="chart-box-title">누적 수급 &amp; 종가 (최근 6개월)</span><span class="chart-stat-val tnum">23,050원</span><span class="card-date" style="margin-left:8px;">날짜: 2026-12-03</span></div><canvas id="chartFlow"></canvas><div class="legend-note">선: 외국인·기관 누적 순매수(주, 좌축) · 종가(원, 우축, 옅은 채움)</div></div>
+    </div>
+<div class="card" style="margin-top:14px;"><div class="card-head"><span class="card-title">최근 6일 수급 요약</span><span class="card-date">단위: 주</span></div><table class="data-table"><thead><tr><th>날짜</th><th>종가</th><th>외국인</th><th>기관</th></tr></thead><tbody><tr><td>11-26</td><td>18,510</td><td class="up">+15,950</td><td class="down">-10,306</td></tr><tr><td>11-27</td><td>19,590</td><td class="up">+49,885</td><td class="down">-1,280</td></tr><tr><td>11-30</td><td>20,300</td><td class="down">-4,838</td><td class="up">+13,746</td></tr><tr><td>12-01</td><td>20,550</td><td class="up">+10,540</td><td class="up">+10,723</td></tr><tr><td>12-02</td><td>20,300</td><td class="up">+20,316</td><td class="down">-24,969</td></tr><tr><td>12-03</td><td>23,050</td><td class="up">+8,695</td><td class="up">+81,447</td></tr></tbody></table></div>
+
+
+    <div class="section-title">직원수</div>
+    <div class="cards-row">
+        <div class="card" style="flex:1 1 300px;"><div class="card-head"><span class="card-title">분기별 직원수</span><span class="card-date">DART 정기보고서 기준</span></div><table class="data-table"><thead><tr><th>분기</th><th>직원수</th></tr></thead><tbody><tr><td>2024.2Q</td><td>332명</td></tr><tr><td>2024.3Q</td><td>328명</td></tr><tr><td>2024.4Q</td><td>330명</td></tr><tr><td>2025.1Q</td><td>326명</td></tr><tr><td>2025.2Q</td><td>340명</td></tr><tr><td>2025.3Q</td><td>341명</td></tr><tr><td>2025.4Q</td><td>340명</td></tr><tr><td>2026.1Q</td><td>339명</td></tr><tr><td>2026.2Q</td><td>335명</td></tr><tr><td>2026.3Q</td><td>323명</td></tr></tbody></table><div class="legend-note" style="text-align:left; margin-top:6px;">정기보고서(1분기·반기·3분기·사업보고서) "임원 및 직원 등의 현황" 합계 기준.</div></div>
+        <div class="card" style="flex:1 1 300px;"><div class="card-head"><span class="card-title">직원 1인당 매출</span><span class="card-date">분기 매출 ÷ 직원수</span></div><table class="data-table"><thead><tr><th>분기</th><th>1인당 매출</th></tr></thead><tbody><tr><td>2024.2Q</td><td>197.3백만원/명</td></tr><tr><td>2024.3Q</td><td>188.4백만원/명</td></tr><tr><td>2024.4Q</td><td>200.6백만원/명</td></tr><tr><td>2025.1Q</td><td>192.0백만원/명</td></tr><tr><td>2025.2Q</td><td>212.6백만원/명</td></tr><tr><td>2025.3Q</td><td>238.7백만원/명</td></tr><tr><td>2025.4Q</td><td>237.1백만원/명</td></tr><tr><td>2026.1Q</td><td>242.8백만원/명</td></tr><tr><td>2026.2Q</td><td>249.9백만원/명</td></tr><tr><td>2026.3Q</td><td>232.5백만원/명</td></tr></tbody></table><div class="legend-note" style="text-align:left; margin-top:6px;">분기 매출은 FnGuide 공시 기준.</div></div>
+    </div>
+
+
+    <div class="section-title">대주주 지분 변동 공시</div>
+    <div class="card"><div class="card-head"><span class="card-title">최근 2년 지분율 증가·감소 12건</span><span class="card-date">출처: DART · 보고자 클릭 시 공시 원문</span></div><div class="table-scroll"><table class="data-table holder-table"><thead><tr><th>공시일</th><th>구분</th><th>보고자</th><th>보유주식수</th><th>지분율</th><th>증감(%p)</th><th>증감주식수</th><th>사유</th></tr></thead><tbody><tr><td>2026-12-01</td><td>임원·주요주주(10%이상주주)</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000067" target="_blank" rel="noopener">대신인터내셔날</a></td><td>7,328,725</td><td>28.78%</td><td class="up">+0.79</td><td class="up">+89,152</td><td>-</td></tr><tr><td>2026-12-01</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000066" target="_blank" rel="noopener">대신인터내셔날</a></td><td>12,011,119</td><td>47.18%</td><td class="up">+1.07</td><td class="up">+83,652</td><td>장내매수 및 자기주식 소각으로 인한 지분율 변동 / 특수관계인 장내매도</td></tr><tr><td>2026-10-02</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261002000168" target="_blank" rel="noopener">국민연금공단</a></td><td>1,429,994</td><td>5.53%</td><td class="down">-1.04</td><td class="down">-268,492</td><td>단순추가취득/처분</td></tr><tr><td>2026-08-04</td><td>임원·주요주주(10%이상주주)</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260804000057" target="_blank" rel="noopener">대신인터내셔날</a></td><td>7,239,573</td><td>27.99%</td><td class="up">+0.69</td><td class="up">+6,000</td><td>-</td></tr><tr><td>2026-08-04</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260804000047" target="_blank" rel="noopener">대신인터내셔날</a></td><td>11,927,467</td><td>46.11%</td><td class="up">+1.26</td><td class="up">+42,352</td><td>1% 이상 변동에 따른 공시의무 발생</td></tr><tr><td>2026-07-01</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000451" target="_blank" rel="noopener">국민연금공단</a></td><td>1,698,486</td><td>6.57%</td><td class="up">+1.02</td><td class="up">+263,435</td><td>단순추가취득/처분</td></tr><tr><td>2026-04-01</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260401004468" target="_blank" rel="noopener">국민연금공단</a></td><td>1,435,051</td><td>5.55%</td><td class="down">-1.10</td><td class="down">-327,072</td><td>단순추가취득/처분</td></tr><tr><td>2026-01-02</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260102000239" target="_blank" rel="noopener">국민연금공단</a></td><td>1,762,123</td><td>6.65%</td><td class="up">+1.65</td><td class="up">+436,595</td><td>단순추가취득/처분</td></tr><tr><td>2025-11-07</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251107000438" target="_blank" rel="noopener">베어링자산운용</a></td><td>1,613,889</td><td>6.09%</td><td class="up">+1.04</td><td class="up">+276,165</td><td>1% 이상 변동에 따른 공시의무 발생</td></tr><tr><td>2025-10-01</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251001000231" target="_blank" rel="noopener">국민연금공단</a></td><td>1,325,528</td><td>5.00%</td><td class="up">+0.22</td><td class="up">+57,526</td><td>단순추가취득/처분</td></tr><tr><td>2025-07-11</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250711000356" target="_blank" rel="noopener">베어링자산운용</a></td><td>1,337,724</td><td>5.05%</td><td class="up">+0.08</td><td class="up">+19,980</td><td>5% 이상 보유에 따른 공시의무 발생</td></tr><tr><td>2025-07-02</td><td>대량보유</td><td><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250702000052" target="_blank" rel="noopener">국민연금공단</a></td><td>989,526</td><td>3.73%</td><td class="down">-1.23</td><td class="down">-326,025</td><td>단순추가취득/처분</td></tr></tbody></table></div><div class="legend-note" style="text-align:left; margin-top:6px;">대량보유상황보고(5% 이상 보유자)와 임원·주요주주 소유보고 중 10% 이상 주주·사실상 지배주주(보유 1% 이상) 보고에서, 지분율이나 주식수가 실제로 늘거나 줄어든 건만 표시했습니다(증가 빨강, 감소 파랑).</div></div>
+
+    <div class="section-title">뉴스</div>
+    <div class="card">
+        <div class="card-head"><span class="card-title">관련 뉴스</span><span class="card-date">최근 10건</span></div>
+        <ul class="news-list">
+<li class="news-item"><span class="news-date">2026-12-03</span><a href="https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vaE5LXzEwaENmd1ZRMWVFR0Q4dDN3OTRPVnpsYTVaYWI0aXFVQkVqLVZPUkhLVjQyd2tTWVpLZWpSTlZ0eHJaeEEwbFNLb2NiaW1GOVZVLWx1WGxk?oc=5" target="_blank" rel="noopener">[장중수급포착] 태광, 외국인/기관 동시 순매수… 주가 +13.79%</a><span class="news-source">뉴스핌</span></li>
+<li class="news-item"><span class="news-date">2026-12-03</span><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9KXzc2Rk1Tclc2WldwVmREMFJNdWZXaXU2X3B2RGM1X3dWSUpTNzBFU093NDQzcWdDMXdJdVdDOFE2NmVVODY4enZDbzRrWERDMkd2ZEp5RDF6REQ1UjBGSXNnd1ZwU2I2b3c?oc=5" target="_blank" rel="noopener">태광 주가, 급등세... 무슨 회사길래?</a><span class="news-source">금강일보</span></li>
+<li class="news-item"><span class="news-date">2026-12-03</span><a href="https://news.google.com/rss/articles/CBMiwAJBVV95cUxPNnJLb005YTFRN3pCbXpza2VLQjNPLTUyMDVQZ0N0ZmpKTVdoS0ZpNGtoQlBIWWNHTWtFcUpYRmZxUWJoSUE0SHFWOGR4eW9uMWxpV3F0QmpSblljZkZKNjJWbXVLQUlGVlcwTmF4X1pGS1pOaDhJY1pKaVFuOTM5eGdwNnA4MWFaRF9sZ25tOVRoYUVDenBCSEN3T3ZQTG5KQXFSTk9LaUNzc1RKYnhSZUVTVElCMHcyRTZOdy1oZDd4ZzN6SjY3YmpBaklMeUY5ZXBqVkFWS21HN2M3dzVpSE5wWDlWZ1FHRHhGaVpmN1FobC14SHlGblp5UmswbWlvZVZoQWRNRDVaSWhrRUZMWjlnQnpEVWNpbFpUaldfMVJFUGEtUzcwdXZjMl9vRTFYN2dHWExuTDh1OFFMZXJueQ?oc=5" target="_blank" rel="noopener">[강태광 칼럼] 로버트 슐러와 거창고등학교 : 칼럼 : 미주 종교신문1위</a><span class="news-source">Christianity Daily</span></li>
+<li class="news-item"><span class="news-date">2026-12-02</span><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE8tUGVfMjdvM1N1Mzc0elQ2WEw1cjEzSjQ2ck9ILVVSR2NVeFNUanVWR01KM2c2bFgzQTB6YzUwZm9FZl9TQWFyQmdrb25CMXlFNl92MXlLU25aY3dYQlhlTU5fTWxUb1VjMUhsdFhTRkJ5N0lkSTdZ?oc=5" target="_blank" rel="noopener">[단독] 현대차, 에어백도 ＇탈석유＇…태광산업에 개발 맡겼다</a><span class="news-source">한국경제TV</span></li>
+<li class="news-item"><span class="news-date">2026-12-01</span><a href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1Tam1FdHREZDFBelFCeFhhRkxaUlctT0Q3OFpDVFJycF81eldWUWY1Mk5MWFhzekd4b3FJVFNSOEs4SHdDcWl5NlhPUUNaanZydWx6RGFHX29NRkVMcDFFcEhXM0dnX0xGcWc?oc=5" target="_blank" rel="noopener">애경 품고 헬스케어 베팅···태광산업, 적자 탈출할까</a><span class="news-source">뉴스웨이</span></li>
+<li class="news-item"><span class="news-date">2026-12-01</span><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTFA5d0pDNTNSeTRkZ1JIczFDT2FSb1Y5N1Vsa2FfWlV0Tk9NYVRoSlZQY3JSaE1XRmlyLUdlTFktbHFzN28xVG95dzlVb2x2eDVvZERNanNXelJROTlral85MUNJLTdjRnpwdG8yYUQxcnFvWTY1aTJYVGcwd9IBgAFBVV95cUxOWXZydllzVEFsdHppUkRyZnR0XzF3dVNORGNoQklROENNZEJ3TGhLak9LM3VDMlBrOFRTRHRzcmFDYnRpVXF4RUIyYUZuMEpzSElXV3F4d0FYa3RvZS1sUTNHUTQyQnBNUlU2eVBaYjNXUUoxanBoWWdjRElMQXV2TQ?oc=5" target="_blank" rel="noopener">조선·탈모케어·車에어백까지 … 태광그룹, 사업다각화에 다시 속도 낸다</a><span class="news-source">뉴데일리 경제</span></li>
+<li class="news-item"><span class="news-date">2026-12-01</span><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE81TERuT0o0TFNnSzd1dFExM3N2MTd5XzZEeDdBRmVlUUNWSmNwelF1TEZJenh3aEVDZ2t1MnMyajdVdzFPOTl2Zg?oc=5" target="_blank" rel="noopener">베트남 노발랜드, 태광 프로젝트 지분 담보로 2,177억 동 대출</a><span class="news-source">씬짜오베트남</span></li>
+<li class="news-item"><span class="news-date">2026-12-01</span><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBCQWZGa1Nrd01XcTd5azZfZVZtLXFsRW8wd0NpbGZGVkl2Tkk0UGRkeWVlY0NIWWQ5NHNQcTV1ZGxwWnlNa2RJZ1NIS2tyOHIydFdLcGVoam1MWWFhcFFBcnBDWER2VE52WDVtd9IBckFVX3lxTE9iTVBiTHY2OEFfQkRLd1ZDV2FXQThDUnNzTFI5dTdmQ0pGX3FuTmV4a21kZHc5NXRLdnRnM21QM2hjNy1qZV82emgtRlJlN08yZFNBY2pSNlB0ZlNQc0RwSTZNbWJVNkZtQlFrR093bmdoQQ?oc=5" target="_blank" rel="noopener">태광산업, 국내 첫 바이오 원료 기반 나일론 원사 개발</a><span class="news-source">머니투데이</span></li>
+<li class="news-item"><span class="news-date">2026-12-01</span><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTE9ZMzV6eHZjVWlLSDFha0drRUY3WFM4ajZSVHBPUUtOX1Z2SWNqaTNHRmtXQWJud19acThRQW1iZXBWS0R4N29DZUV3UUo3cEFlUFNBcGdQTnd2VzI0Vk5IU194TzNpODFXMVpJSHp3?oc=5" target="_blank" rel="noopener">태광산업, 바이오원료로 나일론 원사 생산</a><span class="news-source">울산일보</span></li>
+<li class="news-item"><span class="news-date">2026-11-30</span><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE43amZ1dFhBMER3dEItbXlpRV9ud3Y4eHl3SHFIemtPNTdYTGtXNTN5ZDRLcFNZeTRMVld5VHRaN1lYYTFnOXlpc1NEM3E5dy1uZzAydk5LR3dXTG5EM2xFOWJWVV9ZN1lJd0FZSUdBWDA?oc=5" target="_blank" rel="noopener">태광산업, 바이오 나일론 개발…자동차 에어백에 적용</a><span class="news-source">코리아리포트</span></li>
+        </ul>
+    </div>
+
+    <div class="section-title">증권사 리포트</div>
+    <div class="card"><div class="card-head"><span class="card-title">최근 1년 리포트 6건</span><span class="card-date">출처: 네이버 증권 리서치</span></div><div class="table-scroll"><table class="data-table report-table"><thead><tr><th>날짜</th><th>증권사</th><th>제목</th><th>투자의견</th><th>목표주가</th><th>조회수</th></tr></thead><tbody><tr class="rp-main"><td>2026-08-14</td><td>신한투자증권</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/21/20260814_company_775241000.pdf" target="_blank" rel="noopener">쉬어간 실적, 다시 차오르는 수주</a></td><td><span class="pill flat pill-up">매수</span></td><td>40,000원</td><td>9,388</td></tr><tr class="rp-sum"><td colspan="6"><div>하반기, 뒤로 갈수록 편안해진다 2분기 실적은 미국 관세 관련 물류비와 재고자산충당금 등의 영향으로 기대치를 하회. 그러나 일회성비용을 제외한 본업의 수익성은 견조. 신규수주는 7월부터 회복 중, 미국과 캐나다 LNG 프로젝트 발주가 재개, 납기가 중요해진 시장 환경에서 국내 피팅업체에 유리. 하반기가 더 편할 것</div></td></tr><tr class="rp-main"><td>2026-05-26</td><td>대신증권</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/15/20260526_company_353822000.pdf" target="_blank" rel="noopener">막힌 LNG, 빨라지는 모듈러 투자</a></td><td>-</td><td>-</td><td>9,050</td></tr><tr class="rp-sum"><td colspan="6"><div>미주향 수출 증가 및 일부 호르무즈 우회 해협 투자로 매출 성장 1Q26 매출액 823억원 (YoY +32.9%), 영업이익 93억원(YoY +25.6%) 기록. 중동 분쟁으로 인한 일부 중동향 품목 납기 지연 및 2차전지 기자재업체인 HYTC의 적자 지속에도 미주향 매출 비중이 확대되며 매출 및 영업이익 상승. 미주향 매출은 4Q25 190억원에서 1Q26 220억원으로 1분기 매출 성장을 견인함. 일부 호르무즈 우회 항로에 대한 투자에 따른 물량 매출 일부 발생</div></td></tr><tr class="rp-main"><td>2026-04-15</td><td>신한투자증권</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/21/20260415_company_370097000.pdf" target="_blank" rel="noopener">커진 변동성, 방향성은 확실</a></td><td><span class="pill flat pill-up">매수</span></td><td>57,000원</td><td>7,962</td></tr><tr class="rp-sum"><td colspan="6"><div>성장 동력 확실, 굳건한 실적 성장 방향성 올해부터 미국 LNG 발주 물량과 중동 시장을 중심으로 실적 성장 가시화 전망. 중동 전쟁으로 인해 불확실성이 커졌으나 큰 틀에서 방향성 유지. 고유가, 중동 재건 수요 등으로 피팅 수혜 전망. 기존 중동향 매출은 유지 혹은 소폭 성장을 전망했으나 중동 재건 수요 기대감이 커지고 있음</div></td></tr><tr class="rp-main"><td>2026-04-02</td><td>한국IR협의회</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/74/20260402_company_517775000.pdf" target="_blank" rel="noopener">실적 개선과 주주환원 확대로 주가 밸류업 기대</a></td><td>-</td><td>-</td><td>9,165</td></tr><tr class="rp-sum"><td colspan="6"><div>■ 투자포인트: 1) 이란 전쟁 이후 중동발 배관용 피팅 특수 기대, 2) 2025년 기업가치 제고 계획 달성율은 100%, 3) 2027~2029 신규 기업가치 제고 계획 발표: 주주환원 목표 확대 ■ 2026년 역대 최대치 매출액 경신 전망, 영업이익은 2023년 최대치 이후 재차 500억 원대 안착 예상 ■ 주가는 PBR 1.4배로 리레이팅, 2026년 역대 최대치 매출액 경신, 북미 수출비중 확대와 자회사 턴어라운드, 2027~2029년 신규 밸류업 발표로 주주환원책 강화, 중동전쟁 이후 재건 수요 기대감은 향후 주가 상승 모멘텀</div></td></tr><tr class="rp-main"><td>2026-03-17</td><td>신한투자증권</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/21/20260317_company_571691000.pdf" target="_blank" rel="noopener">앞으로 좋아질 실적과 주주환원까지</a></td><td><span class="pill flat pill-up">매수</span></td><td>38,000원</td><td>11,716</td></tr><tr class="rp-sum"><td colspan="6"><div>실적은 우상향 확실, 적극적인 주주환원 계획까지 아쉬운 2025년 실적을 뒤로 하고 2026년부터 본격적으로 미국 LNG 프로젝트 발주를 중심으로 실적 우상향 기대. 2027~2029년 연도별 주주환원율 45% 목표 제시, 우주항공(로켓 발사대) 등 신산업으로 진출 확대 계획. 미국 관세와 이란 전쟁으로 인한 불확실성 있지만 미국 LNG 프로젝트 흐름은 큰 변동없음. 확실한 실적 가시성과 주주환원 정책까지 감안시 안정적</div></td></tr><tr class="rp-main"><td>2026-01-15</td><td>IBK투자증권</td><td class="rp-title"><a href="https://stock.pstatic.net/stock-research/company/40/20260115_company_853811000.pdf" target="_blank" rel="noopener">3Q25 숫자가 증명했고, 2026년에는 주가가 따라올 것</a></td><td><span class="pill flat pill-up">매수</span></td><td>35,000원</td><td>6,385</td></tr><tr class="rp-sum"><td colspan="6"><div>4Q25 실적: 비용 부담 완화, HYTC 흑자 전환 기대 태광의 4Q25 실적은 매출 831억 원(YoY +25.6%), 영업이익 125억 원(YoY +29.5%)을 기록할 것으로 추정한다. 조업일수 감소로 전분기 대비 매출 성장폭은 제한적일 것으로 판단되고, 비용 측면에서는 관세 순비용이 약 10억 원 수준으로 축소되고 연말 성과급 약 30억 원이 반영되는 구간이기 때문이다. 자회사 HYTC의 3Q25 영업실적은 매출액 82억 원, 영업이익 -6억 원으로 소폭 적자를 기록했다. 다만, 가동률이 1Q25 89.7% -&gt; 2Q25 91.1% -&gt; 3Q25 93.3%로 지속 상승하고 있는 점을 고려한다면. 4분기에는 매출 100억 원, 영업이익 흑자 전환을 기대한다. 수주 흐름은 회복 국면에 진입했다. 2025년 분기별 별도 수주는 1분기 657억 원, 2분기 703억 원, 3분기 752억 원으로 단계적인 증가세를 보이고 있다. 다만, 4분기 수주는 690억 원으로 예상되나, 이는 연말 유럽 및 미주 지역의 휴가 시즌에 따른 일시적인 부진으로 판단한다.</div></td></tr></tbody></table></div><div class="legend-note" style="text-align:left; margin-top:6px;">제목을 누르면 증권사 리포트 원문(PDF)으로 이동합니다. 제목 아래 요약은 네이버 증권이 제공하는 증권사 작성 요약문의 앞부분(최대 5줄)입니다.</div></div>
+
+    <div class="foot-note">
+        본 페이지는 stock_price 파이프라인이 DB(FnGuide 공시/컨센서스), 한국투자증권 KIS API(투자자별 매매동향), DART(직원현황), 구글뉴스(관련기사), 네이버 증권 리서치(증권사 리포트)를 조회해 자동 생성했습니다.
+        거래대금은 종가×거래량 기준 추정치입니다.
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+const DATA = {"flow":[{"date":"2026-06-01","foreign_qty":209332,"inst_qty":-148474,"close":30500,"cum_foreign":209332,"cum_inst":-148474},{"date":"2026-06-02","foreign_qty":218850,"inst_qty":-195903,"close":29300,"cum_foreign":428182,"cum_inst":-344377},{"date":"2026-06-04","foreign_qty":-14333,"inst_qty":-34878,"close":29450,"cum_foreign":413849,"cum_inst":-379255},{"date":"2026-06-05","foreign_qty":11389,"inst_qty":-15984,"close":29150,"cum_foreign":425238,"cum_inst":-395239},{"date":"2026-06-08","foreign_qty":45405,"inst_qty":-35942,"close":26400,"cum_foreign":470643,"cum_inst":-431181},{"date":"2026-06-09","foreign_qty":33908,"inst_qty":33073,"close":27350,"cum_foreign":504551,"cum_inst":-398108},{"date":"2026-06-10","foreign_qty":-10172,"inst_qty":-4103,"close":28200,"cum_foreign":494379,"cum_inst":-402211},{"date":"2026-06-11","foreign_qty":66616,"inst_qty":-161777,"close":26100,"cum_foreign":560995,"cum_inst":-563988},{"date":"2026-06-12","foreign_qty":-62598,"inst_qty":111617,"close":29600,"cum_foreign":498397,"cum_inst":-452371},{"date":"2026-06-15","foreign_qty":-97157,"inst_qty":51359,"close":31500,"cum_foreign":401240,"cum_inst":-401012},{"date":"2026-06-16","foreign_qty":-74594,"inst_qty":39617,"close":31500,"cum_foreign":326646,"cum_inst":-361395},{"date":"2026-06-17","foreign_qty":-228769,"inst_qty":261272,"close":33900,"cum_foreign":97877,"cum_inst":-100123},{"date":"2026-06-18","foreign_qty":28496,"inst_qty":-47423,"close":30550,"cum_foreign":126373,"cum_inst":-147546},{"date":"2026-06-19","foreign_qty":79446,"inst_qty":-52262,"close":29150,"cum_foreign":205819,"cum_inst":-199808},{"date":"2026-06-22","foreign_qty":43001,"inst_qty":-50082,"close":28650,"cum_foreign":248820,"cum_inst":-249890},{"date":"2026-06-23","foreign_qty":103505,"inst_qty":-1134,"close":26700,"cum_foreign":352325,"cum_inst":-251024},{"date":"2026-06-24","foreign_qty":-1991,"inst_qty":18799,"close":26600,"cum_foreign":350334,"cum_inst":-232225},{"date":"2026-06-25","foreign_qty":-39142,"inst_qty":41908,"close":25000,"cum_foreign":311192,"cum_inst":-190317},{"date":"2026-06-26","foreign_qty":68646,"inst_qty":-18362,"close":23800,"cum_foreign":379838,"cum_inst":-208679},{"date":"2026-06-29","foreign_qty":18991,"inst_qty":41021,"close":26850,"cum_foreign":398829,"cum_inst":-167658},{"date":"2026-06-30","foreign_qty":-5895,"inst_qty":-100449,"close":24650,"cum_foreign":392934,"cum_inst":-268107},{"date":"2026-07-01","foreign_qty":10402,"inst_qty":52438,"close":26800,"cum_foreign":403336,"cum_inst":-215669},{"date":"2026-07-02","foreign_qty":-7633,"inst_qty":-23570,"close":24900,"cum_foreign":395703,"cum_inst":-239239},{"date":"2026-07-03","foreign_qty":52886,"inst_qty":-92986,"close":24350,"cum_foreign":448589,"cum_inst":-332225},{"date":"2026-07-06","foreign_qty":7064,"inst_qty":-42162,"close":24000,"cum_foreign":455653,"cum_inst":-374387},{"date":"2026-07-07","foreign_qty":72519,"inst_qty":-59206,"close":23550,"cum_foreign":528172,"cum_inst":-433593},{"date":"2026-07-08","foreign_qty":-60615,"inst_qty":117088,"close":23200,"cum_foreign":467557,"cum_inst":-316505},{"date":"2026-07-09","foreign_qty":35894,"inst_qty":4934,"close":22800,"cum_foreign":503451,"cum_inst":-311571},{"date":"2026-07-10","foreign_qty":-2409,"inst_qty":7486,"close":23750,"cum_foreign":501042,"cum_inst":-304085},{"date":"2026-07-13","foreign_qty":38351,"inst_qty":-39243,"close":22600,"cum_foreign":539393,"cum_inst":-343328},{"date":"2026-07-14","foreign_qty":17808,"inst_qty":-22393,"close":21550,"cum_foreign":557201,"cum_inst":-365721},{"date":"2026-07-15","foreign_qty":23703,"inst_qty":-6705,"close":22600,"cum_foreign":580904,"cum_inst":-372426},{"date":"2026-07-16","foreign_qty":-5869,"inst_qty":13225,"close":22550,"cum_foreign":575035,"cum_inst":-359201},{"date":"2026-07-20","foreign_qty":5427,"inst_qty":-41333,"close":20700,"cum_foreign":580462,"cum_inst":-400534},{"date":"2026-07-21","foreign_qty":20836,"inst_qty":-33393,"close":20500,"cum_foreign":601298,"cum_inst":-433927},{"date":"2026-07-22","foreign_qty":22912,"inst_qty":-626,"close":21500,"cum_foreign":624210,"cum_inst":-434553},{"date":"2026-07-23","foreign_qty":7011,"inst_qty":1944,"close":23000,"cum_foreign":631221,"cum_inst":-432609},{"date":"2026-07-24","foreign_qty":-89335,"inst_qty":42719,"close":24050,"cum_foreign":541886,"cum_inst":-389890},{"date":"2026-07-27","foreign_qty":-7774,"inst_qty":-8079,"close":22800,"cum_foreign":534112,"cum_inst":-397969},{"date":"2026-07-28","foreign_qty":6754,"inst_qty":-2856,"close":21250,"cum_foreign":540866,"cum_inst":-400825},{"date":"2026-07-29","foreign_qty":20663,"inst_qty":-1836,"close":20050,"cum_foreign":561529,"cum_inst":-402661},{"date":"2026-07-30","foreign_qty":34084,"inst_qty":-1059,"close":20950,"cum_foreign":595613,"cum_inst":-403720},{"date":"2026-07-31","foreign_qty":-28229,"inst_qty":-24000,"close":21800,"cum_foreign":567384,"cum_inst":-427720},{"date":"2026-08-03","foreign_qty":-431,"inst_qty":-996,"close":21400,"cum_foreign":566953,"cum_inst":-428716},{"date":"2026-08-04","foreign_qty":8566,"inst_qty":1591,"close":22600,"cum_foreign":575519,"cum_inst":-427125},{"date":"2026-08-05","foreign_qty":6824,"inst_qty":-16519,"close":23600,"cum_foreign":582343,"cum_inst":-443644},{"date":"2026-08-06","foreign_qty":-2846,"inst_qty":230,"close":23100,"cum_foreign":579497,"cum_inst":-443414},{"date":"2026-08-07","foreign_qty":-28976,"inst_qty":-4760,"close":23150,"cum_foreign":550521,"cum_inst":-448174},{"date":"2026-08-10","foreign_qty":-3028,"inst_qty":14600,"close":24750,"cum_foreign":547493,"cum_inst":-433574},{"date":"2026-08-11","foreign_qty":-20130,"inst_qty":-971,"close":24400,"cum_foreign":527363,"cum_inst":-434545},{"date":"2026-08-12","foreign_qty":-57850,"inst_qty":375,"close":23500,"cum_foreign":469513,"cum_inst":-434170},{"date":"2026-08-13","foreign_qty":-2281,"inst_qty":-33199,"close":23450,"cum_foreign":467232,"cum_inst":-467369},{"date":"2026-08-14","foreign_qty":-21095,"inst_qty":-60819,"close":23200,"cum_foreign":446137,"cum_inst":-528188},{"date":"2026-08-18","foreign_qty":-30804,"inst_qty":1103,"close":22400,"cum_foreign":415333,"cum_inst":-527085},{"date":"2026-08-19","foreign_qty":281,"inst_qty":-8464,"close":21500,"cum_foreign":415614,"cum_inst":-535549},{"date":"2026-08-20","foreign_qty":-38346,"inst_qty":-4652,"close":21250,"cum_foreign":377268,"cum_inst":-540201},{"date":"2026-08-21","foreign_qty":-16271,"inst_qty":-42967,"close":20150,"cum_foreign":360997,"cum_inst":-583168},{"date":"2026-08-24","foreign_qty":6129,"inst_qty":28992,"close":21400,"cum_foreign":367126,"cum_inst":-554176},{"date":"2026-08-25","foreign_qty":18789,"inst_qty":13525,"close":22350,"cum_foreign":385915,"cum_inst":-540651},{"date":"2026-08-26","foreign_qty":-82777,"inst_qty":193410,"close":24400,"cum_foreign":303138,"cum_inst":-347241},{"date":"2026-08-27","foreign_qty":-125194,"inst_qty":134937,"close":25150,"cum_foreign":177944,"cum_inst":-212304},{"date":"2026-08-28","foreign_qty":-130963,"inst_qty":141910,"close":26600,"cum_foreign":46981,"cum_inst":-70394},{"date":"2026-08-31","foreign_qty":-73953,"inst_qty":66138,"close":26250,"cum_foreign":-26972,"cum_inst":-4256},{"date":"2026-09-01","foreign_qty":-11377,"inst_qty":-6968,"close":25300,"cum_foreign":-38349,"cum_inst":-11224},{"date":"2026-09-02","foreign_qty":-15093,"inst_qty":24146,"close":24700,"cum_foreign":-53442,"cum_inst":12922},{"date":"2026-09-03","foreign_qty":-67944,"inst_qty":51403,"close":25800,"cum_foreign":-121386,"cum_inst":64325},{"date":"2026-09-04","foreign_qty":-69376,"inst_qty":34092,"close":26150,"cum_foreign":-190762,"cum_inst":98417},{"date":"2026-09-07","foreign_qty":-46964,"inst_qty":19504,"close":26500,"cum_foreign":-237726,"cum_inst":117921},{"date":"2026-09-08","foreign_qty":-87549,"inst_qty":66228,"close":26800,"cum_foreign":-325275,"cum_inst":184149},{"date":"2026-09-09","foreign_qty":-121798,"inst_qty":94222,"close":28100,"cum_foreign":-447073,"cum_inst":278371},{"date":"2026-09-10","foreign_qty":-57274,"inst_qty":-9551,"close":27800,"cum_foreign":-504347,"cum_inst":268820},{"date":"2026-09-11","foreign_qty":-54430,"inst_qty":2436,"close":28300,"cum_foreign":-558777,"cum_inst":271256},{"date":"2026-09-14","foreign_qty":-114762,"inst_qty":105676,"close":28350,"cum_foreign":-673539,"cum_inst":376932},{"date":"2026-09-15","foreign_qty":-14331,"inst_qty":71112,"close":27300,"cum_foreign":-687870,"cum_inst":448044},{"date":"2026-09-16","foreign_qty":-42148,"inst_qty":-23329,"close":25500,"cum_foreign":-730018,"cum_inst":424715},{"date":"2026-09-17","foreign_qty":32874,"inst_qty":12005,"close":26150,"cum_foreign":-697144,"cum_inst":436720},{"date":"2026-09-18","foreign_qty":17694,"inst_qty":19277,"close":26050,"cum_foreign":-679450,"cum_inst":455997},{"date":"2026-09-21","foreign_qty":-44782,"inst_qty":82389,"close":27300,"cum_foreign":-724232,"cum_inst":538386},{"date":"2026-09-22","foreign_qty":-48711,"inst_qty":35297,"close":27100,"cum_foreign":-772943,"cum_inst":573683},{"date":"2026-09-23","foreign_qty":-2057,"inst_qty":5523,"close":26400,"cum_foreign":-775000,"cum_inst":579206},{"date":"2026-09-28","foreign_qty":-26167,"inst_qty":53233,"close":27650,"cum_foreign":-801167,"cum_inst":632439},{"date":"2026-09-29","foreign_qty":-58494,"inst_qty":25687,"close":27400,"cum_foreign":-859661,"cum_inst":658126},{"date":"2026-09-30","foreign_qty":-111992,"inst_qty":-20810,"close":27700,"cum_foreign":-971653,"cum_inst":637316},{"date":"2026-10-01","foreign_qty":-93561,"inst_qty":96759,"close":28500,"cum_foreign":-1065214,"cum_inst":734075},{"date":"2026-10-02","foreign_qty":-26335,"inst_qty":7384,"close":27950,"cum_foreign":-1091549,"cum_inst":741459},{"date":"2026-10-06","foreign_qty":-27184,"inst_qty":-39083,"close":26750,"cum_foreign":-1118733,"cum_inst":702376},{"date":"2026-10-07","foreign_qty":11581,"inst_qty":-36232,"close":26700,"cum_foreign":-1107152,"cum_inst":666144},{"date":"2026-10-08","foreign_qty":14177,"inst_qty":3816,"close":26250,"cum_foreign":-1092975,"cum_inst":669960},{"date":"2026-10-12","foreign_qty":46061,"inst_qty":-1417,"close":25450,"cum_foreign":-1046914,"cum_inst":668543},{"date":"2026-10-13","foreign_qty":60873,"inst_qty":4104,"close":25900,"cum_foreign":-986041,"cum_inst":672647},{"date":"2026-10-14","foreign_qty":-15480,"inst_qty":8280,"close":27250,"cum_foreign":-1001521,"cum_inst":680927},{"date":"2026-10-15","foreign_qty":-79873,"inst_qty":55749,"close":25850,"cum_foreign":-1081394,"cum_inst":736676},{"date":"2026-10-16","foreign_qty":-20272,"inst_qty":61856,"close":26700,"cum_foreign":-1101666,"cum_inst":798532},{"date":"2026-10-19","foreign_qty":-37049,"inst_qty":127835,"close":27850,"cum_foreign":-1138715,"cum_inst":926367},{"date":"2026-10-20","foreign_qty":-55799,"inst_qty":51410,"close":27100,"cum_foreign":-1194514,"cum_inst":977777},{"date":"2026-10-21","foreign_qty":-40790,"inst_qty":4069,"close":26150,"cum_foreign":-1235304,"cum_inst":981846},{"date":"2026-10-22","foreign_qty":14204,"inst_qty":37632,"close":26500,"cum_foreign":-1221100,"cum_inst":1019478},{"date":"2026-10-23","foreign_qty":-14179,"inst_qty":15993,"close":25650,"cum_foreign":-1235279,"cum_inst":1035471},{"date":"2026-10-26","foreign_qty":786,"inst_qty":7981,"close":24600,"cum_foreign":-1234493,"cum_inst":1043452},{"date":"2026-10-27","foreign_qty":17775,"inst_qty":8905,"close":25950,"cum_foreign":-1216718,"cum_inst":1052357},{"date":"2026-10-28","foreign_qty":-44586,"inst_qty":61426,"close":26450,"cum_foreign":-1261304,"cum_inst":1113783},{"date":"2026-10-29","foreign_qty":-3143,"inst_qty":15601,"close":25650,"cum_foreign":-1264447,"cum_inst":1129384},{"date":"2026-10-30","foreign_qty":12925,"inst_qty":14753,"close":26050,"cum_foreign":-1251522,"cum_inst":1144137},{"date":"2026-11-02","foreign_qty":6095,"inst_qty":149641,"close":29550,"cum_foreign":-1245427,"cum_inst":1293778},{"date":"2026-11-03","foreign_qty":-39587,"inst_qty":-10097,"close":27100,"cum_foreign":-1285014,"cum_inst":1283681},{"date":"2026-11-04","foreign_qty":-27528,"inst_qty":62837,"close":28250,"cum_foreign":-1312542,"cum_inst":1346518},{"date":"2026-11-05","foreign_qty":-2333,"inst_qty":34690,"close":27250,"cum_foreign":-1314875,"cum_inst":1381208},{"date":"2026-11-06","foreign_qty":123378,"inst_qty":-156798,"close":22050,"cum_foreign":-1191497,"cum_inst":1224410},{"date":"2026-11-09","foreign_qty":9543,"inst_qty":37964,"close":22150,"cum_foreign":-1181954,"cum_inst":1262374},{"date":"2026-11-10","foreign_qty":6047,"inst_qty":94116,"close":24500,"cum_foreign":-1175907,"cum_inst":1356490},{"date":"2026-11-11","foreign_qty":-102789,"inst_qty":138421,"close":26450,"cum_foreign":-1278696,"cum_inst":1494911},{"date":"2026-11-12","foreign_qty":-58480,"inst_qty":-9262,"close":24450,"cum_foreign":-1337176,"cum_inst":1485649},{"date":"2026-11-13","foreign_qty":-13190,"inst_qty":-8241,"close":23850,"cum_foreign":-1350366,"cum_inst":1477408},{"date":"2026-11-16","foreign_qty":32227,"inst_qty":-19952,"close":22700,"cum_foreign":-1318139,"cum_inst":1457456},{"date":"2026-11-17","foreign_qty":29914,"inst_qty":-39181,"close":21900,"cum_foreign":-1288225,"cum_inst":1418275},{"date":"2026-11-18","foreign_qty":-13806,"inst_qty":-18658,"close":21450,"cum_foreign":-1302031,"cum_inst":1399617},{"date":"2026-11-19","foreign_qty":-2892,"inst_qty":20991,"close":22200,"cum_foreign":-1304923,"cum_inst":1420608},{"date":"2026-11-20","foreign_qty":-11512,"inst_qty":-271,"close":20700,"cum_foreign":-1316435,"cum_inst":1420337},{"date":"2026-11-23","foreign_qty":40146,"inst_qty":-23596,"close":19650,"cum_foreign":-1276289,"cum_inst":1396741},{"date":"2026-11-24","foreign_qty":17062,"inst_qty":-51110,"close":19150,"cum_foreign":-1259227,"cum_inst":1345631},{"date":"2026-11-25","foreign_qty":150560,"inst_qty":-133473,"close":18280,"cum_foreign":-1108667,"cum_inst":1212158},{"date":"2026-11-26","foreign_qty":15950,"inst_qty":-10306,"close":18510,"cum_foreign":-1092717,"cum_inst":1201852},{"date":"2026-11-27","foreign_qty":49885,"inst_qty":-1280,"close":19590,"cum_foreign":-1042832,"cum_inst":1200572},{"date":"2026-11-30","foreign_qty":-4838,"inst_qty":13746,"close":20300,"cum_foreign":-1047670,"cum_inst":1214318},{"date":"2026-12-01","foreign_qty":10540,"inst_qty":10723,"close":20550,"cum_foreign":-1037130,"cum_inst":1225041},{"date":"2026-12-02","foreign_qty":20316,"inst_qty":-24969,"close":20300,"cum_foreign":-1016814,"cum_inst":1200072},{"date":"2026-12-03","foreign_qty":8695,"inst_qty":81447,"close":23050,"cum_foreign":-1008119,"cum_inst":1281519}],"ohlcv":[["2026-05-27",37700,38100,35350,35350,156217,39560.0,30345.33],["2026-05-28",35950,35950,33450,34050,169098,39668.0,30390.33],["2026-05-29",34150,34150,30600,31500,354081,39721.0,30429.0],["2026-06-01",30700,32450,29750,30500,416611,39755.0,30460.67],["2026-06-02",29500,30100,28200,29300,366812,39763.0,30479.67],["2026-06-04",29800,30800,28900,29450,174489,39638.0,30499.33],["2026-06-05",29200,29550,28500,29150,126933,39504.0,30501.33],["2026-06-08",26550,27950,26000,26400,139216,39349.0,30492.0],["2026-06-09",26400,27800,26400,27350,195575,39183.0,30485.33],["2026-06-10",27400,28200,26700,28200,124505,39047.0,30490.67],["2026-06-11",27600,27600,25400,26100,441036,38876.0,30483.0],["2026-06-12",27600,30500,27500,29600,350560,38772.0,30501.0],["2026-06-15",32350,32500,30650,31500,322991,38702.0,30522.67],["2026-06-16",30950,32200,30300,31500,244619,38618.0,30539.33],["2026-06-17",34000,35300,32650,33900,730461,38541.0,30584.67],["2026-06-18",34100,34600,30450,30550,374542,38325.0,30616.67],["2026-06-19",30300,30500,28450,29150,196136,38032.0,30648.0],["2026-06-22",28500,29600,27750,28650,178308,37786.0,30677.67],["2026-06-23",28300,29100,26550,26700,254093,37500.0,30688.33],["2026-06-24",26100,28000,25800,26600,162979,37174.0,30695.67],["2026-06-25",26500,27000,24850,25000,233927,36741.0,30696.67],["2026-06-26",24750,25400,22900,23800,245038,36247.0,30689.67],["2026-06-29",23300,28800,23300,26850,227893,35885.0,30705.0],["2026-06-30",26850,26900,24450,24650,312716,35474.0,30710.0],["2026-07-01",24900,27350,24600,26800,246974,35127.0,30734.67],["2026-07-02",26800,26900,24700,24900,189175,34736.0,30749.67],["2026-07-03",24950,25150,23700,24350,176308,34342.0,30757.67],["2026-07-06",24350,24700,23200,24000,193484,33934.0,30769.67],["2026-07-07",23300,23900,22750,23550,184721,33514.0,30778.0],["2026-07-08",22850,24400,22650,23200,224979,33097.0,30784.67],["2026-07-09",22650,23750,22400,22800,154726,32613.0,30782.67],["2026-07-10",23100,24400,22850,23750,100829,32156.0,30789.0],["2026-07-13",24050,24700,22400,22600,164747,32133.0,30781.33],["2026-07-14",22200,22250,21000,21550,135024,31648.0,30780.67],["2026-07-15",21950,22750,21950,22600,83888,31171.0,30788.67],["2026-07-16",22700,22900,21750,22550,70626,30680.0,30777.0],["2026-07-20",22000,22050,20650,20700,120879,30175.0,30759.67],["2026-07-21",20700,20900,20200,20500,100232,29728.0,30752.67],["2026-07-22",21000,21950,21000,21500,74552,29257.0,30738.33],["2026-07-23",21600,23000,21350,23000,84610,28895.0,30721.67],["2026-07-24",23000,25150,22850,24050,324899,28589.0,30709.67],["2026-07-27",24050,24100,22600,22800,93422,28277.0,30694.0],["2026-07-28",22250,22700,21050,21250,66473,27999.0,30683.33],["2026-07-29",21250,21850,19420,20050,130813,27714.0,30663.33],["2026-07-30",19910,21650,19910,20950,92124,27462.0,30650.0],["2026-07-31",21300,21900,20450,21800,214060,27175.0,30629.33],["2026-08-03",21550,22350,21200,21400,69246,26856.0,30609.67],["2026-08-04",21850,22700,21750,22600,55345,26606.0,30608.67],["2026-08-05",23200,23650,22850,23600,73916,26330.0,30597.0],["2026-08-06",23650,23800,22600,23100,50224,25999.0,30591.67],["2026-08-07",23350,23550,22600,23150,108225,25716.0,30595.0],["2026-08-10",23200,25000,23200,24750,104552,25503.0,30608.0],["2026-08-11",24750,25150,24250,24400,73824,25278.0,30612.33],["2026-08-12",24600,24600,22950,23500,147828,25125.0,30625.67],["2026-08-13",23900,23900,22900,23450,105898,25002.0,30643.33],["2026-08-14",24100,24500,23000,23200,149404,24881.0,30658.67],["2026-08-18",23400,23400,22150,22400,108252,24745.0,30664.0],["2026-08-19",21550,21950,21050,21500,59545,24608.0,30666.67],["2026-08-20",21800,22000,21200,21250,71529,24523.0,30669.67],["2026-08-21",21100,21100,20050,20150,100392,24384.0,30660.67],["2026-08-24",20250,21600,20100,21400,110354,24270.0,30658.67],["2026-08-25",21150,22400,20300,22350,101653,24170.0,30625.33],["2026-08-26",22800,25100,22750,24400,499762,24047.0,30595.33],["2026-08-27",23750,25750,23300,25150,326133,23879.0,30564.0],["2026-08-28",24800,27700,24800,26600,442410,23766.0,30555.33],["2026-08-31",25900,27050,25150,26250,248215,23584.0,30538.33],["2026-09-01",26200,26800,24900,25300,128896,23479.0,30527.33],["2026-09-02",24650,25900,24450,24700,115749,23416.0,30521.67],["2026-09-03",25550,26900,25000,25800,225238,23371.0,30523.33],["2026-09-04",25900,26350,25200,26150,127360,23338.0,30522.33],["2026-09-07",26150,26900,25300,26500,119807,23329.0,30527.67],["2026-09-08",27300,27950,26400,26800,285541,23365.0,30536.33],["2026-09-09",27400,28700,27300,28100,304681,23451.0,30545.33],["2026-09-10",27700,28050,26800,27800,214657,23470.0,30549.67],["2026-09-11",27000,29000,26800,28300,296848,23543.0,30549.0],["2026-09-14",28000,29450,27650,27850,333471,23521.0,30530.33],["2026-09-15",28650,29050,26950,27100,352600,23574.0,30539.33],["2026-09-16",27400,27400,25350,25550,254911,23613.0,30538.0],["2026-09-17",25300,27200,25200,26150,184550,23687.0,30537.0],["2026-09-18",26500,26750,25900,26600,151843,23736.0,30525.0],["2026-09-21",26850,29200,26700,27300,369783,23809.0,30525.33],["2026-09-22",27350,28200,26650,27100,198890,23881.0,30506.0],["2026-09-23",27050,27300,26400,26400,109963,23938.0,30492.0],["2026-09-28",26550,28000,26100,27650,172580,24053.0,30483.33],["2026-09-29",27750,27800,26400,27400,119963,24145.0,30464.67],["2026-09-30",29450,29650,27600,28200,299082,24262.0,30460.67],["2026-10-01",28600,29250,27450,28500,225756,24365.0,30436.67],["2026-10-02",28200,28300,27550,27950,75290,24504.0,30415.33],["2026-10-06",27800,27850,26750,26750,175559,24640.0,30395.0],["2026-10-07",27050,27600,26450,26700,140889,24768.0,30382.0],["2026-10-08",26850,27050,26150,26250,102453,24834.0,30364.0],["2026-10-12",26000,26600,25450,25450,98436,24871.0,30349.33],["2026-10-13",24550,26150,24400,25900,148273,24949.0,30339.67],["2026-10-14",26250,27700,26150,27300,254858,25061.0,30338.67],["2026-10-15",26100,26850,24800,25850,247733,25149.0,30345.0],["2026-10-16",26300,27450,25800,26700,183110,25293.0,30364.67],["2026-10-19",25500,28450,25150,27850,264679,25397.0,30373.33],["2026-10-20",27500,28450,27000,27100,124031,25488.0,30351.67],["2026-10-21",27600,28600,26000,26150,192632,25574.0,30343.67],["2026-10-22",26200,27500,25950,26500,154455,25651.0,30338.0],["2026-10-23",25800,26100,25000,25650,65472,25695.0,30292.0],["2026-10-26",25300,26000,24500,24600,67116,25741.0,30257.33],["2026-10-27",24850,26400,24850,25950,104322,25786.0,30246.33],["2026-10-28",26000,26850,25700,26450,123406,25800.0,30221.33],["2026-10-29",26200,26650,25400,25650,89978,25833.0,30197.0],["2026-10-30",25100,26300,25050,26050,96497,25901.0,30183.33],["2026-11-02",25600,29600,25600,29550,412979,26020.0,30139.67],["2026-11-03",29200,29550,26850,27100,191469,26044.0,30058.0],["2026-11-04",27100,29400,26750,28250,268761,26228.0,30035.0],["2026-11-05",28250,29300,27000,27250,202581,26325.0,29971.33],["2026-11-06",24650,25250,19820,22050,899468,26383.0,29891.67],["2026-11-09",21550,22900,20800,22150,211837,26502.0,29843.0],["2026-11-10",22600,24700,22600,24500,278324,26543.0,29773.67],["2026-11-11",24700,27150,24700,26450,261961,26537.0,29701.0],["2026-11-12",26250,26300,23750,24450,190544,26484.0,29613.0],["2026-11-13",24450,25200,23650,23850,100850,26469.0,29533.67],["2026-11-16",23700,24100,21600,22700,92978,26410.0,29413.33],["2026-11-17",21700,22500,21000,21900,163651,26365.0,29275.0],["2026-11-18",22050,22500,20900,21450,82446,26316.0,29150.33],["2026-11-19",21450,22150,21050,22150,61258,26252.0,29027.67],["2026-11-20",21600,21600,20500,20700,65276,26129.0,28875.0],["2026-11-23",20100,20400,19170,19830,108954,26024.6,28705.87],["2026-11-24",20000,20350,19100,19150,322601,25889.0,28516.0],["2026-11-25",18360,18550,17760,18280,303225,25706.2,28342.73],["2026-11-26",18280,18910,18240,18510,93058,25537.8,28170.6],["2026-11-27",18500,19800,18500,19590,103720,25359.0,28005.33],["2026-11-30",19830,20300,19550,20300,91784,25186.4,27837.13],["2026-12-01",20350,21050,20200,20550,103218,25041.2,27675.73],["2026-12-02",20800,21050,20300,20300,62679,24931.2,27513.4],["2026-12-03",20400,23600,20350,23050,338183,24874.2,27371.73]]};
+
+// 주가 차트: 매수후보 페이지(assets/buy-candidates.js bcRenderChart)와 같은 캔들+거래량+MA50/150 옵션
+if (DATA.ohlcv && DATA.ohlcv.length && document.getElementById("priceChart")) {
+    (function () {
+        const bars = DATA.ohlcv;
+        const dates = bars.map(b => b[0]);
+        const closes = bars.map(b => b[4]);
+        const candleData = bars.map(b => [b[1], b[4], b[3], b[2]]);
+        const volColors = closes.map((c, i) =>
+            c >= (i > 0 ? closes[i - 1] : c) ? 'rgba(180,52,42,0.65)' : 'rgba(46,95,163,0.65)'
+        );
+        const hidden = { show: false };
+        const chart = echarts.init(document.getElementById("priceChart"), null, { devicePixelRatio: window.devicePixelRatio || 1 });
+        chart.setOption({
+            animation: false,
+            backgroundColor: '#ffffff',
+            tooltip: { show: false },
+            grid: [
+                { left: 6, right: 6, top: 16, bottom: '27%' },
+                { left: 6, right: 6, top: '75%', bottom: 2 },
+            ],
+            xAxis: [
+                { type: 'category', data: dates, gridIndex: 0, boundaryGap: true,
+                  axisLabel: hidden, axisLine: hidden, axisTick: hidden,
+                  splitLine: { show: true, lineStyle: { color: '#EFF2F6' } } },
+                { type: 'category', data: dates, gridIndex: 1,
+                  axisLabel: hidden, axisLine: hidden, axisTick: hidden,
+                  splitLine: { show: true, lineStyle: { color: '#EFF2F6' } } },
+            ],
+            yAxis: [
+                { scale: true, gridIndex: 0, axisLabel: hidden, axisLine: hidden, axisTick: hidden,
+                  splitLine: { show: true, lineStyle: { color: '#E7EBF1' } } },
+                { scale: true, gridIndex: 1, axisLabel: hidden, axisLine: hidden, axisTick: hidden,
+                  splitLine: { show: false } },
+            ],
+            series: [
+                { type: 'candlestick', name: '주가', xAxisIndex: 0, yAxisIndex: 0, data: candleData, barWidth: '70%',
+                  itemStyle: { color: '#C0392B', color0: '#2E5FA3', borderColor: '#C0392B', borderColor0: '#2E5FA3', borderWidth: 1.1 } },
+                { type: 'line', name: 'MA50', xAxisIndex: 0, yAxisIndex: 0, data: bars.map(b => b[6]),
+                  smooth: true, symbol: 'none', showSymbol: false, lineStyle: { color: '#9B59B6', width: 1.2 } },
+                { type: 'line', name: 'MA150', xAxisIndex: 0, yAxisIndex: 0, data: bars.map(b => b[7]),
+                  smooth: true, symbol: 'none', showSymbol: false, lineStyle: { color: '#27ae60', width: 1.2 } },
+                { type: 'bar', name: '거래량', xAxisIndex: 1, yAxisIndex: 1, data: bars.map(b => b[5]),
+                  itemStyle: { color: (params) => volColors[params.dataIndex] } },
+            ],
+        });
+        window.addEventListener("resize", () => chart.resize());
+    })();
+}
+
+const COLOR_BLUE = "#2a78d6";
+const COLOR_ORANGE = "#eb6834";
+const COLOR_GREEN = "#2f9e6e";
+
+if (DATA.flow && DATA.flow.length) {
+    const flow = DATA.flow;
+    new Chart(document.getElementById("chartFlow"), {
+        data: {
+            labels: flow.map(d => d.date.slice(5)),
+            datasets: [
+                { type: "line", label: "외국인 누적순매수(주)", data: flow.map(d => d.cum_foreign), borderColor: COLOR_BLUE, backgroundColor: COLOR_BLUE, pointRadius: 0, borderWidth: 2, tension: 0.1, yAxisID: "y" },
+                { type: "line", label: "기관 누적순매수(주)", data: flow.map(d => d.cum_inst), borderColor: COLOR_ORANGE, backgroundColor: COLOR_ORANGE, pointRadius: 0, borderWidth: 2, tension: 0.1, yAxisID: "y" },
+                { type: "line", label: "종가(원)", data: flow.map(d => d.close), borderColor: COLOR_GREEN, backgroundColor: "rgba(47,158,110,0.10)", fill: "origin", pointRadius: 0, borderWidth: 2, tension: 0.1, yAxisID: "y1" },
+            ],
+        },
+        options: {
+            responsive: true,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 10 } } } },
+            scales: {
+                x: { ticks: { font: { size: 9 }, maxRotation: 60, minRotation: 45, autoSkip: true, maxTicksLimit: 15 } },
+                y: { position: "left", title: { display: true, text: "누적 순매수(주)", font: { size: 10 } }, ticks: { font: { size: 9 } } },
+                y1: { position: "right", title: { display: true, text: "종가(원)", font: { size: 10 } }, grid: { drawOnChartArea: false }, ticks: { font: { size: 9 } } },
+            },
+        },
+    });
+}
+</script>
+
+<div class="site-footer">© stock-screening</div>
+</body>
+</html>
