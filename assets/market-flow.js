@@ -1,5 +1,5 @@
 // 시장수급 (코스피·코스닥 투자자별 순매수) - data/market_flow.json (collector/export_market_flow.py)
-let mfData = null, mfMk = "KOSPI", mfRange = 60, mfChart = null;
+let mfData = null, mfMk = "KOSPI", mfRange = 60, mfChart = null, mfOscRange = 250, mfOscChart = null;
 const MF_DAYS = 10;
 // 누적 그래프 계열: [열 이름, 색] - 고정 순서(시장을 바꿔도 같은 주체는 같은 색)
 const MF_SERIES = [["외국인", "#257de0"], ["개인", "#f47230"], ["연기금", "#00b894"], ["투신", "#f2a600"], ["사모", "#ee7fac"]];
@@ -19,6 +19,9 @@ async function mfLoad() {
     const rg = document.getElementById("mf-range");
     rg.innerHTML = [20, 60].map(n => `<button type="button" data-n="${n}">${n}일</button>`).join("");
     rg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { mfRange = +b.dataset.n; mfDrawChart(); }));
+    const og = document.getElementById("mf-osc-range");
+    og.innerHTML = [[125, "6개월"], [250, "1년"], [750, "3년"]].map(([n, l]) => `<button type="button" data-n="${n}">${l}</button>`).join("");
+    og.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { mfOscRange = +b.dataset.n; mfDrawOsc(); }));
     mfRender();
 }
 
@@ -54,6 +57,52 @@ function mfRender() {
     document.getElementById("mf-table").innerHTML =
         `<div class="pf-table-wrap"><table class="pf-table mf-table"><thead>${head}</thead><tbody>${body}${foot}</tbody></table></div>`;
     mfDrawChart();
+    mfDrawOsc();
+}
+
+// 외국인+기관 수급 오실레이터 (2026-12-03) - 왼쪽 축 0~100, 오른쪽 축 지수
+function mfDrawOsc() {
+    document.querySelectorAll("#mf-osc-range button").forEach(b => b.classList.toggle("on", +b.dataset.n === mfOscRange));
+    const o = mfData.markets[mfMk].osc;
+    const el = document.getElementById("mf-osc");
+    if (!o) { el.innerHTML = '<p class="placeholder">데이터가 없습니다.</p>'; return; }
+    const n = Math.min(mfOscRange, o.d.length), sl = a => a.slice(-n);
+    const d = sl(o.d), fi = sl(o.fi), last = fi[fi.length - 1];
+    const zone = last == null ? "" : last >= 80 ? " (강한 매수)" : last <= 20 ? " (강한 매도)" : "";
+    document.getElementById("mf-osc-title").textContent =
+        `${mfMkName()} 외국인+기관 수급 오실레이터 · ${d[d.length - 1].slice(5).replace("-", "/")} ${last ?? "-"}${zone}`;
+    if (!mfOscChart) {
+        mfOscChart = echarts.init(el);
+        window.addEventListener("resize", () => mfOscChart.resize());
+    }
+    const line = (name, data, color, extra) => ({ name, type: "line", data, showSymbol: false, connectNulls: false,
+        lineStyle: { width: 1.6, color, ...(extra || {}) }, itemStyle: { color } });
+    mfOscChart.setOption({
+        animation: false,
+        grid: { left: 40, right: 64, top: 36, bottom: 30 },
+        legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 3, textStyle: { color: "#4B5563", fontSize: 12 },
+                  selected: { "외국인": false, "기관": false } },
+        tooltip: { trigger: "axis", axisPointer: { type: "line" },
+                   valueFormatter: v => v == null ? "-" : v.toLocaleString() },
+        xAxis: { type: "category", data: d, boundaryGap: false, axisLine: { lineStyle: { color: "#D7E0EC" } },
+                 axisLabel: { color: "#6B7280", fontSize: 11, formatter: v => v.slice(2, 7).replace("-", "/") }, axisTick: { show: false } },
+        yAxis: [
+            { type: "value", min: 0, max: 100, interval: 20, axisLabel: { color: "#6B7280", fontSize: 11 },
+              splitLine: { lineStyle: { color: "#EEF2F7" } } },
+            { type: "value", scale: true, position: "right", axisLabel: { color: "#6B7280", fontSize: 11, formatter: v => v.toLocaleString() },
+              splitLine: { show: false } },
+        ],
+        series: [
+            { ...line("외국인+기관", fi, "#D9534F", { width: 2 }),
+              markArea: { silent: true, data: [[{ yAxis: 80, itemStyle: { color: "rgba(217,83,79,0.08)" } }, { yAxis: 100 }],
+                                               [{ yAxis: 0, itemStyle: { color: "rgba(31,111,168,0.08)" } }, { yAxis: 20 }]] },
+              markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: "#C5CCD6", type: "dashed", width: 1 },
+                          data: [{ yAxis: 20 }, { yAxis: 50 }, { yAxis: 80 }] } },
+            line("외국인", sl(o.f), "#257de0", { width: 1.2, type: "dashed" }),
+            line("기관", sl(o.i), "#E8A33D", { width: 1.2, type: "dashed" }),
+            { ...line(mfMkName(), sl(o.idx), "#14151A", { width: 1.4 }), yAxisIndex: 1 },
+        ],
+    }, true);
 }
 
 function mfFmt(v) {
