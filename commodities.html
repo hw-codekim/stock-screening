@@ -6,7 +6,7 @@
 <title>원자재 차트</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/us-charts.css">
-<link rel="stylesheet" href="assets/commodities.css?v=4">
+<link rel="stylesheet" href="assets/commodities.css?v=5">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 <div class="container">
     <div class="cm-section">
         <div class="cm-section-title">미국 산업 가격 지표 <span class="us-updated" id="us-updated"></span></div>
-        <p class="uc-note">월간 데이터: FRED(미 노동통계국 생산자물가지수 PPI·IMF 국제가격·연준 산업생산·인구조사국 건설투자·Cass 화물지수), 금·은·백금은 선물 월말 종가(이번 달은 진행 중 값). 방향은 3개월 변화율 기준: +2% 이상 ▲상승, -2% 이하 ▼하락, 그 사이 보합. 표의 행을 누르면 해당 차트로 이동합니다. 차트 아래 관련 종목은 그 가격·물량이 실적에 직접 들어오는 종목만 골라 시가총액 큰 순 최대 5개(해당 종목이 없으면 비움)이고, 각 종목의 <b>실적(매출·영업이익)</b> 상관을 보여줍니다(주가 아님). 지표 분기 평균과 실적을 각각 전년 동기 대비로 바꿔 2019년부터 비교(스피어만). 매출 r·이익 r = 같은 분기, 시차 = 지표가 1~4분기 앞설 때 이익 r이 가장 높은 분기와 값. 대략 0.6 이상 강함, 0.3~0.6 보통, 그 아래는 약함.</p>
+        <p class="uc-note">월간 데이터: FRED(미 노동통계국 생산자물가지수 PPI·IMF 국제가격·연준 산업생산·인구조사국 건설투자·Cass 화물지수), 금·은·백금은 선물 월말 종가(이번 달은 진행 중 값). 방향은 3개월 변화율 기준: +2% 이상 ▲상승, -2% 이하 ▼하락, 그 사이 보합. 표의 행을 누르면 해당 차트로 이동합니다. 차트 아래 <b>관련 종목 실적</b>은 그 가격·물량이 실적에 직접 들어오는 종목만, 시가총액 큰 순 최대 5개(없으면 비움). 지표 분기 평균과 매출·영업이익을 각각 전년 동기 대비(YoY)로 바꿔 2019년부터 비교합니다(주가 아님). <b>관계 r</b> = 같이 움직인 정도(0.6↑ 강함, 0.3↓ 약함) · <b>반영</b> = 지표 변화가 실적에 나타난 시차 · <b>기울기</b> = 지표 YoY +10%일 때 실적 YoY가 평균 몇 % 움직였나 · <b>추정</b> = 반영 시차에 맞는 지표 YoY × 기울기로 본 다음 분기 실적 방향(과거 관계 기준 추정, 예측 아님). 분기 YoY의 * 는 진행 중인 분기(있는 달만 비교).</p>
         <div id="us-body">
             <p class="placeholder">불러오는 중...</p>
         </div>
@@ -46,6 +46,6 @@
 <button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script src="assets/commodities.js?v=6"></script>
+<script src="assets/commodities.js?v=7"></script>
 </body>
 </html>

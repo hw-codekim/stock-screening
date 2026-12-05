@@ -98,3 +98,25 @@
 .us-rel-table td.yoy { text-align: right; padding-right: 6px; font-size: 11px; }
 .us-r { min-width: 34px; box-sizing: border-box; }
 .us-rel-table .lag { display: inline-block; width: 18px; margin-left: 2px; text-align: left; color: #999; font-size: 10.5px; }
+
+/* 관련 종목 실적 표 v2 (12/05): 종목당 두 줄(매출·이익) */
+.us-rel-v2 col.c-name { width: 24%; }
+.us-rel-v2 col.c-k    { width: 9%; }
+.us-rel-v2 col.c-r    { width: 14%; }
+.us-rel-v2 col.c-lag  { width: 16%; }
+.us-rel-v2 col.c-sl   { width: 15%; }
+.us-rel-v2 col.c-est  { width: 22%; }
+.us-rel-v2 th small { font-size: 9.5px; color: #aaa; font-weight: 400; }
+.us-rel-v2 td.n { vertical-align: middle; border-bottom: 1px solid #E3E8EF; }
+.us-rel-v2 tr.second td { border-bottom: 1px solid #E3E8EF; }
+.us-rel-v2 td.k { color: #888; font-size: 10.5px; }
+.us-rel-v2 td.lag { color: #666; font-size: 10.5px; display: table-cell; width: auto; margin: 0; text-align: center; }
+.us-rel-v2 td.sl { font-size: 11px; }
+.us-rel-v2 td.est { text-align: left; padding-left: 8px; white-space: nowrap; font-size: 11px; }
+.us-rel-v2 td.est .up, .us-rel-v2 td.est .down, .us-rel-v2 td.est .flat { font-weight: 700; margin-right: 2px; }
+.us-rel-v2 i.weak { font-style: normal; color: #bbb; font-size: 10.5px; }
+.us-rel-v2 i.flat { font-style: normal; }
+
+.us-qstrip { font-size: 10.5px; color: #777; margin: 2px 0 2px; line-height: 1.6; }
+.us-qstrip .lbl { color: #999; margin-right: 4px; }
+.us-qstrip .qc { display: inline-block; margin-right: 7px; white-space: nowrap; }

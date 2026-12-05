@@ -49,44 +49,71 @@ function renderUsSummary(d) {
         </div>`;
 }
 
-// 관련 종목 상위 5 (지표 vs 매출·영업이익 분기 상관) — ETF 페이지 구성종목 표와 같은 형태
+// 관련 종목 (시총 큰 순 최대 5) — "지표가 이만큼 움직였으니 이 회사 다음 분기 실적은?" 을 읽는 표
+// 종목마다 두 줄(매출·영업이익): 관계 r · 반영 시차 · 기울기(지표 +10% 일 때) · 다음 분기 추정
 function rSpan(r) {
     if (r == null) return '-';
     const cls = r >= 0.6 ? "s3" : r >= 0.3 ? "s2" : r <= -0.3 ? "n2" : "s1";
     return `<span class="us-r ${cls}">${r.toFixed(2)}</span>`;
 }
 
-function yoyShort(p) {
-    if (p == null) return '<i class="flat">-</i>';
-    const v = Math.abs(p) >= 100 ? Math.round(p) : p.toFixed(0);
-    return `<b class="${pctCls(p)}">${p > 0 ? "+" : ""}${v}%</b>`;
+function signPct(v, digits = 0) {
+    if (v == null) return '-';
+    const a = Math.abs(v);
+    const txt = a >= 100 ? (v > 0 ? "+100%↑" : "-100%↓") : `${v > 0 ? "+" : ""}${v.toFixed(digits)}%`;
+    return `<b class="${pctCls(v)}">${txt}</b>`;
+}
+
+function lagText(l) { return l == null ? '-' : l === 0 ? '같은 분기' : `${l}분기 뒤`; }
+
+function shortQ(q) { return q ? `${q.slice(2, 4)}.${q.slice(5)}Q` : ''; }   // 2026Q4 → 26.4Q
+
+function estCell(m) {
+    if (!m || m.dir === "na") return '<td class="est"><i class="flat">-</i></td>';
+    if (m.dir === "weak") return '<td class="est"><i class="weak">관계 약함</i></td>';
+    const icon = { up: "▲", down: "▼", flat: "―" }[m.dir];
+    const cls = { up: "up", down: "down", flat: "flat" }[m.dir];
+    const src = `지표 ${m.src_q}${m.src_months && m.src_months < 3 ? `(${m.src_months}개월)` : ""} YoY ${m.src_yoy > 0 ? "+" : ""}${m.src_yoy}%`;
+    const tip = m.est != null ? `${src} × 기울기 → 약 ${m.est > 0 ? "+" : ""}${m.est}%` : `${src} (이익률이 낮아 크기는 생략)`;
+    const amt = m.est != null ? ` ${signPct(m.est)}` : "";
+    return `<td class="est" title="${tip}"><span class="${cls}">${icon}</span>${amt}</td>`;
 }
 
 function relatedHtml(it) {
     const rel = it.related || [];
     if (rel.length === 0) return '';
-    const lastQ = rel.map(r => r.last_q).filter(Boolean).sort().pop() || "";
-    // 열 6개 고정 폭(colgroup) + 머리글 두 줄 — 칸마다 값 하나만 넣어 줄이 어긋나지 않게
-    const rows = rel.map(r => `
-        <tr><td class="n" title="${r.name} (${r.code}) · ${r.n}개 분기"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>
-            <td>${rSpan(r.r_rev)}</td><td>${rSpan(r.r_op)}</td>
-            <td title="지표가 ${r.lag}분기 앞설 때 영업이익 r">${rSpan(r.r_lag)}<span class="lag">${r.lag ? `${r.lag}Q` : ""}</span></td>
-            <td class="yoy">${yoyShort(r.rev_yoy)}</td><td class="yoy">${yoyShort(r.op_yoy)}</td></tr>`).join("");
+    const tq = rel.map(r => r.target_q).sort().pop();
+    const row = (r, m, label, first) => `
+        <tr class="${first ? "first" : "second"}">
+            ${first ? `<td class="n" rowspan="2" title="${r.name} (${r.code}) · ${r.n}개 분기 · ${r.last_q} 실적 YoY 매출 ${r.last_rev_yoy ?? "-"}% / 이익 ${r.last_op_yoy ?? "-"}%"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>` : ""}
+            <td class="k">${label}</td>
+            <td>${rSpan(m.r)}</td>
+            <td class="lag">${lagText(m.lag)}</td>
+            <td class="sl">${m.sens10 == null ? '-' : signPct(m.sens10)}</td>
+            ${estCell(m)}
+        </tr>`;
+    const rows = rel.map(r => row(r, r.rev, "매출", true) + row(r, r.op, "이익", false)).join("");
     return `
         <div class="us-rel">
-            <div class="us-rel-title">관련 종목 <span>시총 상위 ${rel.length} · 실적 상관(분기 전년 동기 대비, 2019~)</span></div>
-            <table class="us-rel-table">
-                <colgroup><col class="c-name"><col class="c-r"><col class="c-r"><col class="c-lag"><col class="c-yoy"><col class="c-yoy"></colgroup>
-                <thead>
-                    <tr><th rowspan="2">종목</th>
-                        <th colspan="2" class="grp" title="지표 분기평균 YoY vs 같은 분기 실적 YoY">같은 분기 r</th>
-                        <th rowspan="2" title="지표가 1~4분기 앞설 때 영업이익 r 이 가장 높은 값과 시차">선행<br>이익 r</th>
-                        <th colspan="2" class="grp" title="최근 분기 전년 동기 대비">${lastQ} YoY</th></tr>
-                    <tr><th>매출</th><th>이익</th><th>매출</th><th>이익</th></tr>
-                </thead>
+            <div class="us-rel-title">관련 종목 실적 <span>시총 상위 ${rel.length} · 2019~ 분기 실적과의 관계 · 추정은 과거 관계 기준</span></div>
+            <table class="us-rel-table us-rel-v2">
+                <colgroup><col class="c-name"><col class="c-k"><col class="c-r"><col class="c-lag"><col class="c-sl"><col class="c-est"></colgroup>
+                <thead><tr><th>종목</th><th></th>
+                    <th title="지표 YoY 와 실적 YoY 의 상관(스피어만). 0.6↑ 강함, 0.3~0.6 보통, 0.3↓ 약함">관계 r</th>
+                    <th title="지표 변화가 실적에 반영되는 시차(상관이 가장 높은 시차)">반영</th>
+                    <th title="지표 YoY 가 +10% 일 때 실적 YoY 가 평균 몇 % 움직였나">기울기<br><small>지표+10%</small></th>
+                    <th title="반영 시차에 맞는 지표 분기 YoY × 기울기 (r 0.3 미만은 '관계 약함')">${tq}<br><small>추정</small></th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
         </div>`;
+}
+
+// 지표 분기 평균 YoY (실적 비교와 같은 기준) — 진행 중 분기는 있는 달만
+function qStripHtml(it) {
+    const q = it.q_yoy || [];
+    if (q.length === 0) return '';
+    return `<div class="us-qstrip"><span class="lbl">분기 평균 YoY</span>${q.map(x => `
+        <span class="qc" title="${x.q}${x.months < 3 ? ` (${x.months}개월만 반영)` : ""}">${shortQ(x.q)}${x.months < 3 ? "*" : ""} ${signPct(x.yoy)}</span>`).join("")}</div>`;
 }
 
 function renderUsCards(d) {
@@ -104,6 +131,7 @@ function renderUsCards(d) {
                         · 3개월 <b class="${pctCls(it.chg3m)}">${pctText(it.chg3m)}</b>
                         · 1년 <b class="${pctCls(it.chg12m)}">${pctText(it.chg12m)}</b></div>
                     <div class="us-chart" data-id="${it.id}"></div>
+                    ${qStripHtml(it)}
                     ${relatedHtml(it)}
                 </div>`).join("")}
             </div>
