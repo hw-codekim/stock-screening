@@ -57,3 +57,21 @@
 .us-card-head .uc-card-label { margin-bottom: 0; }
 .us-card-sub { font-size: 0.72rem; color: #777; margin: 4px 0 2px; line-height: 1.4; }
 .us-chart { width: 100%; height: 190px; }
+
+/* 관련 종목 표 — ETF 페이지 구성종목 표(ec-h-*)와 같은 모양 */
+.us-rel { margin-top: 6px; border-top: 1px solid #EEF1F5; padding-top: 6px; font-size: 11.5px; }
+.us-rel-title { font-weight: 600; color: #333; margin-bottom: 3px; }
+.us-rel-title span { font-weight: 400; color: #999; font-size: 11px; margin-left: 4px; }
+.us-rel-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.us-rel-table th { color: #888; font-weight: 500; text-align: right; padding: 2px 3px; border-bottom: 1px solid #EEF1F5; }
+.us-rel-table th:first-child { text-align: left; width: 38%; }
+.us-rel-table td { padding: 2px 3px; text-align: right; font-variant-numeric: tabular-nums; }
+.us-rel-table td.n { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.us-rel-table td.n a { color: #14213D; text-decoration: none; }
+.us-rel-table td.n a:hover { text-decoration: underline; }
+.us-r { display: inline-block; min-width: 38px; padding: 0 4px; border-radius: 3px; font-weight: 600; text-align: center; }
+.us-r.s3 { background: #F6D5D1; color: #9E2B22; }   /* r ≥ 0.4 */
+.us-r.s2 { background: #FBECEA; color: #B4342A; }   /* 0.2 ~ 0.4 */
+.us-r.s1 { color: #999; font-weight: 500; }          /* -0.2 ~ 0.2 */
+.us-r.n2 { background: #EAF0F8; color: #2E5FA3; }   /* ≤ -0.2 */
+.us-rel-note { color: #aaa; font-size: 10.5px; margin-top: 3px; }

@@ -31,7 +31,7 @@ function renderUsSummary(d) {
     const rows = d.groups.map(g => {
         const head = `<tr class="us-grp"><td colspan="7">${g.category}</td></tr>`;
         const body = g.items.map(it => `
-            <tr class="us-row" data-target="us-card-${it.id}">
+            <tr class="us-row" data-target="us-card-${it.key}">
                 <td class="us-name">${it.label}<span class="us-unit">${it.unit}</span></td>
                 <td>${it.date}</td>
                 <td class="us-num">${fmtVal(it.last)}</td>
@@ -49,13 +49,38 @@ function renderUsSummary(d) {
         </div>`;
 }
 
+// 관련 종목 상위 5 (월간 변화율 상관) — ETF 페이지 구성종목 표와 같은 형태
+function rCell(r) {
+    if (r == null) return '<td>-</td>';
+    const cls = r >= 0.4 ? "s3" : r >= 0.2 ? "s2" : r <= -0.2 ? "n2" : "s1";
+    return `<td><span class="us-r ${cls}">${r.toFixed(2)}</span></td>`;
+}
+
+function relatedHtml(it) {
+    const rel = it.related || [];
+    if (rel.length === 0) return '';
+    const rows = rel.map(r => `
+        <tr><td class="n" title="${r.name} (${r.code}) · ${r.n}개월"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>
+            ${rCell(r.r0)}${rCell(r.r1)}
+            <td class="${pctCls(r.ret12m)}">${pctText(r.ret12m)}</td></tr>`).join("");
+    return `
+        <div class="us-rel">
+            <div class="us-rel-title">관련 종목 <span>월간 변화율 상관 상위 ${rel.length} · 2019~</span></div>
+            <table class="us-rel-table">
+                <thead><tr><th>종목</th><th title="같은 달 지표 변화율 vs 주가 변화율">동행 r</th>
+                    <th title="지표 변화율(t) vs 다음 달 주가 변화율(t+1)">선행 r</th><th>주가 1년</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>`;
+}
+
 function renderUsCards(d) {
     return d.groups.map(g => `
         <div class="uc-sector">
             <div class="uc-sector-title">${g.category}</div>
             <div class="uc-grid">
                 ${g.items.map(it => `
-                <div class="uc-card" id="us-card-${it.id}">
+                <div class="uc-card" id="us-card-${it.key}">
                     <div class="us-card-head">
                         <div class="uc-card-label">${it.label}</div>
                         ${trendBadge(it.trend)}
@@ -64,6 +89,7 @@ function renderUsCards(d) {
                         · 3개월 <b class="${pctCls(it.chg3m)}">${pctText(it.chg3m)}</b>
                         · 1년 <b class="${pctCls(it.chg12m)}">${pctText(it.chg12m)}</b></div>
                     <div class="us-chart" data-id="${it.id}"></div>
+                    ${relatedHtml(it)}
                 </div>`).join("")}
             </div>
         </div>`).join("");

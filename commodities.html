@@ -6,7 +6,7 @@
 <title>원자재 차트</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/us-charts.css">
-<link rel="stylesheet" href="assets/commodities.css?v=1">
+<link rel="stylesheet" href="assets/commodities.css?v=2">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
 <div class="container">
     <div class="cm-section">
         <div class="cm-section-title">미국 산업 가격 지표 <span class="us-updated" id="us-updated"></span></div>
-        <p class="uc-note">FRED 월간 데이터(미 노동통계국 생산자물가지수 PPI·IMF 국제가격·연준 산업생산·인구조사국 건설투자·Cass 화물지수). 방향은 3개월 변화율 기준: +2% 이상 ▲상승, -2% 이하 ▼하락, 그 사이 보합. 표의 행을 누르면 해당 차트로 이동합니다.</p>
+        <p class="uc-note">월간 데이터: FRED(미 노동통계국 생산자물가지수 PPI·IMF 국제가격·연준 산업생산·인구조사국 건설투자·Cass 화물지수), 금·은·백금은 선물 월말 종가(이번 달은 진행 중 값). 방향은 3개월 변화율 기준: +2% 이상 ▲상승, -2% 이하 ▼하락, 그 사이 보합. 표의 행을 누르면 해당 차트로 이동합니다. 차트 아래 관련 종목은 산업 연관 후보 중 2019년 이후 월간 변화율 상관(스피어만)이 높은 5개입니다. 동행 = 같은 달, 선행 = 지표가 한 달 앞설 때. 대략 0.4 이상 강함, 0.2~0.4 보통, 그 아래는 거의 무관.</p>
         <div id="us-body">
             <p class="placeholder">불러오는 중...</p>
         </div>
@@ -40,12 +40,12 @@
             <p class="placeholder">불러오는 중...</p>
         </div>
     </div>
-    <div class="site-footer">차트 출처: FRED(St. Louis Fed), sunsirs.com</div>
+    <div class="site-footer">차트 출처: FRED(St. Louis Fed), Yahoo Finance, sunsirs.com</div>
 </div>
 
 <button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script src="assets/commodities.js?v=2"></script>
+<script src="assets/commodities.js?v=3"></script>
 </body>
 </html>
