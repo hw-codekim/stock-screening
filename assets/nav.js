@@ -17,6 +17,7 @@
             ["commodities.html", "원자재"],
             ["etf-charts.html", "ETF"],
             ["trade.html", "수출입"],
+            ["channel.html", "채널"],
         ] },
         { name: "종목서칭", pages: [
             ["buy-candidates.html", "매수후보"],

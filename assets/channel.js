@@ -1,0 +1,133 @@
+// 차트 → 채널: 반도체 종목 하락채널 (data/channel.json, collector/export_channel.py) - 2026-12-05
+let chData = null, chTab = "all", chObs = null;
+const CH_GROUPS = [["above", "돌파 후 상단 위"], ["back", "돌파 후 채널 복귀"], ["in", "채널 안"]];
+const CH_PURPLE = "#8E44AD";
+
+async function chLoad() {
+    try {
+        chData = await (await fetch("data/channel.json")).json();
+    } catch (e) {
+        document.getElementById("ch-body").innerHTML = '<p class="placeholder">데이터를 불러오지 못했습니다.</p>';
+        return;
+    }
+    document.getElementById("ch-generated-at").textContent = `기준: ${chData.asof} 종가 · 갱신 ${chData.generated_at}`;
+    const cnt = k => chData.items.filter(it => it.status === k).length;
+    const tabs = [["all", `전체 채널 ${chData.items.length}`], ...CH_GROUPS.map(([k, l]) => [k, `${l} ${cnt(k)}`]),
+                  ["none", `채널 없음 ${chData.none.length}`]];
+    const el = document.getElementById("ch-tabs");
+    el.innerHTML = tabs.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join("");
+    el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { chTab = b.dataset.k; chRender(); }));
+    chRender();
+}
+
+const chPct = v => `${v > 0 ? "+" : ""}${v}%`;
+const chDate = s => s.slice(5).replace("-", "/");
+
+function chInfo(it) {
+    const ch = `채널 ${chDate(it.chan_from)}~ <b>${chPct(it.drop)}</b> · 고점 ${it.touches}개`;
+    if (it.status === "in")
+        return `${ch} · 위쪽 선 ${it.up_now.toLocaleString()} (<b>${chPct(it.gap)}</b> 아래) · 채널 안 위치 <b>${it.pos}</b>`;
+    const vol = it.volx == null ? "" : ` · 거래량 <span class="${it.volx >= chData.vol_x ? "ch-hot" : ""}">${it.volx}배</span>`;
+    return `${ch}<br>돌파 ${chDate(it.brk)} (${it.brk_days}거래일 전)${vol} · 연장선 ${it.up_now.toLocaleString()} 대비 <b>${chPct(it.gap)}</b>`;
+}
+
+function chCard(it) {
+    const lbl = CH_GROUPS.find(g => g[0] === it.status)[1];
+    const dc = it.day > 0 ? "#B4342A" : it.day < 0 ? "#2E5FA3" : "#555";
+    return `<div class="kc-card">
+        <div class="kc-card-label"><div class="kc-card-left"><span class="kc-card-name">${it.name}</span>
+            <span class="ch-badge ${it.status}">${lbl}</span></div>
+            <span class="kc-card-mktcap">${(it.cap / 10000).toFixed(it.cap >= 100000 ? 0 : 1)}조</span></div>
+        <div class="kc-card-sub"><span class="kc-card-mid">${it.mid} · ${it.code}</span><span class="kc-card-market">${it.market}</span></div>
+        <div class="kc-card-price">${it.close.toLocaleString()}원 <span style="color:${dc};font-weight:600">${chPct(it.day)}</span> · 6개월 ${chPct(it.chg6)}</div>
+        <div class="ch-info">${chInfo(it)}</div>
+        <div class="kc-chart ch-chart" data-code="${it.code}"></div>
+    </div>`;
+}
+
+function chRender() {
+    document.querySelectorAll("#ch-tabs button").forEach(b => b.classList.toggle("on", b.dataset.k === chTab));
+    const body = document.getElementById("ch-body");
+    if (chObs) chObs.disconnect();
+    document.querySelectorAll(".ch-chart").forEach(el => { const c = echarts.getInstanceByDom(el); if (c) c.dispose(); });
+    if (chTab === "none") {
+        body.innerHTML = `<div class="kc-sector"><div class="kc-sector-title">최근 6개월 하락채널 없음<span class="kc-sector-count">${chData.none.length}종목 · 시총순 · 6개월 등락</span></div>
+            <div class="ch-none">${chData.none.map(it => `<span>${it.name} <em class="${it.chg6 >= 0 ? "up" : "down"}">${chPct(it.chg6)}</em></span>`).join("")}</div></div>`;
+        return;
+    }
+    const groups = CH_GROUPS.filter(([k]) => chTab === "all" || chTab === k);
+    body.innerHTML = groups.map(([k, l]) => {
+        const its = chData.items.filter(it => it.status === k);
+        if (!its.length) return "";
+        return `<div class="kc-sector"><div class="kc-sector-title">${l}<span class="kc-sector-count">${its.length}종목</span></div>
+            <div class="kc-grid ch-grid">${its.map(chCard).join("")}</div></div>`;
+    }).join("");
+    const byCode = Object.fromEntries(chData.items.map(it => [it.code, it]));
+    const draw = el => { if (!el.dataset.done) { el.dataset.done = "1"; chDraw(el, byCode[el.dataset.code]); } };
+    if (!("IntersectionObserver" in window)) { document.querySelectorAll(".ch-chart").forEach(draw); return; }
+    chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(e.target); chObs.unobserve(e.target); } }),
+                                     { rootMargin: "300px" });
+    document.querySelectorAll(".ch-chart").forEach(el => chObs.observe(el));
+}
+
+function chDraw(el, it) {
+    const chart = echarts.init(el);
+    window.addEventListener("resize", () => chart.resize());
+    const dates = it.d.map(s => `${s.slice(2, 4)}/${s.slice(4)}`);
+    const ohlc = it.o.map((o, i) => [o, it.c[i], it.l[i], it.h[i]]);
+    const vol = it.v.map((v, i) => ({ value: v, itemStyle: { color: i === it.bx ? "#E67E22" : (it.c[i] >= it.o[i] ? "rgba(192,57,43,.55)" : "rgba(46,95,163,.55)") } }));
+    const line = (name, data, color, extra) => ({ name, type: "line", data, showSymbol: false, connectNulls: false, silent: true,
+        xAxisIndex: 0, yAxisIndex: 0, lineStyle: { color, width: 1.2, ...(extra || {}) }, itemStyle: { color } });
+    const pts = it.tp.map(i => ({ coord: [i, it.h[i]], value: "" }));
+    const series = [
+        { name: "일봉", type: "candlestick", data: ohlc, xAxisIndex: 0, yAxisIndex: 0,
+          itemStyle: { color: "#C0392B", color0: "#2E5FA3", borderColor: "#C0392B", borderColor0: "#2E5FA3" },
+          markPoint: { silent: true, data: [
+              ...pts.map(p => ({ ...p, symbol: "triangle", symbolRotate: 180, symbolSize: 9, symbolOffset: [0, -9], itemStyle: { color: CH_PURPLE } })),
+              ...(it.bx != null ? [{ coord: [it.bx, it.c[it.bx]], value: "", symbol: "circle", symbolSize: 12,
+                                     itemStyle: { color: "rgba(0,0,0,0)", borderColor: "#E67E22", borderWidth: 2 } }] : []),
+          ], label: { show: false } } },
+        line("20일선", it.ma20, "#F39C12"),
+        line("50일선", it.ma50, "#2E86C1"),
+        { ...line("채널 위", it.up, CH_PURPLE, { width: 1.8 }) },
+        { ...line("채널 아래", it.lo, CH_PURPLE, { width: 1.8 }),
+          areaStyle: undefined },
+    ];
+    if (it.up2) series.push(line("연장 위", it.up2, CH_PURPLE, { width: 1.3, type: "dashed" }),
+                            line("연장 아래", it.lo2, CH_PURPLE, { width: 1.3, type: "dashed", opacity: .6 }));
+    series.push({ name: "거래량", type: "bar", data: vol, xAxisIndex: 1, yAxisIndex: 1, barWidth: "70%" });
+    const lows = it.l.concat(it.lo.filter(v => v != null)), highs = it.h;
+    const ymin = Math.min(...lows), ymax = Math.max(...highs), pad = (ymax - ymin) * 0.04;
+    chart.setOption({
+        animation: false,
+        grid: [{ left: 58, right: 10, top: 10, height: "66%" }, { left: 58, right: 10, top: "78%", bottom: 22 }],
+        tooltip: { trigger: "axis", axisPointer: { type: "cross", link: [{ xAxisIndex: "all" }] },
+            formatter: ps => {
+                const i = ps[0].dataIndex;
+                return `${dates[i]}<br>시 ${it.o[i].toLocaleString()} 고 ${it.h[i].toLocaleString()}<br>저 ${it.l[i].toLocaleString()} 종 ${it.c[i].toLocaleString()}`
+                    + (it.up[i] != null ? `<br>채널 위 ${it.up[i].toLocaleString()}` : it.up2 && it.up2[i] != null ? `<br>연장선 ${it.up2[i].toLocaleString()}` : "")
+                    + `<br>거래량 ${it.v[i].toLocaleString()}`;
+            } },
+        axisPointer: { link: [{ xAxisIndex: "all" }] },
+        xAxis: [
+            { type: "category", data: dates, gridIndex: 0, axisLabel: { show: false }, axisTick: { show: false },
+              axisLine: { lineStyle: { color: "#D7E0EC" } }, splitLine: { show: true, lineStyle: { color: "#EFF2F6" } } },
+            { type: "category", data: dates, gridIndex: 1, axisLabel: { color: "#888", fontSize: 10 }, axisTick: { show: false },
+              axisLine: { lineStyle: { color: "#D7E0EC" } } },
+        ],
+        yAxis: [
+            { gridIndex: 0, min: Math.floor(ymin - pad), max: Math.ceil(ymax + pad), axisLabel: { color: "#888", fontSize: 10, formatter: v => v.toLocaleString() },
+              splitLine: { lineStyle: { color: "#E7EBF1" } } },
+            { gridIndex: 1, axisLabel: { show: false }, splitLine: { show: false } },
+        ],
+        series,
+    });
+}
+
+const chTopBtn = document.getElementById("scroll-top-btn");
+if (chTopBtn) {
+    chTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => chTopBtn.classList.toggle("visible", window.scrollY > 400));
+}
+
+chLoad();

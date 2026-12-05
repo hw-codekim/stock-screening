@@ -1,0 +1,25 @@
+.ch-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.76rem; color: #555; margin: -4px 0 12px; }
+.ch-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.ch-ln { display: inline-block; width: 18px; border-top: 2px solid #8E44AD; }
+.ch-dash { border-top-style: dashed; }
+.ch-tri { font-style: normal; color: #8E44AD; font-size: 0.7rem; }
+.ch-dot { display: inline-block; width: 9px; height: 9px; border: 2px solid #E67E22; border-radius: 50%; }
+.ch-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ch-tabs button { border: 1px solid #D7E0EC; background: #fff; color: #14315C; font-size: 0.82rem; padding: 5px 12px; border-radius: 3px; cursor: pointer; }
+.ch-tabs button.on { background: #14315C; color: #fff; border-color: #14315C; }
+.ch-grid { grid-template-columns: repeat(2, 1fr); }
+.ch-info { font-size: 0.74rem; color: #555; margin-bottom: 6px; line-height: 1.45; }
+.ch-info b { color: #14213D; font-weight: 600; }
+.ch-info .ch-hot { color: #C0392B; font-weight: 700; }
+.ch-badge { font-size: 0.66rem; border-radius: 3px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; font-weight: 600; }
+.ch-badge.above { background: #FDECEA; color: #C0392B; }
+.ch-badge.back { background: #FFF4E0; color: #B9770E; }
+.ch-badge.in { background: #F1E8F7; color: #7D3C98; }
+.ch-chart { height: 330px; }
+.ch-none { font-size: 0.82rem; color: #444; line-height: 1.9; }
+.ch-none span { display: inline-block; margin-right: 14px; white-space: nowrap; }
+.ch-none .up { color: #B4342A; } .ch-none .down { color: #2E5FA3; }
+.ch-help { margin-top: 20px; font-size: 0.8rem; color: #666; }
+.ch-help summary { cursor: pointer; color: #14315C; font-weight: 600; padding: 6px 0; }
+.ch-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 900px) { .ch-grid { grid-template-columns: 1fr; } }

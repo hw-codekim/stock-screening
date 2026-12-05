@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하락채널</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/kr-charts.css?v=6">
+<link rel="stylesheet" href="assets/channel.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>하락채널</h1>
+            <div class="sub">반도체 종목 최근 6개월 하락채널 · 채널 안 / 돌파 / 복귀</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=12"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <p class="kc-note">업종 대분류 반도체 · 코스피 5000억↑ · 코스닥 3000억↑ (우선주·스팩 제외) · 최근 6개월 일봉 · <span id="ch-generated-at"></span></p>
+    <div class="ch-legend">
+        <span><i class="ch-ln ch-solid"></i>하락채널</span>
+        <span><i class="ch-ln ch-dash"></i>돌파 후 연장선</span>
+        <span><i class="ch-tri">▼</i>채널 고점(선 근처)</span>
+        <span><i class="ch-dot"></i>돌파일 (종가가 위쪽 선 위)</span>
+        <span><i class="ch-ln" style="border-color:#F39C12"></i>20일선</span>
+        <span><i class="ch-ln" style="border-color:#2E86C1"></i>50일선</span>
+    </div>
+    <div class="ch-tabs" id="ch-tabs"></div>
+    <div id="ch-body">
+        <p class="placeholder">불러오는 중...</p>
+    </div>
+    <details class="ch-help">
+        <summary>채널 그리는 방법</summary>
+        <ul>
+            <li>피벗 고점 = 앞뒤 5거래일 중 가장 높은 고가. 최근 6개월 안에서 높은 피벗부터 채널 시작점으로 시도합니다.</li>
+            <li>위쪽 선: 시작 고점과 이후 고점 하나를 이어 다른 고점이 모두 아래에 오는 선(접선), 안 되면 고점들의 로그 회귀선을 모든 고점을 덮도록 올린 선.</li>
+            <li>채널 끝 = 시작 뒤 처음으로 종가가 위쪽 선을 넘은 날(돌파일). 그 전까지 고가가 선을 1.5% 넘지 않고, 선 근처(7% 이내) 고점 3개 이상, 길이 25거래일 이상, 채널 기간 하락 12% 이상일 때만 채널로 봅니다.</li>
+            <li>아래쪽 선은 위쪽 선과 평행하게 채널 기간 최저 저점에 맞춥니다.</li>
+            <li>상태: <b>돌파 후 상단 위</b> = 돌파 뒤 지금 종가도 연장선 위, <b>돌파 후 복귀</b> = 돌파했다가 다시 연장선 아래, <b>채널 안</b> = 아직 돌파 전(채널 안 위치 0 = 아래쪽 선, 100 = 위쪽 선).</li>
+            <li>거래량 배수 = 돌파일 거래량 ÷ 직전 20일 평균. 1.5배 이상이면 빨간 글씨.</li>
+            <li>자동 판정이라 고점이 한 줄로 서지 않는 종목은 선이 느슨할 수 있습니다. 백테스트(2022~)상 채널 돌파 자체는 바닥 신호가 아니었습니다(60일 안에 채널 저점 이탈 45%) — 참고용.</li>
+            <li>매 영업일 장마감 후 갱신.</li>
+        </ul>
+    </details>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/channel.js?v=1"></script>
+</body>
+</html>
