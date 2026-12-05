@@ -73,7 +73,7 @@ function relatedHtml(it) {
             <td class="yoy">${yoyShort(r.rev_yoy)} / ${yoyShort(r.op_yoy)}</td></tr>`).join("");
     return `
         <div class="us-rel">
-            <div class="us-rel-title">관련 종목 <span>실적 상관 상위 ${rel.length} · 분기 전년 동기 대비 · 2019~</span></div>
+            <div class="us-rel-title">관련 종목 <span>시총 상위 ${rel.length} · 실적 상관(분기 전년 동기 대비, 2019~)</span></div>
             <table class="us-rel-table">
                 <thead><tr><th>종목</th>
                     <th title="지표 분기평균 YoY vs 같은 분기 매출 YoY">매출 r</th>
