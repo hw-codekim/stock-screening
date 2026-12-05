@@ -1,0 +1,12 @@
+.bl-grid { grid-template-columns: repeat(3, 1fr); }
+.bl-chart { height: 220px; }
+.bl-kpi { font-size: 0.78rem; color: #444; margin-bottom: 4px; }
+.bl-kpi b { color: #14213D; }
+.bl-kpi .up { color: #B4342A; font-weight: 600; } .bl-kpi .down { color: #2E5FA3; font-weight: 600; }
+.bl-kpi .stale { color: #999; font-size: 0.7rem; margin-left: 4px; }
+.bl-note { font-size: 0.7rem; color: #9A6B00; background: #FFF8E6; border-radius: 3px; padding: 2px 6px; margin-bottom: 4px; }
+.bl-help { margin-top: 20px; font-size: 0.8rem; color: #666; }
+.bl-help summary { cursor: pointer; color: #14315C; font-weight: 600; padding: 6px 0; }
+.bl-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 900px) { .bl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .bl-grid { grid-template-columns: 1fr; } }

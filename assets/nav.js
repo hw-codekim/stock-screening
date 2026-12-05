@@ -39,6 +39,7 @@
         { name: "기업분석", href: "company.html", pages: [["company.html", "기업분석"]] },
         { name: "기타", pages: [
             ["tw-revenue.html", "대만월매출"],
+            ["backlog.html", "수주잔고"],
         ] },
     ];
 

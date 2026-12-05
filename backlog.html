@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수주잔고</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/kr-charts.css?v=6">
+<link rel="stylesheet" href="assets/backlog.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>수주잔고</h1>
+            <div class="sub">DART 분기·반기·사업보고서 '매출 및 수주상황' · 업종별 분기 수주잔고 추이</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=13"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <p class="kc-note">시총 2000억 이상 중 수주잔고를 공시하는 종목 · 막대 = 분기말 수주잔고, 선 = 전 분기 대비(QoQ) · <span id="bl-generated-at"></span></p>
+    <div class="search-bar">
+        <select id="bl-sec"></select>
+        <select id="bl-sort">
+            <option value="cap">시가총액순</option>
+            <option value="qoq">최근 QoQ 높은 순</option>
+            <option value="yoy">최근 YoY 높은 순</option>
+        </select>
+        <input type="text" id="bl-search" placeholder="종목명 검색">
+    </div>
+    <div class="summary-line" id="bl-count">불러오는 중...</div>
+    <div id="bl-body"><p class="placeholder">불러오는 중...</p></div>
+    <details class="bl-help">
+        <summary>데이터 설명</summary>
+        <ul>
+            <li>수주잔고 = 계약했지만 아직 매출로 잡히지 않은 금액(분기말 기준). 늘면 앞으로 매출이 될 일감이 쌓인다는 뜻입니다.</li>
+            <li>DART 보고서 표에서 자동 추출합니다(합계 행 → 없으면 항목 합산). 회사마다 표 형식이 달라 일부는 사업부문 전체 합계이거나 다른 사업이 섞여 있을 수 있습니다(카드에 주석 표시).</li>
+            <li>단위는 회사 공시 그대로 억원 또는 백만달러. QoQ = 전 분기 대비, YoY = 1년 전 같은 분기 대비.</li>
+            <li>최근 분기 보고서가 아직 반영되지 않은 종목은 마지막 분기를 회색으로 표시합니다.</li>
+            <li>수주잔고 상관 = 수주잔고(t)와 다음 분기 매출(t+1)의 상관계수. 높을수록 잔고가 매출로 잘 이어진 회사.</li>
+        </ul>
+    </details>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/backlog.js?v=1"></script>
+</body>
+</html>
