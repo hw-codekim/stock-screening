@@ -66,20 +66,24 @@ function relatedHtml(it) {
     const rel = it.related || [];
     if (rel.length === 0) return '';
     const lastQ = rel.map(r => r.last_q).filter(Boolean).sort().pop() || "";
+    // 열 6개 고정 폭(colgroup) + 머리글 두 줄 — 칸마다 값 하나만 넣어 줄이 어긋나지 않게
     const rows = rel.map(r => `
         <tr><td class="n" title="${r.name} (${r.code}) · ${r.n}개 분기"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>
             <td>${rSpan(r.r_rev)}</td><td>${rSpan(r.r_op)}</td>
-            <td title="지표가 ${r.lag}분기 앞설 때 영업이익 r">${r.lag ? `${r.lag}Q ` : ""}${rSpan(r.r_lag)}</td>
-            <td class="yoy">${yoyShort(r.rev_yoy)} / ${yoyShort(r.op_yoy)}</td></tr>`).join("");
+            <td title="지표가 ${r.lag}분기 앞설 때 영업이익 r">${rSpan(r.r_lag)}<span class="lag">${r.lag ? `${r.lag}Q` : ""}</span></td>
+            <td class="yoy">${yoyShort(r.rev_yoy)}</td><td class="yoy">${yoyShort(r.op_yoy)}</td></tr>`).join("");
     return `
         <div class="us-rel">
             <div class="us-rel-title">관련 종목 <span>시총 상위 ${rel.length} · 실적 상관(분기 전년 동기 대비, 2019~)</span></div>
             <table class="us-rel-table">
-                <thead><tr><th>종목</th>
-                    <th title="지표 분기평균 YoY vs 같은 분기 매출 YoY">매출 r</th>
-                    <th title="지표 분기평균 YoY vs 같은 분기 영업이익 증감(전년 매출 대비)">이익 r</th>
-                    <th title="지표가 1~4분기 앞설 때 영업이익 r 이 가장 높은 시차">시차</th>
-                    <th title="최근 분기 매출 / 영업이익 전년 동기 대비">${lastQ} 매출/이익</th></tr></thead>
+                <colgroup><col class="c-name"><col class="c-r"><col class="c-r"><col class="c-lag"><col class="c-yoy"><col class="c-yoy"></colgroup>
+                <thead>
+                    <tr><th rowspan="2">종목</th>
+                        <th colspan="2" class="grp" title="지표 분기평균 YoY vs 같은 분기 실적 YoY">같은 분기 r</th>
+                        <th rowspan="2" title="지표가 1~4분기 앞설 때 영업이익 r 이 가장 높은 값과 시차">선행<br>이익 r</th>
+                        <th colspan="2" class="grp" title="최근 분기 전년 동기 대비">${lastQ} YoY</th></tr>
+                    <tr><th>매출</th><th>이익</th><th>매출</th><th>이익</th></tr>
+                </thead>
                 <tbody>${rows}</tbody>
             </table>
         </div>`;

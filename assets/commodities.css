@@ -80,3 +80,21 @@
 .us-rel-table td.yoy { white-space: nowrap; font-size: 11px; }
 .us-rel-table td.yoy b { font-weight: 600; }
 .us-rel-table td.yoy i { font-style: normal; }
+
+/* 관련 종목 표 정렬(12/05): 고정 폭 열 + 두 줄 머리글, 숫자 칸 가운데 정렬 */
+.us-rel-table col.c-name { width: 27%; }
+.us-rel-table col.c-r    { width: 12%; }
+.us-rel-table col.c-lag  { width: 19%; }
+.us-rel-table col.c-yoy  { width: 15%; }
+.us-rel-table th,
+.us-rel-table th:first-child,
+.us-rel-table th:last-child { width: auto; }
+.us-rel-table th { text-align: center; line-height: 1.25; vertical-align: bottom; padding: 2px 2px; }
+.us-rel-table th[rowspan] { vertical-align: middle; }
+.us-rel-table th:first-child { text-align: left; }
+.us-rel-table th.grp { border-bottom: 1px solid #E3E8EF; color: #666; }
+.us-rel-table td { text-align: center; padding: 3px 2px; vertical-align: middle; }
+.us-rel-table td.n { text-align: left; }
+.us-rel-table td.yoy { text-align: right; padding-right: 6px; font-size: 11px; }
+.us-r { min-width: 34px; box-sizing: border-box; }
+.us-rel-table .lag { display: inline-block; width: 18px; margin-left: 2px; text-align: left; color: #999; font-size: 10.5px; }
