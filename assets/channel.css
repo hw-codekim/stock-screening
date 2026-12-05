@@ -24,3 +24,5 @@
 .ch-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 900px) { .ch-grid { grid-template-columns: 1fr; } }
 .ch-none small { color: #999; font-size: 0.7rem; }
+.ch-badge.box { background: #E8F6EE; color: #1E8449; }
+.ch-box { display: inline-block; width: 16px; height: 10px; background: rgba(39,174,96,.12); border: 1.2px solid #27AE60; }
