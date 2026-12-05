@@ -6,6 +6,7 @@
 <title>원자재 차트</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/us-charts.css">
+<link rel="stylesheet" href="assets/commodities.css?v=1">
 </head>
 <body>
 
@@ -24,15 +25,27 @@
 </header>
 
 <div class="container">
-    <p class="uc-note">차트 이미지는 sunsirs.com에서 실시간으로 제공됩니다.</p>
-    <div id="cm-body">
-        <p class="placeholder">불러오는 중...</p>
+    <div class="cm-section">
+        <div class="cm-section-title">미국 산업 가격 지표 <span class="us-updated" id="us-updated"></span></div>
+        <p class="uc-note">FRED 월간 데이터(미 노동통계국 생산자물가지수 PPI·IMF 국제가격·연준 산업생산·인구조사국 건설투자·Cass 화물지수). 방향은 3개월 변화율 기준: +2% 이상 ▲상승, -2% 이하 ▼하락, 그 사이 보합. 표의 행을 누르면 해당 차트로 이동합니다.</p>
+        <div id="us-body">
+            <p class="placeholder">불러오는 중...</p>
+        </div>
     </div>
-    <div class="site-footer">차트 출처: sunsirs.com</div>
+
+    <div class="cm-section">
+        <div class="cm-section-title">중국 원자재 가격 (sunsirs)</div>
+        <p class="uc-note">차트 이미지는 sunsirs.com에서 실시간으로 제공됩니다.</p>
+        <div id="cm-body">
+            <p class="placeholder">불러오는 중...</p>
+        </div>
+    </div>
+    <div class="site-footer">차트 출처: FRED(St. Louis Fed), sunsirs.com</div>
 </div>
 
 <button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
 
-<script src="assets/commodities.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="assets/commodities.js?v=2"></script>
 </body>
 </html>
