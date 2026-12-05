@@ -6,7 +6,7 @@
 <title>하락채널</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/kr-charts.css?v=6">
-<link rel="stylesheet" href="assets/channel.css?v=1">
+<link rel="stylesheet" href="assets/channel.css?v=2">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
     <div class="header-left">
         <div>
             <h1>하락채널</h1>
-            <div class="sub">반도체 종목 최근 6개월 하락채널 · 채널 안 / 돌파 / 복귀</div>
+            <div class="sub">전 업종 종목 최근 6개월 하락채널 · 채널 안 / 돌파 / 복귀</div>
         </div>
         <nav class="site-nav"></nav>
         <script src="assets/nav.js?v=12"></script>
@@ -25,7 +25,7 @@
 </header>
 
 <div class="container">
-    <p class="kc-note">업종 대분류 반도체 · 코스피 5000억↑ · 코스닥 3000억↑ (우선주·스팩 제외) · 최근 6개월 일봉 · <span id="ch-generated-at"></span></p>
+    <p class="kc-note">전 업종 · 코스피 5000억↑ · 코스닥 3000억↑ (우선주·스팩 제외) · 최근 6개월 일봉 · <span id="ch-generated-at"></span></p>
     <div class="ch-legend">
         <span><i class="ch-ln ch-solid"></i>하락채널</span>
         <span><i class="ch-ln ch-dash"></i>돌파 후 연장선</span>
@@ -34,6 +34,7 @@
         <span><i class="ch-ln" style="border-color:#F39C12"></i>20일선</span>
         <span><i class="ch-ln" style="border-color:#2E86C1"></i>50일선</span>
     </div>
+    <div class="search-bar"><select id="ch-sec"></select></div>
     <div class="ch-tabs" id="ch-tabs"></div>
     <div id="ch-body">
         <p class="placeholder">불러오는 중...</p>
@@ -57,6 +58,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/channel.js?v=1"></script>
+<script src="assets/channel.js?v=2"></script>
 </body>
 </html>

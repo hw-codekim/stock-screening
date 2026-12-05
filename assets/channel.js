@@ -1,5 +1,6 @@
 // 차트 → 채널: 반도체 종목 하락채널 (data/channel.json, collector/export_channel.py) - 2026-12-05
-let chData = null, chTab = "all", chObs = null;
+let chData = null, chTab = "all", chSec = "반도체", chObs = null;
+const chCharts = {};   // 업종 파일 → {code: 차트 배열}
 const CH_GROUPS = [["above", "돌파 후 상단 위"], ["back", "돌파 후 채널 복귀"], ["in", "채널 안"]];
 const CH_PURPLE = "#8E44AD";
 
@@ -11,13 +12,37 @@ async function chLoad() {
         return;
     }
     document.getElementById("ch-generated-at").textContent = `기준: ${chData.asof} 종가 · 갱신 ${chData.generated_at}`;
-    const cnt = k => chData.items.filter(it => it.status === k).length;
-    const tabs = [["all", `전체 채널 ${chData.items.length}`], ...CH_GROUPS.map(([k, l]) => [k, `${l} ${cnt(k)}`]),
-                  ["none", `채널 없음 ${chData.none.length}`]];
+    const secs = Object.keys(chData.sec_files);
+    const nSec = sec => chData.items.filter(it => it.sec === sec).length;
+    const sel = document.getElementById("ch-sec");
+    sel.innerHTML = [["", `전체 업종 (${chData.items.length})`],
+        ...secs.sort((a, b) => (b === "반도체") - (a === "반도체") || nSec(b) - nSec(a)).map(s => [s, `${s} (${nSec(s)})`])]
+        .map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+    sel.value = chSec;
+    sel.addEventListener("change", () => { chSec = sel.value; chTabs(); chRender(); });
+    chTabs();
+    chRender();
+}
+
+const chItems = () => chData.items.filter(it => !chSec || it.sec === chSec);
+const chNone = () => chData.none.filter(it => !chSec || it.sec === chSec);
+
+function chTabs() {
+    const its = chItems(), cnt = k => its.filter(it => it.status === k).length;
+    const tabs = [["all", `전체 채널 ${its.length}`], ...CH_GROUPS.map(([k, l]) => [k, `${l} ${cnt(k)}`]),
+                  ["none", `채널 없음 ${chNone().length}`]];
     const el = document.getElementById("ch-tabs");
     el.innerHTML = tabs.map(([k, l]) => `<button type="button" data-k="${k}">${l}</button>`).join("");
     el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { chTab = b.dataset.k; chRender(); }));
-    chRender();
+}
+
+async function chLoadCharts(secs) {
+    await Promise.all(secs.map(async sec => {
+        const f = chData.sec_files[sec];
+        if (chCharts[f]) return;
+        try { chCharts[f] = await (await fetch(`data/channel/${f}.json?t=${encodeURIComponent(chData.generated_at)}`)).json(); }
+        catch (e) { chCharts[f] = {}; }
+    }));
 }
 
 const chPct = v => `${v > 0 ? "+" : ""}${v}%`;
@@ -38,31 +63,35 @@ function chCard(it) {
         <div class="kc-card-label"><div class="kc-card-left"><span class="kc-card-name">${it.name}</span>
             <span class="ch-badge ${it.status}">${lbl}</span></div>
             <span class="kc-card-mktcap">${(it.cap / 10000).toFixed(it.cap >= 100000 ? 0 : 1)}조</span></div>
-        <div class="kc-card-sub"><span class="kc-card-mid">${it.mid} · ${it.code}</span><span class="kc-card-market">${it.market}</span></div>
+        <div class="kc-card-sub"><span class="kc-card-mid">${it.sec} / ${it.mid} · ${it.code}</span><span class="kc-card-market">${it.market}</span></div>
         <div class="kc-card-price">${it.close.toLocaleString()}원 <span style="color:${dc};font-weight:600">${chPct(it.day)}</span> · 6개월 ${chPct(it.chg6)}</div>
         <div class="ch-info">${chInfo(it)}</div>
         <div class="kc-chart ch-chart" data-code="${it.code}"></div>
     </div>`;
 }
 
-function chRender() {
+async function chRender() {
     document.querySelectorAll("#ch-tabs button").forEach(b => b.classList.toggle("on", b.dataset.k === chTab));
     const body = document.getElementById("ch-body");
     if (chObs) chObs.disconnect();
     document.querySelectorAll(".ch-chart").forEach(el => { const c = echarts.getInstanceByDom(el); if (c) c.dispose(); });
     if (chTab === "none") {
-        body.innerHTML = `<div class="kc-sector"><div class="kc-sector-title">최근 6개월 하락채널 없음<span class="kc-sector-count">${chData.none.length}종목 · 시총순 · 6개월 등락</span></div>
-            <div class="ch-none">${chData.none.map(it => `<span>${it.name} <em class="${it.chg6 >= 0 ? "up" : "down"}">${chPct(it.chg6)}</em></span>`).join("")}</div></div>`;
+        const nn = chNone();
+        body.innerHTML = `<div class="kc-sector"><div class="kc-sector-title">최근 6개월 하락채널 없음<span class="kc-sector-count">${nn.length}종목 · 시총순 · 6개월 등락</span></div>
+            <div class="ch-none">${nn.map(it => `<span>${it.name}${chSec ? "" : ` <small>${it.sec}</small>`} <em class="${it.chg6 >= 0 ? "up" : "down"}">${chPct(it.chg6)}</em></span>`).join("")}</div></div>`;
         return;
     }
+    const all = chItems();
+    body.innerHTML = '<p class="placeholder">차트 불러오는 중...</p>';
+    await chLoadCharts([...new Set(all.map(it => it.sec))]);
     const groups = CH_GROUPS.filter(([k]) => chTab === "all" || chTab === k);
     body.innerHTML = groups.map(([k, l]) => {
-        const its = chData.items.filter(it => it.status === k);
+        const its = all.filter(it => it.status === k);
         if (!its.length) return "";
         return `<div class="kc-sector"><div class="kc-sector-title">${l}<span class="kc-sector-count">${its.length}종목</span></div>
             <div class="kc-grid ch-grid">${its.map(chCard).join("")}</div></div>`;
     }).join("");
-    const byCode = Object.fromEntries(chData.items.map(it => [it.code, it]));
+    const byCode = Object.fromEntries(all.map(it => [it.code, { ...it, ...(chCharts[chData.sec_files[it.sec]][it.code] || {}) }]));
     const draw = el => { if (!el.dataset.done) { el.dataset.done = "1"; chDraw(el, byCode[el.dataset.code]); } };
     if (!("IntersectionObserver" in window)) { document.querySelectorAll(".ch-chart").forEach(draw); return; }
     chObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(e.target); chObs.unobserve(e.target); } }),
