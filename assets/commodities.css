@@ -75,3 +75,8 @@
 .us-r.s1 { color: #999; font-weight: 500; }          /* -0.2 ~ 0.2 */
 .us-r.n2 { background: #EAF0F8; color: #2E5FA3; }   /* ≤ -0.2 */
 .us-rel-note { color: #aaa; font-size: 10.5px; margin-top: 3px; }
+.us-rel-table th:first-child { width: 28%; }
+.us-rel-table th:last-child { width: 30%; }
+.us-rel-table td.yoy { white-space: nowrap; font-size: 11px; }
+.us-rel-table td.yoy b { font-weight: 600; }
+.us-rel-table td.yoy i { font-style: normal; }

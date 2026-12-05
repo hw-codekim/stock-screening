@@ -49,26 +49,37 @@ function renderUsSummary(d) {
         </div>`;
 }
 
-// 관련 종목 상위 5 (월간 변화율 상관) — ETF 페이지 구성종목 표와 같은 형태
-function rCell(r) {
-    if (r == null) return '<td>-</td>';
-    const cls = r >= 0.4 ? "s3" : r >= 0.2 ? "s2" : r <= -0.2 ? "n2" : "s1";
-    return `<td><span class="us-r ${cls}">${r.toFixed(2)}</span></td>`;
+// 관련 종목 상위 5 (지표 vs 매출·영업이익 분기 상관) — ETF 페이지 구성종목 표와 같은 형태
+function rSpan(r) {
+    if (r == null) return '-';
+    const cls = r >= 0.6 ? "s3" : r >= 0.3 ? "s2" : r <= -0.3 ? "n2" : "s1";
+    return `<span class="us-r ${cls}">${r.toFixed(2)}</span>`;
+}
+
+function yoyShort(p) {
+    if (p == null) return '<i class="flat">-</i>';
+    const v = Math.abs(p) >= 100 ? Math.round(p) : p.toFixed(0);
+    return `<b class="${pctCls(p)}">${p > 0 ? "+" : ""}${v}%</b>`;
 }
 
 function relatedHtml(it) {
     const rel = it.related || [];
     if (rel.length === 0) return '';
+    const lastQ = rel.map(r => r.last_q).filter(Boolean).sort().pop() || "";
     const rows = rel.map(r => `
-        <tr><td class="n" title="${r.name} (${r.code}) · ${r.n}개월"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>
-            ${rCell(r.r0)}${rCell(r.r1)}
-            <td class="${pctCls(r.ret12m)}">${pctText(r.ret12m)}</td></tr>`).join("");
+        <tr><td class="n" title="${r.name} (${r.code}) · ${r.n}개 분기"><a href="https://finance.naver.com/item/main.naver?code=${r.code}" target="_blank" rel="noopener">${r.name}</a></td>
+            <td>${rSpan(r.r_rev)}</td><td>${rSpan(r.r_op)}</td>
+            <td title="지표가 ${r.lag}분기 앞설 때 영업이익 r">${r.lag ? `${r.lag}Q ` : ""}${rSpan(r.r_lag)}</td>
+            <td class="yoy">${yoyShort(r.rev_yoy)} / ${yoyShort(r.op_yoy)}</td></tr>`).join("");
     return `
         <div class="us-rel">
-            <div class="us-rel-title">관련 종목 <span>월간 변화율 상관 상위 ${rel.length} · 2019~</span></div>
+            <div class="us-rel-title">관련 종목 <span>실적 상관 상위 ${rel.length} · 분기 전년 동기 대비 · 2019~</span></div>
             <table class="us-rel-table">
-                <thead><tr><th>종목</th><th title="같은 달 지표 변화율 vs 주가 변화율">동행 r</th>
-                    <th title="지표 변화율(t) vs 다음 달 주가 변화율(t+1)">선행 r</th><th>주가 1년</th></tr></thead>
+                <thead><tr><th>종목</th>
+                    <th title="지표 분기평균 YoY vs 같은 분기 매출 YoY">매출 r</th>
+                    <th title="지표 분기평균 YoY vs 같은 분기 영업이익 증감(전년 매출 대비)">이익 r</th>
+                    <th title="지표가 1~4분기 앞설 때 영업이익 r 이 가장 높은 시차">시차</th>
+                    <th title="최근 분기 매출 / 영업이익 전년 동기 대비">${lastQ} 매출/이익</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
         </div>`;
