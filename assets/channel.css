@@ -26,3 +26,10 @@
 .ch-none small { color: #999; font-size: 0.7rem; }
 .ch-badge.box { background: #E8F6EE; color: #1E8449; }
 .ch-box { display: inline-block; width: 16px; height: 10px; background: rgba(39,174,96,.12); border: 1.2px solid #27AE60; }
+
+.ch-badge.r-low { background: #E8F6EE; color: #1E8449; }
+.ch-badge.r-mid { background: #EEF2F7; color: #4A5A70; }
+.ch-badge.r-high { background: #FDECEA; color: #C0392B; }
+.ch-badge.r-break { background: #EAF0FA; color: #2E5FA3; }
+.ch-ln.ch-green { border-color: #1E8449; }
+.ch-tri.ch-green { color: #1E8449; }
