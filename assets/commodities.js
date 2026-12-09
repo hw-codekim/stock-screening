@@ -27,23 +27,42 @@ function trendBadge(t) {
     return `<span class="us-badge ${TREND_CLS[t]}">${TREND_ICON[t]} ${t}</span>`;
 }
 
+// 관련 종목 입장의 좋고 나쁨 (12/09): sell 판매가 · cost 원가 · demand 수요 · mixed 혼재
+const IMPACT_TXT = {
+    sell:   { "상승": ["good", "판매가↑ 호재"], "하락": ["bad", "판매가↓ 부담"], "보합": ["neu", "판매가 보합"] },
+    cost:   { "상승": ["bad", "원가↑ 부담"], "하락": ["good", "원가↓ 호재"], "보합": ["neu", "원가 보합"] },
+    demand: { "상승": ["good", "수요↑ 호재"], "하락": ["bad", "수요↓ 부담"], "보합": ["neu", "수요 보합"] },
+};
+
+function impactBadge(it) {
+    if (!it.impact) return '<span class="us-imp none">-</span>';
+    if (it.impact === "mixed") return `<span class="us-imp neu" title="${it.impact_who}">영향 혼재</span>`;
+    const [cls, txt] = IMPACT_TXT[it.impact][it.trend];
+    return `<span class="us-imp ${cls}" title="관련 종목 입장: ${it.impact_who}">${txt}</span>`;
+}
+
+function dateText(it) {
+    return it.daily ? `${it.date.slice(5).replace("-", "/")} <span class="us-tag">일별</span>` : it.date;
+}
+
 function renderUsSummary(d) {
     const rows = d.groups.map(g => {
-        const head = `<tr class="us-grp"><td colspan="7">${g.category}</td></tr>`;
+        const head = `<tr class="us-grp"><td colspan="10">${g.category}</td></tr>`;
         const body = g.items.map(it => `
             <tr class="us-row" data-target="us-card-${it.key}">
                 <td class="us-name">${it.label}<span class="us-unit">${it.unit}</span></td>
-                <td>${it.date}</td>
+                <td>${dateText(it)}</td>
                 <td class="us-num">${fmtVal(it.last)}</td>
-                ${pctCell(it.chg1m)}${pctCell(it.chg3m)}${pctCell(it.chg12m)}
+                ${pctCell(it.chg1d)}${pctCell(it.chg1w)}${pctCell(it.chg1m)}${pctCell(it.chg3m)}${pctCell(it.chg12m)}
                 <td>${trendBadge(it.trend)}</td>
+                <td>${impactBadge(it)}</td>
             </tr>`).join("");
         return head + body;
     }).join("");
     return `
         <div class="us-table-wrap">
         <table class="us-table">
-            <thead><tr><th>지표</th><th>기준월</th><th>최근값</th><th>1개월</th><th>3개월</th><th>1년</th><th>방향</th></tr></thead>
+            <thead><tr><th>지표</th><th>기준</th><th>최근값</th><th>1일</th><th>1주</th><th>1개월</th><th>3개월</th><th>1년</th><th>방향</th><th title="관련 종목 입장에서 지금 방향이 좋은지 나쁜지">업종 영향</th></tr></thead>
             <tbody>${rows}</tbody>
         </table>
         </div>`;
@@ -125,11 +144,16 @@ function renderUsCards(d) {
                 <div class="uc-card" id="us-card-${it.key}">
                     <div class="us-card-head">
                         <div class="uc-card-label">${it.label}</div>
-                        ${trendBadge(it.trend)}
+                        <span class="us-badges">${trendBadge(it.trend)}${it.impact ? impactBadge(it) : ""}</span>
                     </div>
                     <div class="us-card-sub">${it.note} · ${it.unit} · 최근 ${fmtVal(it.last)} (${it.date})
+                        ${it.daily ? `· 1일 <b class="${pctCls(it.chg1d)}">${pctText(it.chg1d)}</b>
+                        · 1주 <b class="${pctCls(it.chg1w)}">${pctText(it.chg1w)}</b>
+                        · 1개월 <b class="${pctCls(it.chg1m)}">${pctText(it.chg1m)}</b>` : ""}
                         · 3개월 <b class="${pctCls(it.chg3m)}">${pctText(it.chg3m)}</b>
-                        · 1년 <b class="${pctCls(it.chg12m)}">${pctText(it.chg12m)}</b></div>
+                        · 1년 <b class="${pctCls(it.chg12m)}">${pctText(it.chg12m)}</b>
+                        ${it.impact_who ? `<br>영향: ${it.impact_who}` : ""}</div>
+                    ${it.daily ? `<div class="us-freq" data-id="${it.id}"><button type="button" data-f="d" class="on">일별 1년</button><button type="button" data-f="m">월별 2019~${it.m_unit && it.m_unit !== it.unit ? ` (${it.m_unit})` : ""}</button></div>` : ""}
                     <div class="us-chart" data-id="${it.id}"></div>
                     ${qStripHtml(it)}
                     ${relatedHtml(it)}
@@ -138,25 +162,37 @@ function renderUsCards(d) {
         </div>`).join("");
 }
 
+// 일별 지표는 기본 '일별 1년', 버튼으로 '월별 2019~' 전환
+function usChartOption(it, freq) {
+    const color = it.trend === "상승" ? "#D32F2F" : it.trend === "하락" ? "#1565C0" : "#607D8B";
+    const daily = freq === "d" && it.daily;
+    const dates = daily ? it.daily.dates : it.dates, values = daily ? it.daily.values : it.values;
+    return {
+        grid: { left: 52, right: 12, top: 10, bottom: 24 },
+        tooltip: { trigger: "axis", valueFormatter: v => fmtVal(v) },
+        xAxis: { type: "category", data: dates, axisLabel: { fontSize: 10, color: "#777", formatter: v => daily ? v.slice(2, 7).replace("-", "/") : v } },
+        yAxis: { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777", formatter: v => fmtVal(v) },
+                 splitLine: { lineStyle: { color: "#eee" } } },
+        series: [{ type: "line", data: values, showSymbol: false, lineStyle: { width: daily ? 1.4 : 1.8, color },
+                   itemStyle: { color }, areaStyle: { color, opacity: 0.06 } }],
+    };
+}
+
 function drawUsCharts(d) {
-    const byId = {};
+    const byId = {}, chartOf = {};
     d.groups.forEach(g => g.items.forEach(it => { byId[it.id] = it; }));
     document.querySelectorAll(".us-chart").forEach(el => {
         const it = byId[el.dataset.id];
-        const color = it.trend === "상승" ? "#D32F2F" : it.trend === "하락" ? "#1565C0" : "#607D8B";
         const c = echarts.init(el);
-        c.setOption({
-            grid: { left: 52, right: 12, top: 10, bottom: 24 },
-            tooltip: { trigger: "axis", valueFormatter: v => fmtVal(v) },
-            xAxis: { type: "category", data: it.dates, axisLabel: { fontSize: 10, color: "#777" },
-                     axisLine: { lineStyle: { color: "#ccc" } } },
-            yAxis: { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777", formatter: v => fmtVal(v) },
-                     splitLine: { lineStyle: { color: "#eee" } } },
-            series: [{ type: "line", data: it.values, showSymbol: false, lineStyle: { width: 1.8, color },
-                       itemStyle: { color }, areaStyle: { color, opacity: 0.06 } }],
-        });
+        c.setOption(usChartOption(it, "d"));
+        chartOf[it.id] = c;
         usCharts.push(c);
     });
+    document.querySelectorAll(".us-freq").forEach(box => box.querySelectorAll("button").forEach(b =>
+        b.addEventListener("click", () => {
+            box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+            chartOf[box.dataset.id].setOption(usChartOption(byId[box.dataset.id], b.dataset.f), true);
+        })));
     window.addEventListener("resize", () => usCharts.forEach(c => c.resize()));
 }
 

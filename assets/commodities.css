@@ -42,7 +42,7 @@
 }
 .us-table td { padding: 5px 8px; border-bottom: 1px solid #EEF1F5; white-space: nowrap; }
 .us-table .us-num { text-align: right; font-variant-numeric: tabular-nums; }
-.us-table th:nth-child(n+3):nth-child(-n+6) { text-align: right; }
+.us-table th:nth-child(n+3):nth-child(-n+8) { text-align: right; }
 .us-table .us-grp td {
     background: #FAFBFD;
     font-weight: 700;
@@ -120,3 +120,15 @@
 .us-qstrip { font-size: 10.5px; color: #777; margin: 2px 0 2px; line-height: 1.6; }
 .us-qstrip .lbl { color: #999; margin-right: 4px; }
 .us-qstrip .qc { display: inline-block; margin-right: 7px; white-space: nowrap; }
+
+/* 업종 영향 배지 · 일별 태그 · 일별/월별 전환 (12/09) */
+.us-imp { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.us-imp.good { background: #E6F4EA; color: #1B7F3B; }
+.us-imp.bad  { background: #FFF0E0; color: #B85600; }
+.us-imp.neu  { background: #EEF1F4; color: #607D8B; }
+.us-imp.none { color: #bbb; font-weight: 400; }
+.us-badges { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.us-tag { font-size: 0.66rem; color: #1565C0; background: #E8F0FB; border-radius: 3px; padding: 0 3px; margin-left: 2px; }
+.us-freq { display: flex; gap: 4px; margin: 4px 0 0; }
+.us-freq button { font-size: 0.7rem; padding: 1px 8px; border: 1px solid #D7E0EC; background: #fff; color: #555; border-radius: 10px; cursor: pointer; }
+.us-freq button.on { background: #14213D; border-color: #14213D; color: #fff; }
