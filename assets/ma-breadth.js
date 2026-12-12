@@ -65,7 +65,7 @@ function mbRender(body, data) {
                     </tbody>
                 </table>
             </div>
-            ${mbA50List(u, r0)}
+            ${mbLongList(u, r0)}
         </div>`;
     }).join("");
 
@@ -86,16 +86,21 @@ function mbChg(p) {
     return `<td class="${cls}">${p > 0 ? "+" : ""}${p.toFixed(2)}%</td>`;
 }
 
-// 최근일 '50일 합계'(10·20·50일 칸) 종목 — 시총 순, 칸 표시 + 50일선 대비 괴리율
-function mbA50List(u, r0) {
-    const list = u.above50 || [];
+// 최근일 150·200일 칸 종목(50일선 아래, 150/200일선 위) — 칸별로 나눠 시총 순, % = 50일선·200일선 대비 (12/12 사용자 요청)
+function mbLongList(u, r0) {
+    const list = u.above_long || [];
     if (!r0) return "";
-    const items = list.map(x =>
-        `<span class="mb-chip"><span class="mb-ma ma${x.ma}">${x.ma}</span>${x.name}<small>${x.pct50 > 0 ? "+" : ""}${x.pct50}%</small></span>`).join("");
+    const grp = ma => {
+        const xs = list.filter(x => x.ma === ma);
+        const chips = xs.map(x => `<span class="mb-chip" title="50일선 대비 ${x.pct50}% · 200일선 대비 ${x.pct200 > 0 ? "+" : ""}${x.pct200}%">${x.name}<small>${x.pct200 > 0 ? "+" : ""}${x.pct200}%</small></span>`).join("");
+        const desc = ma === 150 ? "50일선 아래 · 150일선 위" : "150일선 아래 · 200일선 위";
+        return `<div class="mb-long-grp"><div class="mb-long-h"><span class="mb-ma ma${ma}">${ma}</span>${ma}일 칸 <b>${xs.length}</b><span class="mb-a50-note">${desc}</span></div>
+            ${xs.length ? `<div class="mb-chips">${chips}</div>` : '<p class="na">없음</p>'}</div>`;
+    };
     return `<div class="mb-a50">
-        <div class="mb-a50-title">${r0.date.slice(5).replace("-", "/")} 50일선 위 종목 <b>${list.length}</b>
-            <span class="mb-a50-note">50일 합계 칸 기준(200일선 위) · 숫자 = 처음 위에 있는 이평선(10·20·50일) · % = 50일선 대비 · 시총 순</span></div>
-        ${list.length ? `<div class="mb-chips">${items}</div>` : '<p class="na">없음</p>'}
+        <div class="mb-a50-title">${r0.date.slice(5).replace("-", "/")} 150일·200일선 위 종목 <b>${list.length}</b>
+            <span class="mb-a50-note">50일선 아래로 내려왔지만 장기선 위 · % = 200일선 대비 종가 · 시총 순</span></div>
+        ${grp(150)}${grp(200)}
     </div>`;
 }
 

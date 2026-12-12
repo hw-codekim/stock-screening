@@ -75,3 +75,9 @@ table.mb-table td.a50 b { font-weight: 800; }
 .mb-ma.ma10 { background: #C0392B; }
 .mb-ma.ma20 { background: #E67E22; }
 .mb-ma.ma50 { background: #9B59B6; }
+/* 150·200일 칸 목록 (12/12) */
+.mb-ma.ma150 { background: #2E86C1; }
+.mb-ma.ma200 { background: #5D6D7E; }
+.mb-long-grp { margin-top: 8px; }
+.mb-long-h { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #14315C; margin-bottom: 6px; }
+.mb-long-h b { color: #2E5FA3; }
