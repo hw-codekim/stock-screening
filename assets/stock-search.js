@@ -165,6 +165,7 @@ function ssRender(d, px) {
         ${d.val && ps ? `<div id="ss-per" class="ss-chart sm"></div>${valStat(ps, "PER", 1)}` : '<p class="ss-empty">계산할 수 있는 EPS가 없습니다(적자 또는 실적 없음).</p>'}</div>`);
     cards.push(`<div class="ss-card"><h3>PBR 추이 <small>3년 · 주간 종가 ÷ BPS</small></h3>
         ${d.val && bs ? `<div id="ss-pbr" class="ss-chart sm"></div>${valStat(bs, "PBR", 2)}` : '<p class="ss-empty">BPS 데이터가 없습니다.</p>'}</div>`);
+    cards.push(`<div class="ss-card wide"><h3>매출 비중 <small>DART 매출실적 표${d.sales_mix ? " · " + ssEsc(d.sales_mix.period) : ""}</small></h3>${ssMixHtml(d.sales_mix)}</div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
     cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
@@ -224,6 +225,20 @@ function ssChText(ch) {
     if (!ch) return "";
     const t = [ch.down && SS_DOWN_ST[ch.down], ch.rise && SS_RISE_ST[ch.rise]].filter(Boolean);
     return t.length ? ` · <b class="ss-ch">${t.join(" · ")}</b>` : "";
+}
+
+// 매출 비중(사업부) 가로 막대 + 수출/내수 막대
+function ssMixHtml(m) {
+    if (!m || !m.mix || !m.mix.length) return '<p class="ss-empty">DART 매출실적 표를 읽지 못했습니다(12월 결산 법인만, 표 형식에 따라 빠질 수 있음).</p>';
+    const pal = ["#14315C", "#3D6CB9", "#7FA3D9", "#00A86B", "#F2A600", "#D9534F", "#8E6CC7", "#9AA0A8"];
+    const rows = m.mix.slice(0, 8).map((x, i) => `<div class="ss-mix-row"><span class="nm" title="${ssEsc(x.nm)}">${ssEsc(x.nm)}</span>
+        <span class="bar"><i style="width:${Math.max(x.pct, 0.5)}%;background:${pal[i % pal.length]}"></i></span>
+        <span class="pct">${x.pct.toFixed(1)}%</span><span class="amt">${ssNum(x.v)}억</span></div>`).join("");
+    const ed = m.ed ? `<div class="ss-ed"><div class="ss-ed-lbl">수출 <b>${m.ed.exp_pct.toFixed(1)}%</b> <small>${ssNum(m.ed.exp)}억</small>
+            <span style="margin-left:auto">내수 <b>${(100 - m.ed.exp_pct).toFixed(1)}%</b> <small>${ssNum(m.ed.dom)}억</small></span></div>
+            <div class="ss-ed-bar"><i style="width:${m.ed.exp_pct}%"></i></div></div>`
+        : '<p class="ss-empty">수출/내수 구분이 매출 표에 없습니다(대기업은 지역별 매출을 재무제표 주석에만 싣는 경우가 많음).</p>';
+    return `<div class="ss-mix">${rows}</div>${ed}`;
 }
 
 function ssFqTable(f) {

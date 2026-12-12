@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>종목검색</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/stock-search.css?v=3">
+<link rel="stylesheet" href="assets/stock-search.css?v=4">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
             <li>현재가·시총·PER·PBR·배당수익률·외국인 비율: 매 영업일 장 마감 뒤 갱신(네이버 기준). 12M PER = 컨센서스 기준.</li>
             <li>PER·PBR 추이: 주간 종가 ÷ 그 시점에 알려진 EPS(최근 4분기 합, 없으면 연간)·BPS. 분기 실적은 분기말 45일 뒤(4분기는 90일 뒤), 연간 실적은 다음해 3/31부터 반영. 실적은 네이버 실적분석의 실제치(컨센서스 제외). 액면분할 종목은 분할 이전 구간이 어긋날 수 있습니다.</li>
             <li>분기 실적: 우리 DB(DART 분기 실적, 연결 우선) 최근 12개 분기. 매출총이익률·판관비율·현금흐름(영업CF·CAPEX·FCF)은 재무 상세가 있는 종목만(2024.09~).</li>
+            <li>매출 비중·수출/내수: DART 최신 정기보고서 '매출실적' 표(분기 보고서는 연초부터 누적). 사업부 기준, 내부거래 제거 행은 비중에서 뺌. 표에 수출/내수 구분이 있는 회사만 수출 비중 표시.</li>
             <li>주가 차트의 점선: 채널 페이지와 같은 하락채널(빨강)·상승채널(초록). 채널 판정 대상(시총 기준) 종목만 표시.</li>
             <li>리포트 목표가: 같은 증권사 직전 목표가 대비 ▲상향 / ▼하향 / 유지.</li>
             <li>수급·공매도·대차·신용: 한국투자증권 API 최근 10거래일, 시총 1000억 이상 종목. CFD 잔고는 종목별 공개 자료가 없어 표시하지 않습니다. 뉴스: 네이버 종목 뉴스 최근 8건.</li>
@@ -54,6 +55,6 @@
 
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script src="assets/stock-search.js?v=3"></script>
+<script src="assets/stock-search.js?v=4"></script>
 </body>
 </html>
