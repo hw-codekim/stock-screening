@@ -187,9 +187,9 @@ function ssRender(d, px) {
     cards.push(`<div class="ss-card"><h3>PBR 추이 <small>3년 · 주간 종가 ÷ BPS</small></h3>
         ${d.val && bs ? `<div id="ss-pbr" class="ss-chart sm"></div>${valStat(bs, "PBR", 2)}` : '<p class="ss-empty">BPS 데이터가 없습니다.</p>'}</div>`);
     cards.push(`<div class="ss-card wide"><h3>매출 비중 <small>DART 매출실적 표${d.sales_mix && d.sales_mix.period ? " · " + ssEsc(d.sales_mix.period) : ""}</small></h3>${ssMixHtml(d.sales_mix)}</div>`);
-    if (d.sales_mix && d.sales_mix.qs) cards.push(`<div class="ss-card wide"><h3>분기별 품목 매출 <small>DART 매출실적 표 · 누적 차감으로 분기값 계산 · 억원</small>
-        <span class="ss-tog" id="ss-qs-tog"><button class="on" data-m="v">금액</button><button data-m="p">비중</button></span></h3>
-        <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "v")}</div></div>`);
+    if (d.sales_mix && d.sales_mix.qs) cards.push(`<div class="ss-card wide"><h3>분기별 매출 비중 <small>DART 매출실적 표 · 누적 차감으로 분기값 계산 · 비중 = 그 분기 합계 대비</small>
+        <span class="ss-tog" id="ss-qs-tog"><button class="on" data-m="p">비중</button><button data-m="v">금액(억)</button></span></h3>
+        <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "p")}</div></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
         if (d.fq && d.fq.fl) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>2018~ 연환산(최근 4개 분기 합) · 막대 = 매출·영업이익(같은 축) · 선 = 영업이익률(오른쪽)</small></h3>
@@ -256,16 +256,19 @@ function ssChText(ch) {
 
 // 분기별 품목 매출(자동 종목분석과 같은 계산): 금액 / 합계 대비 비중
 function ssQsTable(qs, mode) {
+    // 12/13: 분기별 매출 비중 표. 비중 = 각 분기 합계 대비 %. 상위 행(하위 품목 있음)은 굵게, 하위 품목은 └, 수출·내수 합계는 따로
     const tot = qs.items.find(it => it.t);
-    const rows = [...qs.items.filter(it => !it.t), ...(tot ? [tot] : [])];
+    const main = qs.items.filter(it => !it.t && !it.ed), ed = qs.items.filter(it => it.ed);
+    const rows = [...main, ...(tot ? [tot] : []), ...ed];
     const cell = (it, i) => {
         const v = it.v[i];
         if (v == null) return "-";
         if (mode === "p") { const t = tot && tot.v[i]; return t ? (v / t * 100).toFixed(1) + "%" : "-"; }
         return ssNum(v);
     };
+    const lbl = it => { const n = it.c ? "└ " + it.l.split(" · ").slice(1).join(" · ") : it.l; return it.t || it.p ? "<b>" + ssEsc(n) + "</b>" : ssEsc(n); };
     return `<table class="ss-tbl"><thead><tr><th>품목</th>${qs.q.map(q => `<th>${q}</th>`).join("")}</tr></thead><tbody>
-        ${rows.map(it => `<tr class="${it.t ? "hl" : ""}"><td class="l" title="${ssEsc(it.l)}">${it.t ? "<b>" + ssEsc(it.l) + "</b>" : ssEsc(it.l)}</td>
+        ${rows.map(it => `<tr class="${it.t ? "hl" : ""}" ${it.ed ? 'style="color:#666"' : ""}><td class="l" title="${ssEsc(it.l)}">${lbl(it)}</td>
         ${it.v.map((_, i) => `<td class="${it.v[i] < 0 ? "down" : ""}">${cell(it, i)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 document.addEventListener("click", e => {
