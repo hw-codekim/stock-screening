@@ -1,0 +1,30 @@
+/* 종목서칭 → DAILY (2026-12-12) */
+.dp-h { font-size: 1.02rem; color: #14315C; margin: 18px 0 8px; }
+.dp-h span { font-size: 0.78rem; font-weight: 400; color: #777; margin-left: 6px; }
+.dp-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: #fff; }
+.dp-table th { color: #777; font-weight: 500; text-align: right; border-bottom: 1px solid #DDE4EE; padding: 5px 6px; white-space: nowrap; background: #F7F9FC; position: sticky; top: 0; }
+.dp-table td { text-align: right; padding: 4px 6px; border-bottom: 1px solid #F0F3F8; white-space: nowrap; }
+.dp-table th:nth-child(-n+3), .dp-table td:nth-child(-n+3) { text-align: left; }
+.dp-top th:nth-child(3), .dp-top td:nth-child(3) { text-align: right; }
+.dp-table td.n { color: #aaa; width: 28px; }
+.dp-table td.sec { color: #777; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+.dp-table td.up, .dp-table span.up, .dp-chip .up { color: #B4342A; font-weight: 600; }
+.dp-table td.down, .dp-chip .down { color: #2E5FA3; font-weight: 600; }
+.dp-table td.hl { background: #FFF6E5; font-weight: 600; }
+.dp-table td.b { font-weight: 700; }
+.dp-name { color: #14315C; font-weight: 600; text-decoration: none; }
+.dp-name:hover { text-decoration: underline; }
+.dp-table .mk { font-size: 0.66rem; color: #999; margin-left: 4px; }
+.dp-tag { font-size: 0.66rem; color: #9A6B00; background: #FFF3D6; border-radius: 3px; padding: 1px 4px; }
+.dp-wrap { max-height: 720px; overflow: auto; border: 1px solid #E5EBF3; border-radius: 4px; }
+.dp-secsum { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.dp-chip { font-size: 0.74rem; padding: 2px 8px; border: 1px solid #C9D6E8; border-radius: 12px; color: #14315C; text-decoration: none; background: #fff; }
+.dp-chip b { color: #14213D; }
+.dp-chip i { font-style: normal; color: #999; font-size: 0.68rem; }
+.dp-chip.on { background: #E8F0FB; border-color: #14315C; }
+.dp-top2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dp-sub { font-weight: 600; color: #14213D; font-size: 0.86rem; margin-bottom: 4px; }
+.dp-help { margin-top: 20px; font-size: 0.8rem; color: #666; }
+.dp-help summary { cursor: pointer; color: #14315C; font-weight: 600; padding: 6px 0; }
+.dp-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 900px) { .dp-top2 { grid-template-columns: 1fr; } .dp-wrap { overflow-x: auto; } }

@@ -21,6 +21,7 @@
             ["channel.html", "채널"],
         ] },
         { name: "종목서칭", pages: [
+            ["daily.html", "DAILY"],
             ["watchlist.html", "관심종목"],
             ["buy-candidates.html", "매수후보"],
             ["canslim.html", "캔슬림"],
