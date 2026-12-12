@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사모수급</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/pe-flow.css?v=4">
+<link rel="stylesheet" href="assets/pe-flow.css?v=6">
 </head>
 <body data-flow="data/pe_flow.json">
 
@@ -25,7 +25,7 @@
 
 <div class="container">
     <p class="pf-note">
-        코스피·코스닥 시가총액 3000억 초과(스팩·우선주 제외) · 사모 순매수 거래대금 ÷ 시가총액 비율 순 상위 20
+        코스피·코스닥 시가총액 3000억 초과(스팩·우선주 제외) · 사모 순매수 거래대금 ÷ 시가총액 비율 순 상위 30 · 순매수·매수 선택(기본 순매수)
         · 전체·코스피·코스닥별 · 최근 10거래일 날짜별 + 5일·20일 누적 · <span id="pf-generated-at"></span>
     </p>
     <div class="pf-tabs" id="pf-tabs"></div>
@@ -33,9 +33,10 @@
     <div id="pf-body"><p class="placeholder">불러오는 중...</p></div>
 
     <div class="site-footer">
+        [매수 선택] 순위 기준이 순매수 대신 그 주체의 총 매수 거래대금(판 금액은 빼지 않음) ÷ 시가총액으로 바뀌고, 옆에 같은 기간 순매수를 함께 보여 줍니다. 매수가 커도 그만큼 팔았으면 순매수는 작거나 마이너스일 수 있습니다.
         사모 = 한국거래소 투자자 구분 '사모펀드'의 순매수 거래대금(매수-매도). 비율 = 순매수 ÷ 시가총액(최근 거래일 기준) × 100.
         날짜별 표의 등락은 그날 등락률, 누적 표의 등락은 기간 첫날 전일 종가 대비 마지막 날 종가.
-        '순매수일'은 기간 중 사모가 순매수한 날 수, '상위일'은 그 기간(최대 최근 10거래일) 중 날짜별 상위 20에 든 날 수.
+        '순매수일'은 기간 중 사모가 순매수한 날 수, '상위일'은 그 기간(최대 최근 10거래일) 중 날짜별 상위 30에 든 날 수.
         외국인·기관계는 같은 기간 순매수(억). 종목명을 누르면 최근 10거래일(날짜별 탭은 그 날짜까지) 수급이 펼쳐집니다. 데이터는 한국투자증권 API, 매 영업일 장마감 후(15:40 이후, 당일분 포함) 갱신됩니다.
     </div>
 </div>
@@ -44,6 +45,6 @@
 
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="assets/flow-osc.js?v=1"></script>
-<script src="assets/pe-flow.js?v=6"></script>
+<script src="assets/pe-flow.js?v=7"></script>
 </body>
 </html>
