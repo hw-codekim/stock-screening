@@ -192,7 +192,7 @@ function ssRender(d, px) {
         <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "v")}</div></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
-        if (d.fq && d.fq.fl) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>2018~ 연환산(최근 4개 분기 합) · 막대 = 매출(왼쪽)·영업이익(오른쪽) · 선 = 영업이익률</small></h3>
+        if (d.fq && d.fq.fl) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>2018~ 연환산(최근 4개 분기 합) · 막대 = 매출·영업이익(같은 축) · 선 = 영업이익률(오른쪽)</small></h3>
         <div id="ss-g" class="ss-chart"></div><div class="ss-tbl-wrap" id="ss-g-tbl"></div>
         <p class="ss-stat">연환산 = 그 분기까지 최근 4개 분기 합. 계절성·일회성이 걸러져 매출·이익의 추세가 보인다. 출처: 우리 DB 분기 실적(연결 우선). 실적이 2018년 이후부터 있는 종목은 있는 분기부터 그림.</p></div>`);
 cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
@@ -335,7 +335,7 @@ function ssFinTable(f) {
     return `<table class="ss-tbl"><thead><tr><th></th>${f.p.map((p, i) => `<th class="${est[i] ? "est" : ""}">${p}</th>`).join("")}</tr></thead><tbody>
         ${Object.entries(f.rows).map(([k, vs]) => `<tr><td>${k}</td>${vs.map((v, i) =>
             `<td class="${est[i] ? "est" : ""} ${["영업이익", "당기순이익"].includes(k) && v < 0 ? "down" : ""}">${fmt(k, v)}</td>`).join("")}</tr>`).join("")}
-    </tbody></table>`;
+    </tbody></table>${f.cons_from != null ? `<p class="ss-stat">${f.p.slice(f.cons_from).join("·")}: 우리 DB 컨센서스(FnGuide) 추정. 그 앞 E는 네이버 추정.</p>` : ""}`;
 }
 
 function ssMk(id) {
@@ -432,14 +432,13 @@ function ssDrawG(d) {
         axisLabel: { fontSize: 10, color, formatter: fmt }, splitLine: { show: pos === "left", lineStyle: { color: "#eee" } }, axisLine: { show: true, lineStyle: { color } } });
     ssGChart.setOption({ animation: false, legend: { top: 0, left: 0, textStyle: { fontSize: 11 }, itemWidth: 12, itemHeight: 8 },
         tooltip: { trigger: "axis" },
-        grid: { left: 62, right: 96, top: 40, bottom: 24 },
+        grid: { left: 62, right: 50, top: 40, bottom: 24 },
         xAxis: { type: "category", data: q, axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } },
-        yAxis: [ax("매출(억)", "left", 0, v => ssNum(v), "#5B7DB1"), ax("영업이익(억)", "right", 0, v => ssNum(v), "#D9534F"),
-                ax("OPM", "right", 50, v => v + "%", "#14315C")],
+        yAxis: [ax("억원", "left", 0, v => ssNum(v), "#777"), ax("OPM", "right", 0, v => v + "%", "#14315C")],
         series: [
             { name: "연환산 매출", type: "bar", data: rv, tooltip: { valueFormatter: v => v == null ? "-" : ssNum(v) + "억" }, itemStyle: { color: "#B8C9E0" }, barGap: "10%" },
-            { name: "연환산 영업이익", type: "bar", yAxisIndex: 1, tooltip: { valueFormatter: v => v == null ? "-" : ssNum(v) + "억" }, data: op.map(v => ({ value: v, itemStyle: { color: v < 0 ? "#7FA3D9" : "#E8A3A0" } })), itemStyle: { color: "#E8A3A0" } },
-            { name: "연환산 OPM", type: "line", yAxisIndex: 2, tooltip: { valueFormatter: v => v == null ? "-" : v.toFixed(1) + "%" }, data: om, z: 5, showSymbol: false, connectNulls: true, lineStyle: { width: 2.4, color: "#14315C" }, itemStyle: { color: "#14315C" } },
+            { name: "연환산 영업이익", type: "bar", yAxisIndex: 0, tooltip: { valueFormatter: v => v == null ? "-" : ssNum(v) + "억" }, data: op.map(v => ({ value: v, itemStyle: { color: v < 0 ? "#7FA3D9" : "#E8A3A0" } })), itemStyle: { color: "#E8A3A0" } },
+            { name: "연환산 OPM", type: "line", yAxisIndex: 1, tooltip: { valueFormatter: v => v == null ? "-" : v.toFixed(1) + "%" }, data: om, z: 5, showSymbol: false, connectNulls: true, lineStyle: { width: 2.4, color: "#14315C" }, itemStyle: { color: "#14315C" } },
         ] }, true);
     const n = q.length, last = Math.max(0, n - 12);
     const yo = arr => arr.map((v, i) => v == null || i < 4 || arr[i - 4] == null || arr[i - 4] <= 0 ? null : (v / arr[i - 4] - 1) * 100);
