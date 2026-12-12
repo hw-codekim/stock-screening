@@ -13,7 +13,7 @@ async function dpLoad() {
     catch (e) { document.getElementById("dp-surge").innerHTML = '<p class="placeholder">데이터를 불러오지 못했습니다.</p>'; return; }
     const r = dpData.rule;
     document.getElementById("dp-date").textContent = `기준일 ${dpData.date} · 갱신 ${dpData.generated_at}`;
-    document.getElementById("dp-surge-rule").textContent = `거래량 ${r.avg_n}일 평균 ${r.vol_x}배↑ 또는 거래대금 ${r.tv_min}억↑ · ${dpData.surge.length}종목`;
+    document.getElementById("dp-surge-rule").textContent = `거래량 ${r.avg_n}일 평균 ${r.vol_x}배↑ 또는 거래대금 ${r.tv_min}억↑ · 시총 ${(r.cap_min || 1000).toLocaleString()}억·거래대금 ${r.tv_floor || 10}억 이하 제외 · ${dpData.surge.length}종목`;
     dpUpper();
     const secs = {};
     dpData.surge.forEach(it => { (secs[it.sec] = secs[it.sec] || []).push(it); });
