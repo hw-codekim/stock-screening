@@ -91,3 +91,15 @@ details.ss-card:not([open]):hover { border-color: #B8C9E0; }
 .ss-ed-bar { height: 14px; background: #F2A600; border-radius: 4px; overflow: hidden; }
 .ss-ed-bar i { display: block; height: 100%; background: #3D6CB9; }
 @media (max-width: 600px) { .ss-mix-row { grid-template-columns: 100px 1fr 46px; } .ss-mix-row .amt { display: none; } }
+.ss-mix-row.sub { font-size: 0.76rem; }
+.ss-mix-row.sub .nm { color: #666; padding-left: 10px; }
+.ss-mix-row.sub .pct { font-weight: 400; color: #555; }
+.ss-mix-row.sub .bar { height: 8px; }
+
+/* 12/12 돌아가기 버튼(검색창 오른쪽) */
+.ss-search { display: flex; gap: 8px; align-items: flex-start; max-width: 860px; }
+.ss-search #ss-q { flex: 1 1 auto; max-width: 560px; }
+.ss-search .ss-drop { right: auto; width: min(560px, 100%); }
+.ss-back { margin-left: auto; white-space: nowrap; padding: 11px 14px; border: 1px solid #14315C; border-radius: 8px; color: #14315C;
+    background: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.ss-back:hover { background: #14315C; color: #fff; }

@@ -110,6 +110,9 @@ function renderInvestorFlow(flow) {
     }).join("");
 }
 
+// 12/12: 종목명을 누르면 종목검색 페이지로(돌아오기 버튼은 종목검색 쪽)
+function ssHref(r) { return "stock-search.html#" + (r.code || ""); }
+
 // ── 상한가 / 정배열 - 카드 렌더 ───────────────────────
 function renderStockCards(elId, rows) {
     const el = document.getElementById(elId);
@@ -117,7 +120,7 @@ function renderStockCards(elId, rows) {
     el.innerHTML = rows.map(r => `
         <div class="stock-card">
             <div class="sc-head">
-                <span class="sc-name" title="${r.name}">${r.name}</span>
+                <a class="sc-name ss-link" href="${ssHref(r)}" title="${r.name} · 종목검색">${r.name}</a>
                 <span class="sc-change" style="color:${tColor(r.change_rate)};">${tFmtPct(r.change_rate)}</span>
             </div>
             <div class="sc-meta">
@@ -136,7 +139,7 @@ function renderNewHighCards(elId, rows) {
     el.innerHTML = rows.map(r => `
         <div class="stock-card${r.high_today ? " nh-today" : ""}">
             <div class="sc-head">
-                <span class="sc-name" title="${r.name}">${r.name}</span>
+                <a class="sc-name ss-link" href="${ssHref(r)}" title="${r.name} · 종목검색">${r.name}</a>
                 <span class="sc-change" style="color:${tColor(r.change_rate)};">${tFmtPct(r.change_rate)}</span>
             </div>
             <div class="sc-meta">
@@ -160,7 +163,7 @@ function renderMddDropouts(d) {
             ${g.items.map(r => `
             <div class="stock-card">
                 <div class="sc-head">
-                    <span class="sc-name" title="${r.name}">${r.name}</span>
+                    <a class="sc-name ss-link" href="${ssHref(r)}" title="${r.name} · 종목검색">${r.name}</a>
                     <span class="sc-change" style="color:${tColor(r.change_rate)};">${tFmtPct(r.change_rate)}</span>
                 </div>
                 <div class="sc-meta">
@@ -187,7 +190,7 @@ function renderDaily5Top10(topMktcap) {
         const header = `<tr><th>종목명</th>${dates.map(d => `<th>${shortDate(d)}</th>`).join("")}</tr>`;
         const body = rows.map(r => `
             <tr>
-                <td class="name-cell">${r.name}</td>
+                <td class="name-cell"><a class="ss-link" href="${ssHref(r)}" title="종목검색">${r.name}</a></td>
                 ${r.daily.map(v => `<td style="color:${tColor(v)};">${tFmtPct(v)}</td>`).join("")}
             </tr>
         `).join("");
@@ -206,7 +209,7 @@ function renderDaily5TradeValue(topTradeValue) {
         const header = `<tr><th>종목명</th>${dates.map(d => `<th>${shortDate(d)}</th>`).join("")}</tr>`;
         const body = rows.map(r => `
             <tr>
-                <td class="name-cell">${r.name}</td>
+                <td class="name-cell"><a class="ss-link" href="${ssHref(r)}" title="종목검색">${r.name}</a></td>
                 ${r.daily.map(d => `
                     <td>
                         <span style="color:#14213D;">${tFmtTradeValue(d && d.trade_value)}</span><br>

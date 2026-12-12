@@ -56,6 +56,26 @@ function ssGo(code) {
     if (location.hash === "#" + code) ssLoad(code); else location.hash = code;
 }
 
+// 12/12: 다른 페이지(TODAY 등)에서 넘어오면 그 주소를 기억해 '← 돌아가기' 버튼으로 되돌아간다
+function ssBackInit() {
+    const KEY = "ss_back_url";
+    let from = "";
+    try {
+        const ref = document.referrer ? new URL(document.referrer) : null;
+        if (ref && ref.origin === location.origin && !/stock-search\.html/.test(ref.pathname)) {
+            from = ref.href; sessionStorage.setItem(KEY, from);
+        } else from = sessionStorage.getItem(KEY) || "";
+    } catch (e) {}
+    const b = document.getElementById("ss-back");
+    if (!b || !from) return;
+    const file = new URL(from).pathname.split("/").pop() || "index.html";
+    const a = [...document.querySelectorAll(".site-nav a")].find(x => (x.getAttribute("href") || "").split("#")[0] === file);
+    b.textContent = "← " + (a ? a.textContent.trim() : "이전 페이지") + "로";
+    b.href = from;
+    b.style.display = "";
+}
+document.addEventListener("DOMContentLoaded", ssBackInit);
+
 function ssFromHash() {
     const code = location.hash.replace("#", "").trim();
     if (/^[0-9A-Z]{6}$/.test(code)) ssLoad(code);
@@ -132,6 +152,7 @@ function ssFold(body) {
 function ssKpi(l, v, sub) { return `<div class="ss-kpi"><div class="l">${l}</div><div class="v">${v}${sub ? `<small>${sub}</small>` : ""}</div></div>`; }
 
 function ssRender(d, px) {
+    window.ssCur = d;
     const mk = d.market === "KOSPI" ? "코스피" : "코스닥";
     const ps = d.val && d.val.per_stat, bs = d.val && d.val.pbr_stat;
     const head = `
@@ -165,7 +186,10 @@ function ssRender(d, px) {
         ${d.val && ps ? `<div id="ss-per" class="ss-chart sm"></div>${valStat(ps, "PER", 1)}` : '<p class="ss-empty">계산할 수 있는 EPS가 없습니다(적자 또는 실적 없음).</p>'}</div>`);
     cards.push(`<div class="ss-card"><h3>PBR 추이 <small>3년 · 주간 종가 ÷ BPS</small></h3>
         ${d.val && bs ? `<div id="ss-pbr" class="ss-chart sm"></div>${valStat(bs, "PBR", 2)}` : '<p class="ss-empty">BPS 데이터가 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card wide"><h3>매출 비중 <small>DART 매출실적 표${d.sales_mix ? " · " + ssEsc(d.sales_mix.period) : ""}</small></h3>${ssMixHtml(d.sales_mix)}</div>`);
+    cards.push(`<div class="ss-card wide"><h3>매출 비중 <small>DART 매출실적 표${d.sales_mix && d.sales_mix.period ? " · " + ssEsc(d.sales_mix.period) : ""}</small></h3>${ssMixHtml(d.sales_mix)}</div>`);
+    if (d.sales_mix && d.sales_mix.qs) cards.push(`<div class="ss-card wide"><h3>분기별 품목 매출 <small>DART 매출실적 표 · 누적 차감으로 분기값 계산 · 억원</small>
+        <span class="ss-tog" id="ss-qs-tog"><button class="on" data-m="v">금액</button><button data-m="p">비중</button></span></h3>
+        <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "v")}</div></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
     cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
@@ -227,13 +251,37 @@ function ssChText(ch) {
     return t.length ? ` · <b class="ss-ch">${t.join(" · ")}</b>` : "";
 }
 
+// 분기별 품목 매출(자동 종목분석과 같은 계산): 금액 / 합계 대비 비중
+function ssQsTable(qs, mode) {
+    const tot = qs.items.find(it => it.t);
+    const rows = [...qs.items.filter(it => !it.t), ...(tot ? [tot] : [])];
+    const cell = (it, i) => {
+        const v = it.v[i];
+        if (v == null) return "-";
+        if (mode === "p") { const t = tot && tot.v[i]; return t ? (v / t * 100).toFixed(1) + "%" : "-"; }
+        return ssNum(v);
+    };
+    return `<table class="ss-tbl"><thead><tr><th>품목</th>${qs.q.map(q => `<th>${q}</th>`).join("")}</tr></thead><tbody>
+        ${rows.map(it => `<tr class="${it.t ? "hl" : ""}"><td class="l" title="${ssEsc(it.l)}">${it.t ? "<b>" + ssEsc(it.l) + "</b>" : ssEsc(it.l)}</td>
+        ${it.v.map((_, i) => `<td class="${it.v[i] < 0 ? "down" : ""}">${cell(it, i)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+document.addEventListener("click", e => {
+    const b = e.target.closest("#ss-qs-tog button");
+    if (!b || !window.ssCur || !ssCur.sales_mix) return;
+    document.querySelectorAll("#ss-qs-tog button").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("ss-qs").innerHTML = ssQsTable(ssCur.sales_mix.qs, b.dataset.m);
+});
+
 // 매출 비중(사업부) 가로 막대 + 수출/내수 막대
 function ssMixHtml(m) {
     if (!m || !m.mix || !m.mix.length) return '<p class="ss-empty">DART 매출실적 표를 읽지 못했습니다(12월 결산 법인만, 표 형식에 따라 빠질 수 있음).</p>';
     const pal = ["#14315C", "#3D6CB9", "#7FA3D9", "#00A86B", "#F2A600", "#D9534F", "#8E6CC7", "#9AA0A8"];
     const rows = m.mix.slice(0, 8).map((x, i) => `<div class="ss-mix-row"><span class="nm" title="${ssEsc(x.nm)}">${ssEsc(x.nm)}</span>
         <span class="bar"><i style="width:${Math.max(x.pct, 0.5)}%;background:${pal[i % pal.length]}"></i></span>
-        <span class="pct">${x.pct.toFixed(1)}%</span><span class="amt">${ssNum(x.v)}억</span></div>`).join("");
+        <span class="pct">${x.pct.toFixed(1)}%</span><span class="amt">${ssNum(x.v)}억</span></div>`
+        + (x.sub || []).map(y => `<div class="ss-mix-row sub"><span class="nm" title="${ssEsc(y.nm)}">└ ${ssEsc(y.nm)}</span>
+        <span class="bar"><i style="width:${Math.max(y.pct, 0.5)}%;background:${pal[i % pal.length]};opacity:.45"></i></span>
+        <span class="pct">${y.pct.toFixed(1)}%</span><span class="amt">${ssNum(y.v)}억</span></div>`).join("")).join("");
     const ed = m.ed ? `<div class="ss-ed"><div class="ss-ed-lbl">수출 <b>${m.ed.exp_pct.toFixed(1)}%</b> <small>${ssNum(m.ed.exp)}억</small>
             <span style="margin-left:auto">내수 <b>${(100 - m.ed.exp_pct).toFixed(1)}%</b> <small>${ssNum(m.ed.dom)}억</small></span></div>
             <div class="ss-ed-bar"><i style="width:${m.ed.exp_pct}%"></i></div></div>`

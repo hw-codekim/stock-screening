@@ -188,3 +188,7 @@
     .stock-cards { grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); }
     .today-footer { justify-content: flex-start; flex-direction: column; align-items: flex-start; }
 }
+
+/* 12/12 종목명 → 종목검색 링크 */
+a.ss-link { color: inherit; text-decoration: none; }
+a.ss-link:hover { text-decoration: underline; color: #1565C0; }
