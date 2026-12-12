@@ -58,3 +58,13 @@ table.ss-tbl a:hover { text-decoration: underline; }
     .ss-grid { grid-template-columns: minmax(0, 1fr); }
     .ss-chart { height: 260px; }
 }
+
+/* 12/12: 기본 정보 아래 카드는 접어 두고 누르면 펼침 */
+details.ss-card > summary { list-style: none; cursor: pointer; }
+details.ss-card > summary::-webkit-details-marker { display: none; }
+details.ss-card > summary h3 { margin: 0; }
+details.ss-card > summary h3::before { content: "▸"; color: #14315C; margin-right: 2px; transition: transform .15s; display: inline-block; }
+details.ss-card[open] > summary h3::before { transform: rotate(90deg); }
+details.ss-card[open] > summary { margin-bottom: 8px; }
+details.ss-card:not([open]) { background: #FAFBFD; }
+details.ss-card:not([open]):hover { border-color: #B8C9E0; }

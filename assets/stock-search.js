@@ -70,38 +70,69 @@ function ssRecent(add) {
     el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => ssGo(b.dataset.code)));
 }
 
+// 12/12 사용자 요청: 5초 안에 기본 정보부터 — 요약 파일(약 13KB)만 받아 바로 그리고, 일봉·분기 실적(data/stocks)은 이어서 채운다.
+// 기본(요약·지표·주가·PER/PBR) 아래 카드는 접어 두고 누르면 펼친다(차트는 펼칠 때 크기 맞춤)
+let ssReq = 0;
 async function ssLoad(code) {
     const body = document.getElementById("ss-body");
+    const my = ++ssReq;
     body.innerHTML = '<p class="placeholder">불러오는 중...</p>';
-    let d, px = null;
+    let d;
+    const stocksP = fetch(`data/stocks/${code}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
     try {
-        const [a, b] = await Promise.all([
-            fetch(`data/search/${code}.json`, { cache: "no-cache" }),
-            fetch(`data/stocks/${code}.json`, { cache: "no-cache" }).catch(() => null),
-        ]);
+        const a = await fetch(`data/search/${code}.json`, { cache: "no-cache" });
         if (!a.ok) throw new Error("no data");
         d = await a.json();
-        ssFinQ = null;
-        if (b && b.ok) {
-            const sj = await b.json();
-            px = sj.price;
-            if (sj.financial && sj.financial.quarters && sj.financial.quarters.length) ssFinQ = { ...sj.financial, type: sj.rep_type };
-        }
     } catch (e) {
         body.innerHTML = '<p class="placeholder">이 종목의 데이터가 없습니다.</p>';
         return;
     }
+    if (my !== ssReq) return;
     document.title = `${d.name} · 종목검색`;
     ssRecent({ code: d.code, name: d.name });
     ssCharts.forEach(c => c.dispose()); ssCharts = [];
-    body.innerHTML = ssRender(d, px);
-    ssDraw(d, px);
-    body.querySelectorAll("a[data-code]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); ssGo(a.dataset.code); }));
-    body.querySelectorAll(".ss-tog").forEach(t => t.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+    ssFinQ = null;
+    body.innerHTML = ssRender(d, null);
+    ssFold(body);
+    ssDraw(d, null);
+    body.querySelectorAll("a[data-code]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); ssGo(el.dataset.code); }));
+    body.querySelectorAll(".ss-tog").forEach(t => t.querySelectorAll("button").forEach(btn => btn.addEventListener("click", e => {
+        e.preventDefault(); e.stopPropagation();
+        const det = t.closest("details"); if (det) det.open = true;
         t.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === btn));
         document.getElementById(t.dataset.target).innerHTML = ssFinTable(d[btn.dataset.k]);
     })));
     window.scrollTo({ top: 0 });
+    const sj = await stocksP;                      // 일봉·분기 실적 — 기본 화면이 뜬 뒤에 채운다
+    if (my !== ssReq) return;
+    if (sj && sj.price && sj.price.dates && sj.price.dates.length) {
+        ssCharts = ssCharts.filter(c => { if (c.getDom().id === "ss-px") { c.dispose(); return false; } return true; });
+        ssDrawPrice(d, sj.price);
+    }
+    if (sj && sj.financial && sj.financial.quarters && sj.financial.quarters.length) {
+        ssFinQ = { ...sj.financial, type: sj.rep_type };
+        ssDrawQ();
+    } else {
+        const el = document.getElementById("ss-q"); if (el) el.style.display = "none";
+        const em = document.getElementById("ss-q-empty"); if (em) em.style.display = "";
+    }
+}
+
+// .ss-card.fold → <details> (제목 = summary). 펼칠 때 안의 차트 크기를 다시 맞춘다
+function ssFold(body) {
+    body.querySelectorAll(".ss-card.fold").forEach(card => {
+        const det = document.createElement("details");
+        det.className = card.className;
+        const sum = document.createElement("summary");
+        sum.appendChild(card.querySelector("h3"));
+        det.appendChild(sum);
+        while (card.firstChild) det.appendChild(card.firstChild);
+        card.replaceWith(det);
+        det.addEventListener("toggle", () => {
+            if (!det.open) return;
+            det.querySelectorAll(".ss-chart").forEach(el => { const c = echarts.getInstanceByDom(el); if (c) c.resize(); });
+        });
+    });
 }
 
 function ssKpi(l, v, sub) { return `<div class="ss-kpi"><div class="l">${l}</div><div class="v">${v}${sub ? `<small>${sub}</small>` : ""}</div></div>`; }
@@ -135,42 +166,42 @@ function ssRender(d, px) {
 
     const valStat = (s, nm, dg) => s ? `<div class="ss-stat">${nm} 현재 <b>${s.cur.toFixed(dg)}</b> · 3년 평균 ${s.avg.toFixed(dg)} · 범위 ${s.min.toFixed(dg)}~${s.max.toFixed(dg)} · 3년 중 하위 <b>${s.pct}%</b></div>` : "";
     const cards = [];
-    cards.push(`<div class="ss-card wide"><h3>주가 <small>${px ? "최근 1년 일봉 · 20·50·150일선" : "최근 3년 주간 종가"}</small></h3><div id="ss-px" class="ss-chart"></div></div>`);
+    cards.push(`<div class="ss-card wide"><h3>주가 <small id="ss-px-sub">${d.has_chart ? "최근 1년 일봉 · 20·50·150일선" : "최근 3년 주간 종가"}</small></h3><div id="ss-px" class="ss-chart"></div></div>`);
     cards.push(`<div class="ss-card"><h3>PER 추이 <small>3년 · 주간 종가 ÷ 최근 4분기 EPS</small></h3>
         ${d.val && ps ? `<div id="ss-per" class="ss-chart sm"></div>${valStat(ps, "PER", 1)}` : '<p class="ss-empty">계산할 수 있는 EPS가 없습니다(적자 또는 실적 없음).</p>'}</div>`);
     cards.push(`<div class="ss-card"><h3>PBR 추이 <small>3년 · 주간 종가 ÷ BPS</small></h3>
         ${d.val && bs ? `<div id="ss-pbr" class="ss-chart sm"></div>${valStat(bs, "PBR", 2)}` : '<p class="ss-empty">BPS 데이터가 없습니다.</p>'}</div>`);
-    if (ssFinQ) cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = 영업이익률 · ${ssEsc(ssFinQ.type || "")}</small></h3>
-        <div id="ss-q" class="ss-chart sm"></div></div>`);
-    cards.push(`<div class="ss-card wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
+    cards.push(`<div class="ss-card fold wide"><h3>분기 실적 <small>최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = 영업이익률</small></h3>
+        <div id="ss-q" class="ss-chart sm"></div><p id="ss-q-empty" class="ss-empty" style="display:none">분기 실적 데이터가 없습니다.</p></div>`);
+    cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
         <span class="ss-tog" data-target="ss-fin"><button data-k="annual" class="on">연간</button><button data-k="quarter">분기</button></span></h3>
         <div id="ss-fin" class="ss-tbl-wrap">${ssFinTable(d.annual)}</div></div>`);
-    cards.push(`<div class="ss-card"><h3>배당 <small>주당배당금(원) · 현재 배당수익률 ${d.dvr == null ? "-" : d.dvr.toFixed(2) + "%"}</small></h3>
+    cards.push(`<div class="ss-card fold"><h3>배당 <small>주당배당금(원) · 현재 배당수익률 ${d.dvr == null ? "-" : d.dvr.toFixed(2) + "%"}</small></h3>
         ${d.annual && d.annual.rows["주당배당금"] && d.annual.rows["주당배당금"].some(v => v) ? '<div id="ss-div" class="ss-chart sm"></div>' : '<p class="ss-empty">배당 기록이 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card"><h3>수주잔고 <small>DART 분기 보고서</small></h3>
+    cards.push(`<div class="ss-card fold"><h3>수주잔고 <small>DART 분기 보고서</small></h3>
         ${d.backlog ? '<div id="ss-bl" class="ss-chart sm"></div>' : '<p class="ss-empty">수주잔고를 공시하지 않는 종목입니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card"><h3>최대주주 및 특수관계인 <small>${d.holders.length ? `${d.holders[0].dt} 기준 · 합계 ${d.holders_total == null ? "-" : d.holders_total.toFixed(2) + "%"}` : ""}</small></h3>
+    cards.push(`<div class="ss-card fold"><h3>최대주주 및 특수관계인 <small>${d.holders.length ? `${d.holders[0].dt} 기준 · 합계 ${d.holders_total == null ? "-" : d.holders_total.toFixed(2) + "%"}` : ""}</small></h3>
         ${d.holders.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>이름</th><th>관계</th><th>지분</th><th>기초 대비</th></tr></thead><tbody>
         ${d.holders.map(h => `<tr><td>${ssEsc(h.nm)}</td><td class="l">${ssEsc(h.rel || "")}</td><td>${h.ratio == null ? "-" : h.ratio.toFixed(2) + "%"}</td>
             <td class="${ssCls((h.ratio ?? 0) - (h.ratio_bf ?? 0))}">${h.ratio != null && h.ratio_bf != null && h.ratio !== h.ratio_bf ? `${(h.ratio - h.ratio_bf) > 0 ? "+" : ""}${(h.ratio - h.ratio_bf).toFixed(2)}%p` : "-"}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">데이터가 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card"><h3>지분 변동 공시 <small>최근 1년 대량보유·임원 소유 보고</small></h3>
+    cards.push(`<div class="ss-card fold"><h3>지분 변동 공시 <small>최근 1년 대량보유·임원 소유 보고</small></h3>
         ${d.disclosures.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>보고자</th><th>보고서</th><th>지분</th></tr></thead><tbody>
         ${d.disclosures.map(x => `<tr><td>${x.dt.slice(2)}</td><td class="l">${ssEsc(x.flr || "")}</td>
             <td class="l"><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${x.rcp}" target="_blank" rel="noopener">${ssEsc((x.nm || "").replace("주식등의", "").replace("특정증권등소유상황보고서", " 소유보고"))}</a>${x.why ? ` <small>${ssEsc(x.why)}</small>` : ""}</td>
             <td>${x.bf != null && x.af != null && (x.bf || x.af) ? `${x.bf}→${x.af}%` : "-"}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">최근 1년 지분 공시가 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card"><h3>증자·주식 발행 이력 <small>DART 증자(감자) 현황 · 유상증자 강조</small></h3>
+    cards.push(`<div class="ss-card fold"><h3>증자·주식 발행 이력 <small>DART 증자(감자) 현황 · 유상증자 강조</small></h3>
         ${d.capital.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>형태</th><th>주식</th><th>수량</th><th>발행가</th></tr></thead><tbody>
         ${d.capital.map(x => `<tr class="${/유상|전환|신주인수/.test(x.kind) ? "hl" : ""}"><td>${x.dt}</td><td class="l">${ssEsc(x.kind)}</td><td>${ssEsc(x.stock || "")}</td>
             <td>${ssNum(x.qty)}</td><td>${x.price ? ssNum(x.price) : "-"}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">공시된 증자 이력이 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card"><h3>증권사 리포트 <small>최근 2년 · <a href="https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode=${d.code}" target="_blank" rel="noopener">네이버 리서치에서 보기</a></small></h3>
+    cards.push(`<div class="ss-card fold"><h3>증권사 리포트 <small>최근 2년 · <a href="https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode=${d.code}" target="_blank" rel="noopener">네이버 리서치에서 보기</a></small></h3>
         ${d.reports.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>제목</th><th>목표가</th><th>의견</th></tr></thead><tbody>
         ${d.reports.map(x => `<tr><td>${x.dt.slice(2)}</td><td class="l">${ssEsc(x.title || "")}${x.an ? ` <small>${ssEsc(x.an)}</small>` : ""}</td>
             <td>${x.tp ? ssNum(x.tp) : "-"}</td><td>${ssEsc(x.op || "-")}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">최근 2년 리포트가 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card wide"><h3>유사 종목 <small>${ssEsc((d.mid || "").replace(/_/g, " "))} 시총 상위 · 이름을 누르면 이동</small></h3>
+    cards.push(`<div class="ss-card fold wide"><h3>유사 종목 <small>${ssEsc((d.mid || "").replace(/_/g, " "))} 시총 상위 · 이름을 누르면 이동</small></h3>
         ${d.similar.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>종목</th><th>시총</th><th>PER</th><th>PBR</th><th>ROE</th><th>배당</th><th>1개월</th><th>3개월</th></tr></thead><tbody>
         <tr class="hl"><td><b>${ssEsc(d.name)}</b></td><td>${ssCap(d.cap)}</td><td>${d.per ?? "-"}</td><td>${d.pbr ?? "-"}</td><td>${d.roe == null ? "-" : d.roe.toFixed(1) + "%"}</td>
             <td>${d.dvr == null ? "-" : d.dvr + "%"}</td><td class="${ssCls(d.r1m)}">${ssPct(d.r1m)}</td><td class="${ssCls(d.r3m)}">${ssPct(d.r3m)}</td></tr>
@@ -203,7 +234,14 @@ function ssMk(id) {
 function ssDraw(d, px) {
     const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
     const yv = { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
-    // 주가
+    ssDrawPrice(d, px);
+    // PER·PBR 추이: 평균선 + 현재
+    ssDrawRest(d);
+}
+
+function ssDrawPrice(d, px) {
+    const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
+    const yv = { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
     const cp = ssMk("ss-px");
     if (cp && px && px.dates && px.dates.length) {
         const ma = (k, color) => ({ name: k.replace("ma", "") + "일", type: "line", data: px[k], showSymbol: false, lineStyle: { width: 1.2, color }, itemStyle: { color } });
@@ -227,7 +265,11 @@ function ssDraw(d, px) {
             xAxis: { type: "category", data: d.val.d, ...axis }, yAxis: yv,
             series: [{ type: "line", data: d.val.c, showSymbol: false, lineStyle: { width: 1.6, color: "#14315C" } }] });
     }
-    // PER·PBR 추이: 평균선 + 현재
+}
+
+function ssDrawRest(d) {
+    const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
+    const yv = { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
     const band = (id, key, st, color, dg) => {
         const c = ssMk(id);
         if (!c || !st) return;
@@ -245,7 +287,13 @@ function ssDraw(d, px) {
         });
     };
     if (d.val) { band("ss-per", "per", d.val.per_stat, "#D9534F", 1); band("ss-pbr", "pbr", d.val.pbr_stat, "#257DE0", 2); }
-    // 분기 실적 (우리 DB, 2017~) — 최근 12개 분기
+    ssDrawExtra(d);
+}
+
+// 분기 실적 (우리 DB, 2017~) — 최근 12개 분기. data/stocks 가 도착한 뒤 그린다
+function ssDrawQ() {
+    const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
+    const yv = { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
     const cq = ssMk("ss-q");
     if (cq && ssFinQ) {
         const n = Math.min(12, ssFinQ.quarters.length), sl = a => (a || []).slice(-n);
@@ -261,7 +309,11 @@ function ssDraw(d, px) {
                 { name: "영업이익률", type: "line", yAxisIndex: 1, data: sl(ssFinQ.opm), showSymbol: true, symbolSize: 4, lineStyle: { width: 1.6, color: "#14315C" }, itemStyle: { color: "#14315C" } },
             ] });
     }
-    // 배당
+}
+
+function ssDrawExtra(d) {
+    const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
+    const yv = { type: "value", scale: true, axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
     const cd = ssMk("ss-div");
     if (cd && d.annual) {
         const dps = d.annual.rows["주당배당금"];
