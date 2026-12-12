@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종목검색</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/stock-search.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>종목검색</h1>
+            <div class="sub">종목 하나를 한눈에 · 차트 · PER/PBR 추이 · 실적 · 배당 · 지분 · 증자 · 리포트 · 유사 종목</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=14"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="ss-search">
+        <input id="ss-q" type="search" placeholder="종목명 또는 코드 (예: 삼성전자, 005930)" autocomplete="off" spellcheck="false">
+        <div id="ss-drop" class="ss-drop"></div>
+    </div>
+    <div id="ss-recent" class="ss-recent"></div>
+    <div id="ss-body">
+        <p class="placeholder">종목을 검색하세요.</p>
+    </div>
+    <details class="ss-help">
+        <summary>데이터 설명</summary>
+        <ul>
+            <li>현재가·시총·PER·PBR·배당수익률·외국인 비율: 매 영업일 장 마감 뒤 갱신(네이버 기준). 12M PER = 컨센서스 기준.</li>
+            <li>PER·PBR 추이: 주간 종가 ÷ 그 시점에 알려진 EPS(최근 4분기 합, 없으면 연간)·BPS. 분기 실적은 분기말 45일 뒤(4분기는 90일 뒤), 연간 실적은 다음해 3/31부터 반영. 실적은 네이버 실적분석의 실제치(컨센서스 제외). 액면분할 종목은 분할 이전 구간이 어긋날 수 있습니다.</li>
+            <li>분기 실적 차트: 우리 DB(DART 분기 실적, 연결 우선) 최근 12개 분기.</li>
+            <li>투자지표 표: 네이버 실적분석(연간 3년 + 올해 컨센서스 E, 분기 5개 + 다음 분기 E). 금액 단위 억원, EPS·BPS·주당배당금 원.</li>
+            <li>최대주주·증자 이력: DART 최근 정기보고서(최대주주 및 특수관계인 지분, 증자(감자) 현황). 지분 변동 공시: 최근 1년 대량보유·임원 소유 보고.</li>
+            <li>리포트: 네이버 리서치 최근 2년(최대 12건). 유사 종목: 같은 업종 중분류 시총 상위 8개(적으면 대분류).</li>
+            <li>참고용 요약이며 투자 판단의 근거로 검증된 지표가 아닙니다.</li>
+        </ul>
+    </details>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="assets/stock-search.js?v=1"></script>
+</body>
+</html>

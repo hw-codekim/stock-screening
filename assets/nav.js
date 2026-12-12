@@ -6,6 +6,7 @@
     // 종목분석(analysis.html)은 2026-10-18 사용자 요청으로 메뉴에서 뺐다(페이지 파일은 그대로).
     const NAV_GROUPS = [
         { name: "TODAY", href: "index.html", pages: [["index.html", "TODAY"]] },
+        { name: "종목검색", href: "stock-search.html", pages: [["stock-search.html", "종목검색"]] },
         { name: "실적", pages: [
             ["q2.html", "분기실적"],
             ["forward.html", "포워드실적"],
