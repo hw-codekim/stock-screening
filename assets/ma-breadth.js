@@ -98,15 +98,23 @@ function mbChg(p) {
 
 // 최근일 '종가 > 150일선 > 200일선' 종목 (12/12 사용자 요청) — 표 맨 위, 시총 순
 // 칩 앞 숫자 = 처음 위에 있는 이평선 칸(10·20·50·150), % = 150일선 대비 종가
+function mbChipHtml(x) {
+    const sg = v => `${v > 0 ? "+" : ""}${v}%`;
+    return `<span class="mb-chip" title="50일선 대비 ${sg(x.pct50)} · 150일선 대비 ${sg(x.pct150)} · 200일선 대비 ${sg(x.pct200)}"><span class="mb-ma ma${x.ma}">${x.ma}</span>${x.name}<small>${sg(x.pct150)}</small></span>`;
+}
+
 function mbLongList(u, r0) {
     const list = u.above_long || [];
     if (!r0) return "";
-    const chips = list.map(x => `<span class="mb-chip" title="150일선 대비 ${x.pct150 > 0 ? "+" : ""}${x.pct150}% · 200일선 대비 ${x.pct200 > 0 ? "+" : ""}${x.pct200}%"><span class="mb-ma ma${x.ma}">${x.ma}</span>${x.name}<small>${x.pct150 > 0 ? "+" : ""}${x.pct150}%</small></span>`).join("");
-    return `<div class="mb-a50 mb-long">
-        <div class="mb-a50-title">${r0.date.slice(5).replace("-", "/")} 150일선 위 · 150일선 &gt; 200일선 <b>${list.length}</b>/${u.count}
-            <span class="mb-a50-note">숫자 = 처음 위에 있는 이평선(10·20·50·150일) · % = 150일선 대비 종가 · 시총 순</span></div>
-        ${list.length ? `<div class="mb-chips">${chips}</div>` : '<p class="na">없음</p>'}
+    const dt = r0.date.slice(5).replace("-", "/");
+    // 150일 위·50일 아래 (12/12 사용자 요청) — 위 목록 중 종가가 50일선 아래인 종목
+    const pull = list.filter(x => x.pct50 != null && x.pct50 < 0);
+    const box = (title, note, xs) => `<div class="mb-a50 mb-long">
+        <div class="mb-a50-title">${dt} ${title} <b>${xs.length}</b>/${u.count}<span class="mb-a50-note">${note}</span></div>
+        ${xs.length ? `<div class="mb-chips">${xs.map(mbChipHtml).join("")}</div>` : '<p class="na">없음</p>'}
     </div>`;
+    return box("150일선 위 · 150일선 &gt; 200일선", "숫자 = 처음 위에 있는 이평선(10·20·50·150일) · % = 150일선 대비 종가 · 시총 순", list) +
+           box("150일선 위 · 50일선 아래", "위 목록 중 종가가 50일선 아래(눌림) · % = 150일선 대비 종가 · 시총 순", pull);
 }
 
 // 칸끼리 중복이 없어(합계 = 대상 종목 수) 비율이 클수록 진하게. 이평선 위 칸은 빨강, 200일선 아래는 파랑
