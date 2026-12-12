@@ -21,15 +21,10 @@
             ["channel.html", "채널"],
         ] },
         { name: "종목서칭", pages: [
+            ["watchlist.html", "관심종목"],
             ["buy-candidates.html", "매수후보"],
             ["canslim.html", "캔슬림"],
             ["weekly-returns.html", "주별등락률"],
-            ["pe-flow.html", "사모수급"],
-            ["ivtr-flow.html", "투신수급"],
-            ["pension-flow.html", "연기금수급"],
-            ["frgn-flow.html", "외국인수급"],
-            ["inst3-flow.html", "기관공통수급"],
-            ["market-flow.html", "시장수급"],
         ] },
         { name: "지수", pages: [
             ["index-detail.html", "지수분석"],
@@ -38,6 +33,15 @@
             ["option-pcr.html", "옵션PCR"],
         ] },
         { name: "기업분석", href: "company.html", pages: [["company.html", "기업분석"]] },
+        // 수급(2026-12-12 사용자 요청): 종목서칭에 있던 수급 페이지를 모두 옮김, 기타 왼쪽
+        { name: "수급", pages: [
+            ["market-flow.html", "시장수급"],
+            ["frgn-flow.html", "외국인수급"],
+            ["inst3-flow.html", "기관공통수급"],
+            ["pe-flow.html", "사모수급"],
+            ["ivtr-flow.html", "투신수급"],
+            ["pension-flow.html", "연기금수급"],
+        ] },
         { name: "기타", pages: [
             ["tw-revenue.html", "대만월매출"],
             ["backlog.html", "수주잔고"],

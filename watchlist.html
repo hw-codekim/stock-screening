@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관심종목</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/kr-charts.css?v=6">
+<link rel="stylesheet" href="assets/watchlist.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>관심종목</h1>
+            <div class="sub">수주잔고가 늘어난 종목 · 차트 · 컨센 변화 · 뉴스 · 업종별</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=15"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <p class="kc-note">대상: 최근 분기 수주잔고가 전 분기·1년 전보다 둘 다 증가한 종목(수주잔고 페이지 맨 위 목록과 같음) · <span id="wl-generated-at"></span></p>
+    <div class="wl-chips" id="wl-chips"></div>
+    <div class="search-bar">
+        <select id="wl-sec"></select>
+        <select id="wl-sort">
+            <option value="cap">시가총액순</option>
+            <option value="yoy">수주잔고 YoY 높은 순</option>
+            <option value="cons">내년 영업이익 컨센 3개월 변화 순</option>
+        </select>
+        <input type="text" id="wl-search" placeholder="종목명 검색">
+    </div>
+    <div class="summary-line" id="wl-count">불러오는 중...</div>
+    <div id="wl-body"><p class="placeholder">불러오는 중...</p></div>
+    <details class="wl-help">
+        <summary>데이터 설명</summary>
+        <ul>
+            <li>대상 = 수주잔고(DART '매출 및 수주상황') 최근 분기가 QoQ·YoY 둘 다 증가(1,000% 넘는 이상값 제외), 시총 2000억 이상. 수주잔고는 계약했지만 아직 매출로 잡히지 않은 금액이라 다음 분기 이후 매출의 단서입니다.</li>
+            <li>컨센 = 애널리스트 영업이익 추정치(FnGuide, 연결). 최신값과 1개월·3개월 전 수집값 대비 변화율. 올라가면 시장의 실적 기대가 높아지는 중입니다.</li>
+            <li>차트 = 최근 6개월 일봉, 주황 선 50일선, 회색 선 150일선.</li>
+            <li>뉴스 = 네이버 증권 종목 뉴스 최근 30일. 종목 이름이 나오는 기사를 먼저, 부족하면 시황 기사(회색)로 채웁니다.</li>
+            <li>매수 추천이 아닙니다. 관찰용 목록입니다.</li>
+        </ul>
+    </details>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="assets/watchlist.js?v=1"></script>
+</body>
+</html>

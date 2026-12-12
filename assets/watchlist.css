@@ -1,0 +1,30 @@
+/* 종목서칭 → 관심종목 (2026-12-12) */
+.wl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.wl-chip { font-size: 0.78rem; padding: 3px 10px; border: 1px solid #C9D6E8; border-radius: 12px; color: #14315C; text-decoration: none; background: #fff; }
+.wl-chip b { color: #B4342A; }
+.wl-chip.on { background: #14315C; color: #fff; border-color: #14315C; }
+.wl-chip.on b { color: #FFD3CF; }
+.wl-grid { grid-template-columns: repeat(3, 1fr); }
+.wl-chart { height: 200px; }
+.wl-kpi { font-size: 0.76rem; color: #444; margin-bottom: 4px; line-height: 1.5; }
+.wl-kpi b { color: #14213D; }
+.wl-card .up { color: #B4342A; font-weight: 600; }
+.wl-card .down { color: #2E5FA3; font-weight: 600; }
+.wl-note { font-size: 0.7rem; color: #9A6B00; background: #FFF8E6; border-radius: 3px; padding: 2px 6px; margin-bottom: 4px; }
+.wl-cons { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin-top: 6px; }
+.wl-cons th { color: #888; font-weight: 500; text-align: right; border-bottom: 1px solid #EEF2F7; padding: 2px 4px; }
+.wl-cons td { text-align: right; padding: 2px 4px; border-bottom: 1px solid #F4F6FA; }
+.wl-cons th:first-child, .wl-cons td:first-child { text-align: left; color: #555; }
+.wl-news { list-style: none; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px dashed #E3E8F0; font-size: 0.74rem; }
+.wl-news li { padding: 2px 0; line-height: 1.4; }
+.wl-news .d { color: #999; margin-right: 6px; font-size: 0.7rem; }
+.wl-news a { color: #14315C; text-decoration: none; }
+.wl-news a:hover { text-decoration: underline; }
+.wl-news .o { color: #aaa; font-size: 0.68rem; margin-left: 4px; }
+.wl-news li.mkt a { color: #8C96A5; }
+.wl-empty { font-size: 0.72rem; color: #aaa; margin-top: 6px; }
+.wl-help { margin-top: 20px; font-size: 0.8rem; color: #666; }
+.wl-help summary { cursor: pointer; color: #14315C; font-weight: 600; padding: 6px 0; }
+.wl-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 1100px) { .wl-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .wl-grid { grid-template-columns: 1fr; } }
