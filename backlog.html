@@ -6,7 +6,7 @@
 <title>수주잔고</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
 <link rel="stylesheet" href="assets/kr-charts.css?v=6">
-<link rel="stylesheet" href="assets/backlog.css?v=1">
+<link rel="stylesheet" href="assets/backlog.css?v=2">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
 
 <div class="container">
     <p class="kc-note">시총 2000억 이상 중 수주잔고를 공시하는 종목 · 막대 = 분기말 수주잔고, 선 = 전 분기 대비(QoQ) · <span id="bl-generated-at"></span></p>
+    <div id="bl-up"></div>
     <div class="search-bar">
         <select id="bl-sec"></select>
         <select id="bl-sort">
@@ -44,6 +45,7 @@
             <li>DART 보고서 표에서 자동 추출합니다(합계 행 → 없으면 항목 합산). 회사마다 표 형식이 달라 일부는 사업부문 전체 합계이거나 다른 사업이 섞여 있을 수 있습니다(카드에 주석 표시).</li>
             <li>단위는 회사 공시 그대로 억원 또는 백만달러. QoQ = 전 분기 대비, YoY = 1년 전 같은 분기 대비.</li>
             <li>최근 분기 보고서가 아직 반영되지 않은 종목은 마지막 분기를 회색으로 표시합니다.</li>
+            <li>맨 위 '수주잔고 증가 종목' = 최근 분기 보고서가 반영된 종목 중 QoQ·YoY 둘 다 증가(1,000% 넘는 이상값 제외). 업종은 증가 종목 수가 많은 순, 종목은 YoY 높은 순. 종목명을 누르면 아래 차트로 이동합니다.</li>
             <li>수주잔고 상관 = 수주잔고(t)와 다음 분기 매출(t+1)의 상관계수. 높을수록 잔고가 매출로 잘 이어진 회사.</li>
         </ul>
     </details>
@@ -53,6 +55,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/backlog.js?v=1"></script>
+<script src="assets/backlog.js?v=2"></script>
 </body>
 </html>

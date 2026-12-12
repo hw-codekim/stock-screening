@@ -12,6 +12,7 @@ async function blLoad() {
     sel.value = blData.sectors.some(s => s.sector === "에너지") ? "에너지" : "";
     ["bl-sec", "bl-sort"].forEach(id => document.getElementById(id).addEventListener("change", blRender));
     document.getElementById("bl-search").addEventListener("input", blRender);
+    blRenderUp();
     blRender();
 }
 
@@ -48,6 +49,37 @@ function blRender() {
     if (!("IntersectionObserver" in window)) { document.querySelectorAll(".bl-chart").forEach(draw); return; }
     blObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(e.target); blObs.unobserve(e.target); } }), { rootMargin: "300px" });
     document.querySelectorAll(".bl-chart").forEach(el => blObs.observe(el));
+}
+
+// 수주잔고 증가 종목 (최근 분기 QoQ·YoY 둘 다 증가) - 2026-12-12 사용자 요청
+function blRenderUp() {
+    const box = document.getElementById("bl-up");
+    const ok = v => v != null && v > 0 && v <= 1000;
+    const groups = blData.sectors.map(s => {
+        const cur = s.items.filter(it => it.last_q === blData.latest_q);
+        return { sector: s.sector, n: cur.length,
+                 items: cur.filter(it => ok(it.last_qoq) && ok(it.last_yoy)).sort((a, b) => b.last_yoy - a.last_yoy) };
+    }).filter(g => g.items.length).sort((a, b) => b.items.length - a.items.length || b.items.length / b.n - a.items.length / a.n);
+    const total = groups.reduce((a, g) => a + g.items.length, 0);
+    const base = blData.sectors.reduce((a, s) => a + s.items.filter(it => it.last_q === blData.latest_q).length, 0);
+    if (!total) { box.innerHTML = ""; return; }
+    const cap = c => c ? `${(c / 10000).toFixed(c >= 100000 ? 0 : 1)}조` : "-";
+    box.innerHTML = `<div class="bl-up">
+        <div class="bl-up-title">📈 수주잔고 증가 종목 <span>${blData.latest_q} 기준 QoQ·YoY 둘 다 증가 · ${total}종목 / 최근 분기 반영 ${base}종목</span></div>
+        <div class="bl-up-chips">${groups.map(g => `<a href="#bl-up-${g.sector}" class="bl-up-chip">${g.sector} <b>${g.items.length}</b>/${g.n}</a>`).join("")}</div>
+        <div class="bl-up-grid">${groups.map(g => `<div class="bl-up-sec" id="bl-up-${g.sector}">
+            <div class="bl-up-sec-title">${g.sector} <span>${g.items.length} / ${g.n}종목 증가</span></div>
+            <table class="bl-up-table"><thead><tr><th>종목</th><th>중분류</th><th>시총</th><th>수주잔고</th><th>QoQ</th><th>YoY</th></tr></thead><tbody>
+            ${g.items.map(it => `<tr><td><a href="#" class="bl-up-link" data-sec="${g.sector}" data-name="${it.name}">${it.name}</a></td><td class="mid">${it.mid || "-"}</td>
+                <td>${cap(it.cap)}</td><td>${blFmt(it.last, it.unit)}</td><td class="up">${blPct(it.last_qoq)}</td><td class="up">${blPct(it.last_yoy)}</td></tr>`).join("")}
+            </tbody></table></div>`).join("")}</div></div>`;
+    box.querySelectorAll(".bl-up-link").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        document.getElementById("bl-sec").value = a.dataset.sec;
+        document.getElementById("bl-search").value = a.dataset.name;
+        blRender();
+        document.getElementById("bl-body").scrollIntoView({ behavior: "smooth" });
+    }));
 }
 
 function blCard(it, k) {

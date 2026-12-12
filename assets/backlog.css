@@ -10,3 +10,25 @@
 .bl-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 900px) { .bl-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .bl-grid { grid-template-columns: 1fr; } }
+
+/* 수주잔고 증가 종목 (2026-12-12) */
+.bl-up { border: 1px solid #D7E0EC; border-radius: 6px; padding: 12px 14px; margin: 8px 0 16px; background: #FAFCFF; }
+.bl-up-title { font-weight: 700; color: #14315C; font-size: 0.95rem; }
+.bl-up-title span { font-weight: 400; color: #777; font-size: 0.75rem; margin-left: 6px; }
+.bl-up-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.bl-up-chip { font-size: 0.75rem; padding: 2px 8px; border: 1px solid #C9D6E8; border-radius: 12px; color: #14315C; text-decoration: none; background: #fff; }
+.bl-up-chip b { color: #B4342A; }
+.bl-up-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bl-up-sec { background: #fff; border: 1px solid #E5EBF3; border-radius: 4px; padding: 6px 8px; }
+.bl-up-sec-title { font-weight: 600; font-size: 0.82rem; color: #14213D; margin-bottom: 4px; }
+.bl-up-sec-title span { font-weight: 400; color: #888; font-size: 0.72rem; margin-left: 4px; }
+.bl-up-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.bl-up-table th { color: #888; font-weight: 500; text-align: right; border-bottom: 1px solid #EEF2F7; padding: 2px 3px; }
+.bl-up-table td { text-align: right; padding: 2px 3px; border-bottom: 1px solid #F4F6FA; white-space: nowrap; }
+.bl-up-table th:first-child, .bl-up-table td:first-child, .bl-up-table th:nth-child(2), .bl-up-table td.mid { text-align: left; }
+.bl-up-table td.mid { color: #777; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
+.bl-up-table td.up { color: #B4342A; font-weight: 600; }
+.bl-up-link { color: #14315C; text-decoration: none; font-weight: 600; }
+.bl-up-link:hover { text-decoration: underline; }
+@media (max-width: 1100px) { .bl-up-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .bl-up-grid { grid-template-columns: 1fr; } }
