@@ -192,7 +192,11 @@ function ssRender(d, px) {
         <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "v")}</div></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
-    cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
+        if (d.fq && (d.fq.op_yoy || d.fq.opm_ttm)) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>막대 = 분기 값 · 얇은 선 = 분기 YoY(전년 같은 분기 대비) · 굵은 선 = 최근 4개 분기 합 YoY</small>
+        <span class="ss-tog" id="ss-g-tog"><button data-m="rev">매출</button><button class="on" data-m="op">영업이익</button><button data-m="opm">영업이익률</button></span></h3>
+        <div id="ss-g" class="ss-chart sm"></div><div class="ss-tbl-wrap" id="ss-g-tbl"></div>
+        <p class="ss-stat">분기 YoY는 계절성·일회성으로 튀기 쉬워 <b>4개 분기 합 YoY</b>로 흐름(바닥·회복)을 본다. 전년이 적자면 %가 의미 없어 흑전·적전으로 표시, 그래프의 %는 -100~+200%에서 잘림(표는 실제 값).</p></div>`);
+cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <small>네이버 실적분석 · 억원 · E = 컨센서스</small>
         <span class="ss-tog" data-target="ss-fin"><button data-k="annual" class="on">연간</button><button data-k="quarter">분기</button></span></h3>
         <div id="ss-fin" class="ss-tbl-wrap">${ssFinTable(d.annual)}</div></div>`);
     cards.push(`<div class="ss-card fold"><h3>배당 <small>주당배당금(원) · 현재 배당수익률 ${d.dvr == null ? "-" : d.dvr.toFixed(2) + "%"}</small></h3>
@@ -411,8 +415,65 @@ function ssDrawRest(d) {
     };
     if (d.val) { band("ss-per", "per", d.val.per_stat, "#D9534F", 1); band("ss-pbr", "pbr", d.val.pbr_stat, "#257DE0", 2); }
     ssDrawQ(d);
+    ssGChart = null; ssDrawG(d, "op");
     ssDrawExtra(d);
 }
+
+// 12/12 성장률 흐름: 매출·영업이익 = 분기 값 막대 + 분기 YoY·4분기 합 YoY 선 / 영업이익률 = 분기·4분기 합 이익률
+let ssGChart = null;
+function ssGrowthTxt(v, cur, prev) {
+    if (v != null) return (v > 0 ? "+" : "") + v.toFixed(0) + "%";
+    if (cur != null && prev != null) { if (prev <= 0 && cur > 0) return "흑전"; if (prev > 0 && cur <= 0) return "적전"; if (prev <= 0 && cur <= 0) return "적지"; }
+    return "-";
+}
+function ssDrawG(d, mode) {
+    const f = d.fq; if (!f) return;
+    const el = document.getElementById("ss-g"); if (!el || !window.echarts) return;
+    if (!ssGChart || ssGChart.getDom() !== el) { ssGChart = echarts.init(el); ssCharts.push(ssGChart); }
+    const clip = a => (a || []).map(v => v == null ? null : Math.max(-100, Math.min(200, v)));
+    const axis = { axisLabel: { fontSize: 10, color: "#777" }, axisLine: { lineStyle: { color: "#ccc" } } };
+    const yv = { type: "value", axisLabel: { fontSize: 10, color: "#777" }, splitLine: { lineStyle: { color: "#eee" } } };
+    const nm = { rev: "매출", op: "영업이익" }[mode];
+    let series, yAxis, tbl;
+    if (mode === "opm") {
+        yAxis = [{ ...yv, axisLabel: { fontSize: 10, color: "#777", formatter: v => v + "%" } }];
+        series = [
+            { name: "분기 영업이익률", type: "line", data: f.opm, showSymbol: true, symbolSize: 4, lineStyle: { width: 1.2, color: "#7FA3D9" }, itemStyle: { color: "#7FA3D9" }, connectNulls: true },
+            { name: "4분기 합 영업이익률", type: "line", data: f.opm_ttm, showSymbol: false, lineStyle: { width: 3, color: "#14315C" }, itemStyle: { color: "#14315C" }, connectNulls: true },
+        ];
+        const chg = (f.opm_ttm || []).map((v, i) => v == null || i < 4 || f.opm_ttm[i - 4] == null ? null : v - f.opm_ttm[i - 4]);
+        tbl = [["분기 영업이익률", (f.opm || []).map(v => v == null ? "-" : v.toFixed(1) + "%")],
+               ["4분기 합 영업이익률", (f.opm_ttm || []).map(v => v == null ? "-" : v.toFixed(1) + "%")],
+               ["4분기 합 전년 대비", chg.map(v => v == null ? "-" : (v > 0 ? "+" : "") + v.toFixed(1) + "%p")]];
+    } else {
+        const yo = f[mode + "_yoy"], ty = f[mode + "_ttm_yoy"], cur = f[mode];
+        yAxis = [{ ...yv, axisLabel: { fontSize: 10, color: "#777", formatter: v => ssNum(v) } },
+                 { ...yv, position: "right", min: -100, max: 200, splitLine: { show: false }, axisLabel: { fontSize: 10, color: "#aaa", formatter: v => v + "%" } }];
+        series = [
+            { name: nm + "(억)", type: "bar", data: (cur || []).map(v => ({ value: v, itemStyle: { color: v < 0 ? "#9DB9D3" : (mode === "op" ? "#E8A3A0" : "#B8C9E0") } })) },
+            { name: "분기 YoY", type: "line", yAxisIndex: 1, data: clip(yo), showSymbol: true, symbolSize: 4, lineStyle: { width: 1.2, color: "#F2A600" }, itemStyle: { color: "#F2A600" }, connectNulls: false },
+            { name: "4분기 합 YoY", type: "line", yAxisIndex: 1, data: clip(ty), showSymbol: true, symbolSize: 5, lineStyle: { width: 3, color: "#D32F2F" }, itemStyle: { color: "#D32F2F" }, connectNulls: false,
+              markLine: { silent: true, symbol: "none", data: [{ yAxis: 0 }], lineStyle: { color: "#999", type: "dashed" }, label: { show: false } } },
+        ];
+        const prev = mode === "op" ? f.op_prev : null;
+        tbl = [[nm + "(억)", (cur || []).map(v => v == null ? "-" : ssNum(v))],
+               ["분기 YoY", (yo || []).map((v, i) => ssGrowthTxt(v, cur && cur[i], prev && prev[i]))],
+               ["4분기 합(억)", (f[mode + "_ttm"] || []).map(v => v == null ? "-" : ssNum(v))],
+               ["4분기 합 YoY", (ty || []).map(v => v == null ? "-" : (v > 0 ? "+" : "") + v.toFixed(0) + "%")]];
+    }
+    ssGChart.setOption({ animation: false, legend: { top: 0, left: 0, textStyle: { fontSize: 11 }, itemWidth: 12, itemHeight: 8 },
+        tooltip: { trigger: "axis" }, grid: { left: 60, right: 44, top: 28, bottom: 24 },
+        xAxis: { type: "category", data: f.q, ...axis }, yAxis, series }, true);
+    const cls = t => /^\+|흑전/.test(t) ? "up" : /^-\d|적전|적지/.test(t) ? "down" : "";
+    document.getElementById("ss-g-tbl").innerHTML = `<table class="ss-tbl"><thead><tr><th></th>${f.q.map(q => `<th>${q}</th>`).join("")}</tr></thead><tbody>
+        ${tbl.map(([n, vs]) => `<tr><td>${n}</td>${vs.map(t => `<td class="${cls(t)}">${t}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+document.addEventListener("click", e => {
+    const b = e.target.closest("#ss-g-tog button");
+    if (!b || !window.ssCur) return;
+    document.querySelectorAll("#ss-g-tog button").forEach(x => x.classList.toggle("on", x === b));
+    ssDrawG(ssCur, b.dataset.m);
+});
 
 // 분기 실적 (우리 DB) — 매출·영업이익 막대 + OPM·매출총이익률·판관비율 선
 function ssDrawQ(d) {
