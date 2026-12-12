@@ -68,3 +68,11 @@ details.ss-card[open] > summary h3::before { transform: rotate(90deg); }
 details.ss-card[open] > summary { margin-bottom: 8px; }
 details.ss-card:not([open]) { background: #FAFBFD; }
 details.ss-card:not([open]):hover { border-color: #B8C9E0; }
+
+/* 12/12 추가: 채널 상태 · 뉴스 · 흐린 글자 */
+.ss-ch { color: #C0392B; font-weight: 600; }
+.ss-mute { color: #9aa0a8; }
+.ss-news { margin: 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.7; }
+.ss-news a { color: #14315C; text-decoration: none; }
+.ss-news a:hover { text-decoration: underline; }
+.ss-news small { color: #999; }
