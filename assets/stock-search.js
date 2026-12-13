@@ -187,9 +187,12 @@ function ssRender(d, px) {
     cards.push(`<div class="ss-card"><h3>PBR 추이 <small>3년 · 주간 종가 ÷ BPS</small></h3>
         ${d.val && bs ? `<div id="ss-pbr" class="ss-chart sm"></div>${valStat(bs, "PBR", 2)}` : '<p class="ss-empty">BPS 데이터가 없습니다.</p>'}</div>`);
     cards.push(`<div class="ss-card wide"><h3>매출 비중 <small>DART 매출실적 표${d.sales_mix && d.sales_mix.period ? " · " + ssEsc(d.sales_mix.period) : ""}</small></h3>${ssMixHtml(d.sales_mix)}</div>`);
-    if (d.sales_mix && d.sales_mix.qs) cards.push(`<div class="ss-card wide"><h3>분기별 매출 비중 <small>DART 매출실적 표 · 누적 차감으로 분기값 계산 · 비중 = 그 분기 합계 대비</small>
+    if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.items.length) cards.push(`<div class="ss-card wide"><h3>분기별 매출 비중 <small>DART 매출실적 표 · 누적 차감으로 분기값 계산 · 비중 = 그 분기 합계 대비</small>
         <span class="ss-tog" id="ss-qs-tog"><button class="on" data-m="p">비중</button><button data-m="v">금액(억)</button></span></h3>
         <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "p")}</div></div>`);
+    if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.pr) cards.push(`<div class="ss-card wide"><h3>원재료·판매 단가 <small>DART 가격변동추이 · 분기 추정 · 공시한 회사만</small></h3>
+        <div class="ss-tbl-wrap">${ssPrTable(d.sales_mix.qs.pr)}</div>
+        <p class="ss-stat">공시는 1분기·반기·3분기·연간 누적 평균가 → 분기 물량이 같다고 보고 차감해 분기 단가를 추정(예: 2분기 ≈ 2×반기 평균 − 1분기). 범위를 크게 벗어난 값은 비움. 마지막 열은 직전 분기 대비.</p></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
         if (d.fq && d.fq.fl) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>2018~ 연환산(최근 4개 분기 합) · 막대 = 매출·영업이익(같은 축) · 선 = 영업이익률(오른쪽)</small></h3>
@@ -255,6 +258,15 @@ function ssChText(ch) {
 }
 
 // 분기별 품목 매출(자동 종목분석과 같은 계산): 금액 / 합계 대비 비중
+// 12/13 원재료·판매 단가(분기 추정)
+function ssPrTable(pr) {
+    const f = v => v == null ? "-" : Math.abs(v) >= 100 ? ssNum(Math.round(v)) : v.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    return pr.groups.map(g => `<table class="ss-tbl" style="margin-bottom:8px"><thead><tr><th>${ssEsc(g.name)}</th><th>단위</th>${pr.q.map(q => `<th>${q}</th>`).join("")}<th>QoQ</th></tr></thead><tbody>
+        ${g.items.map(it => { const q = it.qoq[it.qoq.length - 1];
+            return `<tr><td class="l" title="${ssEsc(it.l)}">${ssEsc(it.l)}</td><td>${ssEsc(it.u)}</td>${it.v.map(v => `<td>${f(v)}</td>`).join("")}
+            <td class="${q > 0 ? "up" : q < 0 ? "down" : ""}">${q == null ? "-" : (q > 0 ? "+" : "") + q.toFixed(1) + "%"}</td></tr>`; }).join("")}</tbody></table>`).join("");
+}
+
 function ssQsTable(qs, mode) {
     // 12/13: 분기별 매출 비중 표. 비중 = 각 분기 합계 대비 %. 상위 행(하위 품목 있음)은 굵게, 하위 품목은 └, 수출·내수 합계는 따로
     const tot = qs.items.find(it => it.t);
