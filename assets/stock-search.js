@@ -116,7 +116,7 @@ async function ssLoad(code) {
     ssFold(body);
     ssDraw(d, null);
     body.querySelectorAll("a[data-code]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); ssGo(el.dataset.code); }));
-    body.querySelectorAll(".ss-tog").forEach(t => t.querySelectorAll("button").forEach(btn => btn.addEventListener("click", e => {
+    body.querySelectorAll(".ss-tog[data-target]").forEach(t => t.querySelectorAll("button").forEach(btn => btn.addEventListener("click", e => {
         e.preventDefault(); e.stopPropagation();
         const det = t.closest("details"); if (det) det.open = true;
         t.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === btn));
