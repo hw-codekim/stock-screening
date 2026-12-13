@@ -224,6 +224,11 @@ cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <smal
         ${d.capital.map(x => `<tr class="${/유상|전환|신주인수/.test(x.kind) ? "hl" : ""}"><td>${x.dt}</td><td class="l">${ssEsc(x.kind)}</td><td>${ssEsc(x.stock || "")}</td>
             <td>${ssNum(x.qty)}</td><td>${x.price ? ssNum(x.price) : "-"}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">공시된 증자 이력이 없습니다.</p>'}</div>`);
+    cards.push(`<div class="ss-card fold"><h3>IR 자료 <small>KRX KIND IR자료실 · <a href="https://kind.krx.co.kr/corpgeneral/irschedule.do?method=searchIRScheduleMain&gubun=iRMaterials" target="_blank" rel="noopener">KIND에서 보기</a></small></h3>
+        ${(d.ir || []).length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>제목</th><th>자료</th></tr></thead><tbody>
+        ${d.ir.map(x => `<tr><td>${(x.dt || "").slice(2)}</td><td class="l">${ssEsc(x.title || "")}</td>
+            <td class="l">${(x.files || []).map(f => `<a href="${ssEsc(f.u)}" target="_blank" rel="noopener" title="${ssEsc(f.n)}">${ssEsc(f.n.length > 34 ? f.n.slice(0, 32) + "…" : f.n)}</a>`).join("<br>") || "-"}</td></tr>`).join("")}
+        </tbody></table></div>` : '<p class="ss-empty">KIND에 올라온 IR 자료가 없습니다.</p>'}</div>`);
     if ((d.research || []).length) cards.push(`<div class="ss-card fold wide"><h3>증권사 리포트 요약 <small>네이버 증권 리서치 · 최근 1년 ${d.research.length}건 · 제목을 누르면 요약</small></h3>
         <div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>증권사</th><th>제목 · 요약</th><th>목표가</th><th>의견</th></tr></thead><tbody>
         ${d.research.map(x => `<tr><td>${(x.dt || "").slice(2)}</td><td>${ssEsc(x.br || "")}</td>
