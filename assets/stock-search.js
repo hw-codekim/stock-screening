@@ -224,6 +224,12 @@ cards.push(`<div class="ss-card fold wide"><h3>투자지표·연간 실적 <smal
         ${d.capital.map(x => `<tr class="${/유상|전환|신주인수/.test(x.kind) ? "hl" : ""}"><td>${x.dt}</td><td class="l">${ssEsc(x.kind)}</td><td>${ssEsc(x.stock || "")}</td>
             <td>${ssNum(x.qty)}</td><td>${x.price ? ssNum(x.price) : "-"}</td></tr>`).join("")}
         </tbody></table></div>` : '<p class="ss-empty">공시된 증자 이력이 없습니다.</p>'}</div>`);
+    if ((d.research || []).length) cards.push(`<div class="ss-card fold wide"><h3>증권사 리포트 요약 <small>네이버 증권 리서치 · 최근 1년 ${d.research.length}건 · 제목을 누르면 요약</small></h3>
+        <div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>증권사</th><th>제목 · 요약</th><th>목표가</th><th>의견</th></tr></thead><tbody>
+        ${d.research.map(x => `<tr><td>${(x.dt || "").slice(2)}</td><td>${ssEsc(x.br || "")}</td>
+            <td class="l"><details><summary>${ssEsc(x.title || "")}${x.pdf ? ` <a href="${ssEsc(x.pdf)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">PDF</a>` : ""}</summary><p style="margin:.4em 0;white-space:normal;line-height:1.55">${ssEsc(x.sum || "요약 없음")}</p></details></td>
+            <td>${ssTp(x)}</td><td>${ssEsc(x.op || "-")}</td></tr>`).join("")}
+        </tbody></table></div></div>`);
     cards.push(`<div class="ss-card fold"><h3>증권사 리포트 <small>최근 2년 · <a href="https://finance.naver.com/research/company_list.naver?searchType=itemCode&itemCode=${d.code}" target="_blank" rel="noopener">네이버 리서치에서 보기</a></small></h3>
         ${d.reports.length ? `<div class="ss-tbl-wrap"><table class="ss-tbl"><thead><tr><th>날짜</th><th>제목</th><th>목표가</th><th>의견</th></tr></thead><tbody>
         ${d.reports.map(x => `<tr><td>${x.dt.slice(2)}</td><td class="l">${ssEsc(x.title || "")}${x.an ? ` <small>${ssEsc(x.an)}</small>` : ""}</td>
