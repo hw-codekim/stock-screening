@@ -16,6 +16,7 @@ async function dpLoad() {
     document.getElementById("dp-surge-rule").textContent = `거래량 ${r.avg_n}일 평균 ${r.vol_x}배↑ 또는 거래대금 ${r.tv_min}억↑ · 시총 ${(r.cap_min || 1000).toLocaleString()}억·거래대금 ${r.tv_floor || 10}억 이하 제외 · ${dpData.surge.length}종목`;
     dpUpper();
     dpTvcap();
+    dpVolmax();
     const secs = {};
     dpData.surge.forEach(it => { (secs[it.sec] = secs[it.sec] || []).push(it); });
     const order = Object.keys(secs).sort((a, b) => secs[b].length - secs[a].length);
@@ -56,6 +57,18 @@ function dpTvcap() {
             <td class="${it.tvx >= 2 ? "hl" : ""}">${it.tvx != null ? it.tvx + "배" : '<span class="dp-tag">신규</span>'}</td>
             <td class="b">${it.tvcap != null ? it.tvcap.toFixed(1) + "%" : "-"}</td></tr>`).join("")}</tbody></table></div>`
         : '<p class="placeholder">데이터 없음</p>';
+}
+
+function dpVolmax() {
+    const u = dpData.volmax || [];
+    document.getElementById("dp-vmax-rule").textContent = `오늘 거래량 > 직전 ${dpData.rule.vmax_n || 250}거래일 최대 · ${u.length}종목`;
+    document.getElementById("dp-volmax").innerHTML = u.length ? `<div class="dp-wrap"><table class="dp-table"><thead><tr><th>#</th><th>종목</th><th>업종</th><th>종가</th><th>등락률</th><th>거래대금</th><th>이전 최대 대비</th><th>이전 최대일</th><th>20일 평균 대비</th><th>시총</th></tr></thead><tbody>
+        ${u.map((it, i) => `<tr><td class="n">${i + 1}</td><td>${dpLink(it)}<span class="mk">${it.market === "KOSPI" ? "피" : it.market === "KOSDAQ" ? "닥" : ""}</span></td>
+            <td class="sec">${it.sec}${it.mid ? " · " + it.mid : ""}</td><td>${it.close != null ? it.close.toLocaleString() : "-"}</td>
+            <td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td>${dpTv(it.tv)}</td>
+            <td class="${it.pmax >= 2 ? "hl" : ""}">${it.pmax != null ? it.pmax + "배" : "-"}</td><td>${it.pdate ? it.pdate.slice(2).replace(/-/g, "/") : "-"}</td>
+            <td>${it.volx != null ? it.volx + "배" : "-"}</td><td>${dpCap(it.cap)}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="placeholder">해당 종목 없음</p>';
 }
 
 function dpSurge() {
