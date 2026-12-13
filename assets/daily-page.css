@@ -28,3 +28,10 @@
 .dp-help summary { cursor: pointer; color: #14315C; font-weight: 600; padding: 6px 0; }
 .dp-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 900px) { .dp-top2 { grid-template-columns: 1fr; } .dp-wrap { overflow-x: auto; } }
+
+/* 시총 대비 거래대금 표 사유 칸 (2026-12-13) */
+.dp-tvcap td.why { text-align: left; white-space: nowrap; color: #333; }
+.dp-tvcap td.why a { color: #333; text-decoration: none; }
+.dp-tvcap td.why a:hover { text-decoration: underline; color: #14315C; }
+.dp-tvcap td.why .none { color: #bbb; }
+.dp-tvcap th:nth-child(4) { text-align: left; }

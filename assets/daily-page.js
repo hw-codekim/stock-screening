@@ -48,11 +48,12 @@ function dpUpper() {
 
 function dpTvcap() {
     const u = dpData.tvcap || [];
-    document.getElementById("dp-tvcap").innerHTML = u.length ? `<div class="dp-wrap"><table class="dp-table"><thead><tr><th>#</th><th>종목</th><th>업종</th><th>등락률</th><th>시총</th><th>20일 평균 거래대금<br>(당일 제외)</th><th>당일 거래대금</th><th>20일 대비</th><th>시총 대비</th></tr></thead><tbody>
+    const why = it => it.why ? `<a href="${it.why.url}" target="_blank" rel="noopener">${it.why.t}</a>` : '<span class="none">관련 뉴스 없음</span>';
+    document.getElementById("dp-tvcap").innerHTML = u.length ? `<div class="dp-wrap"><table class="dp-table dp-tvcap"><thead><tr><th>#</th><th>종목</th><th>업종</th><th>사유</th><th>등락률</th><th>시총</th><th>20일 평균</th><th>당일</th><th>배수</th><th>시총비</th></tr></thead><tbody>
         ${u.map((it, i) => `<tr><td class="n">${i + 1}</td><td>${dpLink(it)}<span class="mk">${it.market === "KOSPI" ? "피" : it.market === "KOSDAQ" ? "닥" : ""}</span></td>
-            <td class="sec">${it.sec}${it.mid ? " · " + it.mid : ""}</td><td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td>${dpCap(it.cap)}</td>
+            <td class="sec">${it.sec}</td><td class="why">${why(it)}</td><td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td>${dpCap(it.cap)}</td>
             <td>${it.tv20 != null ? dpTv(it.tv20) : "-"}</td><td>${dpTv(it.tv)}</td>
-            <td class="${it.tvx >= 2 ? "hl" : ""}">${it.tvx != null ? it.tvx + "배" : '<span class="dp-tag">신규상장</span>'}</td>
+            <td class="${it.tvx >= 2 ? "hl" : ""}">${it.tvx != null ? it.tvx + "배" : '<span class="dp-tag">신규</span>'}</td>
             <td class="b">${it.tvcap != null ? it.tvcap.toFixed(1) + "%" : "-"}</td></tr>`).join("")}</tbody></table></div>`
         : '<p class="placeholder">데이터 없음</p>';
 }
