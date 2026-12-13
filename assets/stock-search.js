@@ -192,7 +192,7 @@ function ssRender(d, px) {
         <div class="ss-tbl-wrap" id="ss-qs">${ssQsTable(d.sales_mix.qs, "p")}</div></div>`);
     if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.pr) cards.push(`<div class="ss-card wide"><h3>원재료·판매 단가 <small>DART 가격변동추이 · 분기 추정 · 공시한 회사만</small></h3>
         <div class="ss-tbl-wrap">${ssPrTable(d.sales_mix.qs.pr)}</div>
-        <p class="ss-stat">공시는 1분기·반기·3분기·연간 누적 평균가 → 분기 물량이 같다고 보고 차감해 분기 단가를 추정(예: 2분기 ≈ 2×반기 평균 − 1분기). 범위를 크게 벗어난 값은 비움. 마지막 열은 직전 분기 대비.</p></div>`);
+        <p class="ss-stat">공시는 1분기·반기·3분기·연간 누적 평균가 → 분기 물량이 같다고 보고 차감해 분기 단가를 추정(예: 2분기 ≈ 2×반기 평균 − 1분기). 범위를 크게 벗어난 값은 비움. '시점가' 표시 품목(출고가·약가 등)은 차감 없이 보고서 값 그대로. 단위가 '원'만 적힌 품목은 회사 공시가 수량 단위를 밝히지 않은 것. 마지막 열은 직전 분기 대비.</p></div>`);
     if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.cp) cards.push(`<div class="ss-card wide"><h3>생산능력·가동률 <small>DART 생산 및 설비 · 분기 · 공시한 회사만</small></h3>
         <div class="ss-tbl-wrap">${ssCpTable(d.sales_mix.qs.cp)}</div>
         <p class="ss-stat">누적 공시를 차감해 분기 값으로 환산(자동 종목분석과 같은 계산). 가동률 90%↑ 빨강, 70% 미만 파랑. 단위는 회사 공시 그대로(수량·금액 등).</p></div>`);
@@ -276,7 +276,7 @@ function ssPrTable(pr) {
     const f = v => v == null ? "-" : Math.abs(v) >= 100 ? ssNum(Math.round(v)) : v.toLocaleString(undefined, { maximumFractionDigits: 2 });
     return pr.groups.map(g => `<table class="ss-tbl" style="margin-bottom:8px"><thead><tr><th>${ssEsc(g.name)}</th><th>단위</th>${pr.q.map(q => `<th>${q}</th>`).join("")}<th>QoQ</th></tr></thead><tbody>
         ${g.items.map(it => { const q = it.qoq[it.qoq.length - 1];
-            return `<tr><td class="l" title="${ssEsc(it.l)}">${ssEsc(it.l)}</td><td>${ssEsc(it.u)}</td>${it.v.map(v => `<td>${f(v)}</td>`).join("")}
+            return `<tr><td class="l" title="${ssEsc(it.l)}">${ssEsc(it.l)}${it.pt ? ' <small title="출고가·약가 등 시점 가격(보고서 값 그대로)">시점가</small>' : ""}</td><td>${ssEsc(it.u)}</td>${it.v.map(v => `<td>${f(v)}</td>`).join("")}
             <td class="${q > 0 ? "up" : q < 0 ? "down" : ""}">${q == null ? "-" : (q > 0 ? "+" : "") + q.toFixed(1) + "%"}</td></tr>`; }).join("")}</tbody></table>`).join("");
 }
 
