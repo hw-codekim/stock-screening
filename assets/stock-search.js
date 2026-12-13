@@ -193,6 +193,9 @@ function ssRender(d, px) {
     if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.pr) cards.push(`<div class="ss-card wide"><h3>원재료·판매 단가 <small>DART 가격변동추이 · 분기 추정 · 공시한 회사만</small></h3>
         <div class="ss-tbl-wrap">${ssPrTable(d.sales_mix.qs.pr)}</div>
         <p class="ss-stat">공시는 1분기·반기·3분기·연간 누적 평균가 → 분기 물량이 같다고 보고 차감해 분기 단가를 추정(예: 2분기 ≈ 2×반기 평균 − 1분기). 범위를 크게 벗어난 값은 비움. 마지막 열은 직전 분기 대비.</p></div>`);
+    if (d.sales_mix && d.sales_mix.qs && d.sales_mix.qs.cp) cards.push(`<div class="ss-card wide"><h3>생산능력·가동률 <small>DART 생산 및 설비 · 분기 · 공시한 회사만</small></h3>
+        <div class="ss-tbl-wrap">${ssCpTable(d.sales_mix.qs.cp)}</div>
+        <p class="ss-stat">누적 공시를 차감해 분기 값으로 환산(자동 종목분석과 같은 계산). 가동률 90%↑ 빨강, 70% 미만 파랑. 단위는 회사 공시 그대로(수량·금액 등).</p></div>`);
     cards.push(`<div class="ss-card wide"><h3>분기 실적 <small>우리 DB · 최근 12개 분기 · 억원 · 막대 = 매출·영업이익, 선 = OPM·매출총이익률·판관비율</small></h3>
         ${d.fq ? `<div id="ss-fq" class="ss-chart sm"></div><div class="ss-tbl-wrap">${ssFqTable(d.fq)}</div>` : '<p class="ss-empty">분기 실적 데이터가 없습니다.</p>'}</div>`);
         if (d.fq && d.fq.fl) cards.push(`<div class="ss-card wide"><h3>성장률 흐름 <small>2018~ 연환산(최근 4개 분기 합) · 막대 = 매출·영업이익(같은 축) · 선 = 영업이익률(오른쪽)</small></h3>
@@ -258,6 +261,16 @@ function ssChText(ch) {
 }
 
 // 분기별 품목 매출(자동 종목분석과 같은 계산): 금액 / 합계 대비 비중
+// 12/13 생산능력·생산실적·가동률(분기)
+function ssCpTable(cp) {
+    const f = (n, v) => v == null ? "-" : /가동률/.test(n) ? v.toFixed(1) + "%" : ssNum(Math.round(v));
+    const cls = (n, v) => !/가동률/.test(n) || v == null ? "" : v >= 90 ? "up" : v < 70 ? "down" : "";
+    return `<table class="ss-tbl"><thead><tr><th>구분</th>${cp.q.map(q => `<th>${q}</th>`).join("")}</tr></thead><tbody>
+        ${cp.groups.map(g => `<tr class="hl"><td class="l" colspan="${cp.q.length + 1}"><b>${ssEsc(g.l)}</b></td></tr>` +
+            g.rows.map(r => `<tr><td class="l">${/가동률/.test(r.n) ? "<b>" + ssEsc(r.n) + "</b>" : ssEsc(r.n)}${r.u ? ` <small>${ssEsc(r.u)}</small>` : ""}${r.e ? " <small>(추정)</small>" : ""}</td>
+            ${r.v.map(v => `<td class="${cls(r.n, v)}">${/가동률/.test(r.n) ? "<b>" + f(r.n, v) + "</b>" : f(r.n, v)}</td>`).join("")}</tr>`).join("")).join("")}</tbody></table>`;
+}
+
 // 12/13 원재료·판매 단가(분기 추정)
 function ssPrTable(pr) {
     const f = v => v == null ? "-" : Math.abs(v) >= 100 ? ssNum(Math.round(v)) : v.toLocaleString(undefined, { maximumFractionDigits: 2 });
