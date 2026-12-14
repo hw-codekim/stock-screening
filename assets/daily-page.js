@@ -17,6 +17,7 @@ async function dpLoad() {
     dpUpper();
     dpTvcap();
     dpVolmax();
+    dpHigap();
     const secs = {};
     dpData.surge.forEach(it => { (secs[it.sec] = secs[it.sec] || []).push(it); });
     const order = Object.keys(secs).sort((a, b) => secs[b].length - secs[a].length);
@@ -69,6 +70,17 @@ function dpVolmax() {
             <td class="${it.pmax >= 2 ? "hl" : ""}">${it.pmax != null ? it.pmax + "배" : "-"}</td><td>${it.pdate ? it.pdate.slice(2).replace(/-/g, "/") : "-"}</td>
             <td>${it.volx != null ? it.volx + "배" : "-"}</td><td>${dpCap(it.cap)}</td></tr>`).join("")}</tbody></table></div>`
         : '<p class="placeholder">해당 종목 없음</p>';
+}
+
+function dpHigap() {
+    const u = dpData.higap || [];
+    document.getElementById("dp-higap").innerHTML = u.length ? `<div class="dp-wrap"><table class="dp-table"><thead><tr><th>#</th><th>종목</th><th>업종</th><th>고가</th><th>종가</th><th>장중 고가 등락률</th><th>종가 등락률</th><th>고가 대비 종가</th><th>거래대금</th><th>시총</th></tr></thead><tbody>
+        ${u.map((it, i) => `<tr><td class="n">${i + 1}</td><td>${dpLink(it)}<span class="mk">${it.market === "KOSPI" ? "피" : it.market === "KOSDAQ" ? "닥" : ""}</span></td>
+            <td class="sec">${it.sec}${it.mid ? " · " + it.mid : ""}</td><td>${it.high != null ? it.high.toLocaleString() : "-"}</td>
+            <td>${it.close != null ? it.close.toLocaleString() : "-"}</td><td class="${dpCls(it.hichg)}">${dpPct(it.hichg)}</td>
+            <td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td class="down b">${dpPct(it.higap)}</td>
+            <td>${dpTv(it.tv)}</td><td>${dpCap(it.cap)}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="placeholder">데이터 없음</p>';
 }
 
 function dpSurge() {
