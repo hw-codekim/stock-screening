@@ -49,7 +49,7 @@ function dpUpper() {
         : '<p class="placeholder">상한가 종목 없음</p>';
 }
 
-// 네이버 테마 등락률 상위 5 (2026-12-16 사용자 요청)
+// 네이버 테마 등락률 상위 8 (2026-12-16 사용자 요청, 5→8)
 function dpTheme() {
     const u = dpData.themes || [];
     document.getElementById("dp-theme").innerHTML = u.length ? `<div class="dp-theme-grid">${u.map((th, i) => `<div class="dp-theme">

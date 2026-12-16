@@ -37,7 +37,8 @@
 .dp-tvcap th:nth-child(4) { text-align: left; }
 
 /* 테마 상위 5 (2026-12-16) */
-.dp-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.dp-theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+@media (max-width: 900px) { .dp-theme-grid { grid-template-columns: repeat(2, 1fr); } }
 .dp-theme { border: 1px solid #EEF2F7; border-radius: 8px; padding: 8px 10px; background: #fff; }
 .dp-theme-h { font-size: 0.85rem; margin-bottom: 4px; }
 .dp-theme-h span { font-weight: 700; margin-left: 4px; }
