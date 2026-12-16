@@ -57,8 +57,11 @@ function blRatio(it) {
     if (r == null) return "-";
     const t = `최근 4분기 매출 ${Math.round(it.rev4).toLocaleString()}억원`;
     if (r > 30) return `<span class="chk" title="${t} · 공시 단위 확인 필요">확인</span>`;
-    return `<span title="${t}">${r.toFixed(1)}배</span>`;
+    return `<span title="${t}">${r.toFixed(2)}배</span>`;
 }
+
+// 증가 종목 정렬 = 잔고/매출 내림차순 (2026-12-16 사용자 요청). 값 없음·'확인'(30배 초과)은 맨 뒤
+const blRatioKey = it => it.bl_rev4 == null || it.bl_rev4 > 30 ? -1 : it.bl_rev4;
 
 // 수주잔고 증가 종목 (최근 분기 QoQ·YoY 둘 다 증가) - 2026-12-12 사용자 요청
 function blRenderUp() {
@@ -67,7 +70,7 @@ function blRenderUp() {
     const groups = blData.sectors.map(s => {
         const cur = s.items.filter(it => it.last_q === blData.latest_q);
         return { sector: s.sector, n: cur.length,
-                 items: cur.filter(it => ok(it.last_qoq) && ok(it.last_yoy)).sort((a, b) => b.last_yoy - a.last_yoy) };
+                 items: cur.filter(it => ok(it.last_qoq) && ok(it.last_yoy)).sort((a, b) => blRatioKey(b) - blRatioKey(a)) };
     }).filter(g => g.items.length).sort((a, b) => b.items.length - a.items.length || b.items.length / b.n - a.items.length / a.n);
     const total = groups.reduce((a, g) => a + g.items.length, 0);
     const base = blData.sectors.reduce((a, s) => a + s.items.filter(it => it.last_q === blData.latest_q).length, 0);
