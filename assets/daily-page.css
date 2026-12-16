@@ -35,3 +35,14 @@
 .dp-tvcap td.why a:hover { text-decoration: underline; color: #14315C; }
 .dp-tvcap td.why .none { color: #bbb; }
 .dp-tvcap th:nth-child(4) { text-align: left; }
+
+/* 테마 상위 5 (2026-12-16) */
+.dp-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.dp-theme { border: 1px solid #EEF2F7; border-radius: 8px; padding: 8px 10px; background: #fff; }
+.dp-theme-h { font-size: 0.85rem; margin-bottom: 4px; }
+.dp-theme-h span { font-weight: 700; margin-left: 4px; }
+.dp-theme-h span.up { color: #B4342A; } .dp-theme-h span.down { color: #1F4E8C; }
+.dp-theme-h i { display: block; font-style: normal; color: #888; font-size: 0.72rem; }
+.dp-theme .dp-table { width: 100%; font-size: 0.78rem; }
+.dp-tvcap tr.fill td { background: #FAFAFA; }
+.dp-tvcap tr.fill td.n { color: #aaa; }

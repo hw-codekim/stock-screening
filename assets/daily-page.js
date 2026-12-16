@@ -15,6 +15,7 @@ async function dpLoad() {
     document.getElementById("dp-date").textContent = `기준일 ${dpData.date} · 갱신 ${dpData.generated_at}`;
     document.getElementById("dp-surge-rule").textContent = `거래량 ${r.avg_n}일 평균 ${r.vol_x}배↑ 또는 거래대금 ${r.tv_min}억↑ · 시총 ${(r.cap_min || 1000).toLocaleString()}억·거래대금 ${r.tv_floor || 10}억 이하 제외 · ${dpData.surge.length}종목`;
     dpUpper();
+    dpTheme();
     dpTvcap();
     dpVolmax();
     dpHigap();
@@ -48,13 +49,22 @@ function dpUpper() {
         : '<p class="placeholder">상한가 종목 없음</p>';
 }
 
+// 네이버 테마 등락률 상위 5 (2026-12-16 사용자 요청)
+function dpTheme() {
+    const u = dpData.themes || [];
+    document.getElementById("dp-theme").innerHTML = u.length ? `<div class="dp-theme-grid">${u.map((th, i) => `<div class="dp-theme">
+        <div class="dp-theme-h"><b>${i + 1}. ${th.name}</b> <span class="${dpCls(th.chg)}">${dpPct(th.chg)}</span> <i>↑${th.up ?? "-"} ↓${th.down ?? "-"} · ${th.n}종목</i></div>
+        <table class="dp-table"><tbody>${th.stocks.map(it => `<tr><td>${dpLink(it)}</td><td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td>${dpTv(it.tv)}</td></tr>`).join("")}</tbody></table>
+    </div>`).join("")}</div>` : '<p class="placeholder">데이터 없음</p>';
+}
+
 function dpTvcap() {
     const u = dpData.tvcap || [];
     const why = it => it.why ? `<a href="${it.why.url}" target="_blank" rel="noopener">${it.why.t}</a>` : '<span class="none">관련 뉴스 없음</span>';
     document.getElementById("dp-tvcap").innerHTML = u.length ? `<div class="dp-wrap"><table class="dp-table dp-tvcap"><thead><tr><th>#</th><th>종목</th><th>업종</th><th>사유</th><th>등락률</th><th>시총</th><th>20일 평균</th><th>당일</th><th>배수</th><th>시총비</th></tr></thead><tbody>
-        ${u.map((it, i) => `<tr><td class="n">${i + 1}</td><td>${dpLink(it)}<span class="mk">${it.market === "KOSPI" ? "피" : it.market === "KOSDAQ" ? "닥" : ""}</span></td>
+        ${u.map((it, i) => `<tr${it.fill ? ' class="fill"' : ""}><td class="n">${i + 1}</td><td>${dpLink(it)}<span class="mk">${it.market === "KOSPI" ? "피" : it.market === "KOSDAQ" ? "닥" : ""}</span></td>
             <td class="sec">${it.mid || it.sec}</td><td class="why">${why(it)}</td><td class="${dpCls(it.chg)}">${dpPct(it.chg)}</td><td>${dpCap(it.cap)}</td>
-            <td>${it.tv20 != null ? dpTv(it.tv20) : "-"}</td><td>${dpTv(it.tv)}</td>
+            <td>${it.tv20 != null ? dpTv(it.tv20) : "-"}</td><td>${dpTv(it.tv)}${it.fill ? ' <span class="dp-tag">500억↓</span>' : ""}</td>
             <td class="${it.tvx >= 2 ? "hl" : ""}">${it.tvx != null ? it.tvx + "배" : '<span class="dp-tag">신규</span>'}</td>
             <td class="b">${it.tvcap != null ? it.tvcap.toFixed(1) + "%" : "-"}</td></tr>`).join("")}</tbody></table></div>`
         : '<p class="placeholder">데이터 없음</p>';

@@ -18,7 +18,7 @@
 .bl-up-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
 .bl-up-chip { font-size: 0.75rem; padding: 2px 8px; border: 1px solid #C9D6E8; border-radius: 12px; color: #14315C; text-decoration: none; background: #fff; }
 .bl-up-chip b { color: #B4342A; }
-.bl-up-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bl-up-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .bl-up-sec { background: #fff; border: 1px solid #E5EBF3; border-radius: 4px; padding: 6px 8px; }
 .bl-up-sec-title { font-weight: 600; font-size: 0.82rem; color: #14213D; margin-bottom: 4px; }
 .bl-up-sec-title span { font-weight: 400; color: #888; font-size: 0.72rem; margin-left: 4px; }
@@ -32,5 +32,4 @@
 .bl-up-table .chk, .bl-kpi .chk { color: #999; font-weight: 400; font-size: 0.9em; }
 .bl-up-link { color: #14315C; text-decoration: none; font-weight: 600; }
 .bl-up-link:hover { text-decoration: underline; }
-@media (max-width: 1100px) { .bl-up-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .bl-up-grid { grid-template-columns: 1fr; } }
