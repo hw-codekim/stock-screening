@@ -28,6 +28,8 @@
 .bl-up-table th:first-child, .bl-up-table td:first-child, .bl-up-table th:nth-child(2), .bl-up-table td.mid { text-align: left; }
 .bl-up-table td.mid { color: #777; max-width: 90px; overflow: hidden; text-overflow: ellipsis; }
 .bl-up-table td.up { color: #B4342A; font-weight: 600; }
+.bl-up-table td.ratio { color: #1F4E8C; font-weight: 600; }
+.bl-up-table .chk, .bl-kpi .chk { color: #999; font-weight: 400; font-size: 0.9em; }
 .bl-up-link { color: #14315C; text-decoration: none; font-weight: 600; }
 .bl-up-link:hover { text-decoration: underline; }
 @media (max-width: 1100px) { .bl-up-grid { grid-template-columns: repeat(2, 1fr); } }

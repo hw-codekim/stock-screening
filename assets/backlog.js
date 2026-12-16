@@ -51,6 +51,15 @@ function blRender() {
     document.querySelectorAll(".bl-chart").forEach(el => blObs.observe(el));
 }
 
+// 수주잔고 ÷ 최근 4분기 합산 매출 (2026-12-16 사용자 요청). 30배 넘으면 공시 단위 오류 가능성 → 숫자 대신 '확인'
+function blRatio(it) {
+    const r = it.bl_rev4;
+    if (r == null) return "-";
+    const t = `최근 4분기 매출 ${Math.round(it.rev4).toLocaleString()}억원`;
+    if (r > 30) return `<span class="chk" title="${t} · 공시 단위 확인 필요">확인</span>`;
+    return `<span title="${t}">${r.toFixed(1)}배</span>`;
+}
+
 // 수주잔고 증가 종목 (최근 분기 QoQ·YoY 둘 다 증가) - 2026-12-12 사용자 요청
 function blRenderUp() {
     const box = document.getElementById("bl-up");
@@ -69,17 +78,11 @@ function blRenderUp() {
         <div class="bl-up-chips">${groups.map(g => `<a href="#bl-up-${g.sector}" class="bl-up-chip">${g.sector} <b>${g.items.length}</b>/${g.n}</a>`).join("")}</div>
         <div class="bl-up-grid">${groups.map(g => `<div class="bl-up-sec" id="bl-up-${g.sector}">
             <div class="bl-up-sec-title">${g.sector} <span>${g.items.length} / ${g.n}종목 증가</span></div>
-            <table class="bl-up-table"><thead><tr><th>종목</th><th>중분류</th><th>시총</th><th>수주잔고</th><th>QoQ</th><th>YoY</th></tr></thead><tbody>
-            ${g.items.map(it => `<tr><td><a href="#" class="bl-up-link" data-sec="${g.sector}" data-name="${it.name}">${it.name}</a></td><td class="mid">${it.mid || "-"}</td>
-                <td>${cap(it.cap)}</td><td>${blFmt(it.last, it.unit)}</td><td class="up">${blPct(it.last_qoq)}</td><td class="up">${blPct(it.last_yoy)}</td></tr>`).join("")}
+            <table class="bl-up-table"><thead><tr><th>종목</th><th>중분류</th><th>시총</th><th>수주잔고</th><th>QoQ</th><th>YoY</th><th title="수주잔고 ÷ 최근 4분기 합산 매출">잔고/매출</th></tr></thead><tbody>
+            ${g.items.map(it => `<tr><td>${it.code ? `<a href="stock-search.html#${it.code}" class="bl-up-link">${it.name}</a>` : it.name}</td><td class="mid">${it.mid || "-"}</td>
+                <td>${cap(it.cap)}</td><td>${blFmt(it.last, it.unit)}</td><td class="up">${blPct(it.last_qoq)}</td><td class="up">${blPct(it.last_yoy)}</td><td class="ratio">${blRatio(it)}</td></tr>`).join("")}
             </tbody></table></div>`).join("")}</div></div>`;
-    box.querySelectorAll(".bl-up-link").forEach(a => a.addEventListener("click", e => {
-        e.preventDefault();
-        document.getElementById("bl-sec").value = a.dataset.sec;
-        document.getElementById("bl-search").value = a.dataset.name;
-        blRender();
-        document.getElementById("bl-body").scrollIntoView({ behavior: "smooth" });
-    }));
+    // 종목명 → 종목검색 페이지로 이동 (2026-12-16 사용자 요청, 이전엔 아래 차트로 스크롤)
 }
 
 function blCard(it, k) {
@@ -88,7 +91,7 @@ function blCard(it, k) {
     return `<div class="kc-card">
         <div class="kc-card-label"><div class="kc-card-left"><span class="kc-card-name">${it.name}</span></div><span class="kc-card-mktcap">${cap}</span></div>
         <div class="kc-card-sub"><span class="kc-card-mid">${it.mid || "-"}${it.code ? " · " + it.code : ""}</span>${it.market ? `<span class="kc-card-market">${it.market}</span>` : ""}</div>
-        <div class="bl-kpi"><b>${blFmt(it.last, it.unit)}</b>${stale} · QoQ <span class="${blCls(it.last_qoq)}">${blPct(it.last_qoq)}</span> · YoY <span class="${blCls(it.last_yoy)}">${blPct(it.last_yoy)}</span>${it.corr != null ? ` · 매출 상관 ${it.corr}` : ""}</div>
+        <div class="bl-kpi"><b>${blFmt(it.last, it.unit)}</b>${stale} · QoQ <span class="${blCls(it.last_qoq)}">${blPct(it.last_qoq)}</span> · YoY <span class="${blCls(it.last_yoy)}">${blPct(it.last_yoy)}</span>${it.bl_rev4 != null ? ` · 잔고/4분기매출 ${blRatio(it)}` : ""}${it.corr != null ? ` · 매출 상관 ${it.corr}` : ""}</div>
         ${it.note ? `<div class="bl-note">${it.note}</div>` : ""}
         <div class="kc-chart bl-chart" data-k="${k}"></div>
     </div>`;
