@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리포트 RAG 샘플 - 반도체 후공정 - 오늘의 시장</title>
+<style>
+/* Layout: 네이버 블로그 글 한 편처럼. 가운데 좁은 본문, ■ 소제목, 개조식 문장, 회색 테두리 표, 민트 형광펜 */
+:root{
+  --bg:#FFFFFF; --fg:#222222; --sub:#464646; --muted:#888888; --line:#E3E3E3; --cell:#F7F7F7;
+  --mark:#C2F4DB; --point:#00A36C; --warn:#D9534F;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.85}
+.post{max-width:760px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cat{font-size:13px;color:var(--point)}
+h1{font-size:28px;font-weight:700;margin:6px 0 10px;line-height:1.4;text-wrap:balance}
+.meta{font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+p{margin:0 0 4px;color:var(--sub)}
+.gap{height:22px}
+h2{font-size:19px;font-weight:700;margin:34px 0 10px;color:var(--fg)}
+h3{font-size:16px;font-weight:700;margin:18px 0 4px;color:var(--fg)}
+.d{padding-left:12px;text-indent:-12px}
+.m{background:var(--mark);padding:0 2px}
+b{color:var(--fg)}
+.hr{width:120px;height:1px;background:#BBBBBB;margin:40px auto}
+.box{overflow-x:auto;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid #D6D6D6;padding:8px 10px;text-align:left;vertical-align:top;color:var(--sub)}
+th{background:var(--cell);color:var(--fg);font-weight:700;text-align:center}
+td.c{text-align:center}
+.flow{font-size:15px;border:1px solid #D6D6D6;padding:14px 16px;margin:12px 0;line-height:2.1;color:var(--sub);overflow-x:auto}
+.flow span{white-space:nowrap}
+.flow .me{background:var(--mark);font-weight:700;color:var(--fg);padding:0 3px}
+.quote{border-left:3px solid #BBBBBB;padding:4px 0 4px 14px;margin:14px 0;color:var(--sub);font-size:15px}
+a{color:#1F6FA8;text-decoration:underline;word-break:break-all}
+.chart{border:1px solid #D6D6D6;padding:12px;margin:12px 0 6px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:500px;height:auto}
+.chart text{font-family:var(--font);font-size:12px;fill:#666666}
+.part{margin:44px 0 -18px;font-size:13px;font-weight:700;color:var(--point);letter-spacing:.5px;border-bottom:2px solid var(--point);padding-bottom:4px}
+.part span{font-weight:400;color:var(--muted);margin-left:6px}
+.note{background:#FFF9E6;border:1px dashed #E2C46B;padding:8px 12px;margin:14px 0 4px;font-size:14px;line-height:1.7;color:#5C4A16}
+.note .nt{display:block;font-size:12px;font-weight:700;color:#A67C00;margin-bottom:2px}
+.tog{display:inline-block;font-size:13px;color:var(--muted);margin:-14px 0 18px;cursor:pointer}
+body:has(#nt:not(:checked)) .note{display:none}
+.small{font-size:13px;color:var(--muted)}
+.end{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.topbar{max-width:760px;margin:0 auto;padding:14px 16px 0;display:flex;gap:18px;font-size:13px}
+.topbar a{color:#888;text-decoration:none}
+.topbar a:hover{color:#1F6FA8;text-decoration:underline}
+</style>
+<style>
+.pick{border:2px solid var(--point);padding:6px 16px 14px;margin:22px 0}
+.pick h3{margin-top:12px;color:var(--point)}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../company.html">← 기업분석 목록</a><a href="../index.html">오늘의 시장 홈</a></div>
+<div class="post">
+<div class="cat">리포트 종합 (RAG 샘플) · 반도체 후공정 · 증권사 리포트 검색 → 근거 페이지 → 요약 → 우리 숫자로 대조</div>
+<h1>반도체 후공정 - 증권사는 "가격에서 물량으로"라고 말한다. 3분기 숫자로 확인되는 곳과 아직 아닌 곳</h1>
+<div class="meta">2026. 12. 17. (주가는 12/17 장중, 실적은 각사 3분기 보고서, 컨센서스는 12/11 수집) · 개인 공부 기록용이며, 매수/매도 추천 아닙니다.</div>
+<label class="tog"><input type="checkbox" id="nt" checked> 요약 보기 (화면 공유할 땐 끄기)</label>
+
+<div class="note"><span class="nt">이 페이지는 샘플입니다</span>로컬에 모은 증권사 리포트 32건(721페이지)을 페이지 단위로 색인하고, 질문 3개로 관련 페이지를 찾아 읽은 뒤 요약했습니다. 리포트 원문·그림은 싣지 않고 내용만 다시 정리했으며, 근거는 <b>증권사·날짜·페이지</b>로 표시합니다. 지금은 시험 모드(단어 겹침 검색, 요약은 Claude가 근거 페이지를 직접 읽어 작성)이고, 정식 버전은 Gemini 멀티모달 임베딩 + HyDE + Nemotron 리랭킹으로 표·차트까지 검색합니다.</div>
+
+<div class="part">PART 0 · 결론 먼저</div><div class="hr"></div><h2>■ 한 줄 요약</h2>
+<p class="d">- <b>증권사 시각:</b> 26년 메모리 사이클은 <b>가격(P)</b>이 이끌었고, 27년부터는 쌓아 둔 증설이 <b>물량(Q)</b>으로 바뀌는 해 → 다음 수혜는 <span class="m">늘어난 물량을 완제품으로 만드는 후공정(패키징·테스트)</span>. <span class="small">[IBK투자증권 11/2 p.5·p.17]</span></p>
+<p class="d">- <b>근거 두 가지:</b> ① 웨이퍼보다 비트(용량)가 더 빨리 늘어 테스트 시간이 구조적으로 길어진다 ② 메모리 회사가 자체 후공정을 HBM에 몰고 범용 D램·낸드는 외주(OSAT)로 넘긴다. <span class="small">[IBK p.2·p.5]</span></p>
+<p class="d">- <b>우리 숫자로 대조하면:</b> 3분기 실적으로 이미 보이는 곳은 <span class="m">테스트 부품(티에프이·타이거일렉)과 장비(이오테크닉스·와이씨)</span>. 리포트가 '외주 확대 최대 수혜'로 꼽은 <b>OSAT(하나마이크론·SFA반도체·LB세미콘·두산테스나)는 3분기 이익이 오히려 줄거나 적자</b> - 물량 이야기가 아직 숫자로 안 넘어왔다.</p>
+<p class="d">- <b>그래서:</b> 리포트의 큰 그림(27년 물량)은 받아들이되, 종목은 <b>"이미 숫자가 따라온 곳"</b>과 <b>"4분기·1분기 실적으로 확인할 곳"</b>을 나눠 본다.</p>
+
+<div class="hr"></div><div class="part">PART 1 · 증권사 리포트가 말하는 것 <span>질문 → 검색된 근거 페이지 → 요약</span></div><div class="hr"></div>
+
+<h2>■ 질문 1. 후공정에 지금 주목해야 하는 이유는?</h2>
+<p class="d">- <b>투자 키워드가 가격 → 물량으로:</b> 상반기 전공정 장비주가 먼저 오른 건 증설 수주가 먼저 왔기 때문. 증설 → 장비 반입 → 수율 안정 → 생산 증가는 시차를 두고 나타나고, 그 끝에 후공정 물량이 있다. <span class="small">[IBK 11/2 p.5]</span></p>
+<p class="d">- <b>테스트 부담은 '칩 개수'가 아니라 '용량'에 비례:</b> 패키징 부담은 다이(칩) 수에, 테스트 시간은 비트 용량에 비례한다. 비트가 다이보다 빠르게 늘어 후공정의 실제 부담은 비트 증가율에 가깝게 커진다. <span class="small">[IBK p.17]</span></p>
+<p class="d">- <b>외주 확대:</b> 삼성전자가 천안 사업장의 비메모리 패키징을 접고 HBM 중심으로 재편(9/15 보도). 범용 D램·낸드 후공정을 맡을 외부 협력사의 역할이 '하청'에서 '동반 성장'으로 바뀐다는 해석. <span class="small">[IBK p.2]</span></p>
+<p class="d">- <b>첨단 패키징 자체가 병목:</b> 패키지가 커질수록(TSMC 로드맵상 레티클 5.5배 → 2030년 40배 이상) 웨이퍼 한 장에서 나오는 인터포저 수가 급감 - 5.5배에선 약 9개, 14배 이상이면 2개 이하. 공급 능력이 구조적으로 빠듯하다. <span class="small">[IBK p.29]</span></p>
+
+<h2>■ 질문 2. 메모리 업황은 27년까지 어떻게 보나?</h2>
+<div class="box"><table><tr><th>항목</th><th>리포트 내용</th><th>출처</th></tr>
+<tr><td>메모리 가격</td><td>16Gb DDR5 3분기 가격 전년 대비 +271%, HBM4는 Gb당 4달러 이상(HBM3E 1.5달러의 3배 수준). 장기계약(LTA) 보편화로 높은 가격 유지 전망</td><td class="c">IBK p.6</td></tr>
+<tr><td>수익성</td><td>2Q26 영업이익률 삼성전자 52.2%, SK하이닉스 76.3%</td><td class="c">IBK p.6</td></tr>
+<tr><td>D램 웨이퍼 생산 증가율</td><td>25년 14.4% → 26년 8.5% → 27년 5.8% → 28년 2.4%로 둔화 뒤 29년 16.6%로 반등(P5·Y1 가동)</td><td class="c">IBK p.17 (Omdia)</td></tr>
+<tr><td>HBM 생산</td><td>300mm 웨이퍼 기준 24년 245만 장 → 26년 500만 장(2배). D램 중 HBM 비중 24년 12.9% → 26년 21.1%</td><td class="c">IBK p.15 (Omdia)</td></tr>
+<tr><td>HBM 시장</td><td>25년 450억 달러(D램 매출의 30%) → 26년 650억 달러(+41%). ASIC용 HBM 탑재량은 전작 대비 평균 2배</td><td class="c">신한투자증권 26년 전망 p.10</td></tr>
+<tr><td>맞춤형 HBM</td><td>SK하이닉스가 엔비디아·MS·브로드컴과 맞춤형 공급 계약, HBM4E부터 맞춤형 생산. 중국은 화웨이 Ascend 950에 자국산 HBM 탑재 예정</td><td class="c">유진투자증권 10/22 p.8</td></tr></table></div>
+<p class="d">- 웨이퍼 증가율은 27~28년에 둔화되지만(공장이 다 찰 때까지), <b>증설이 끊기지 않고 이어진다</b>는 게 리포트의 핵심 주장. P4·M15X가 26~27년 물량을, P5·Y1이 28년 이후 물량을 맡는다. <span class="small">[IBK p.17]</span></p>
+
+<h2>■ 질문 3. 소부장 안에서 어디가 먼저 수혜를 받나?</h2>
+<div class="flow"><span>부지</span> → <span>공장 건설</span> → <span>유틸리티</span> → <span>클린룸</span> → <span class="me">장비 입고 (전공정 장비 - 가장 직접적)</span> → <span>소재·부품 발주</span> → <span class="me">가동률·물량 (OSAT·테스트 - 간접, 조건 필요)</span></div>
+<p class="d">- 26년 상반기 소부장 상승률: 장비 +134%, 부품 +67%, 소재 +33%. 장비 안에서도 전공정 +279% vs 후공정 +71%. 조정기에 전공정 장비는 버티고 후공정은 상승분을 대부분 반납. <span class="small">[IBK p.9]</span></p>
+<p class="d">- 이유는 <b>증설 수혜의 직접성</b>: 클린룸이 열리면 바로 장비 수요가 되지만, OSAT·소재·부품은 가동률 상승과 물량 수주라는 조건이 더 필요하다. 전공정 장비 수주잔고는 2Q26 사상 최고. <span class="small">[IBK p.11]</span></p>
+
+<div class="hr"></div><div class="part">PART 2 · 우리 숫자로 대조 <span>리포트가 꼽은 11개 후공정 기업</span></div><div class="hr"></div>
+<h2>■ 리포트가 꼽은 종목 vs 3분기 실적·컨센서스·주가</h2>
+<div class="box"><table><tr><th>종목</th><th>구분</th><th>시총</th><th>영업이익 2Q→3Q</th><th>27E 영업이익 증가</th><th>50일선 대비</th><th>고점 대비</th><th>숫자 확인</th></tr>
+<tr><td>이오테크닉스</td><td class="c">레이저 장비</td><td class="c">3.7조</td><td class="c">391 → 471억</td><td class="c">+52%</td><td class="c">-12%</td><td class="c">-48%</td><td class="c">✅ 증가</td></tr>
+<tr><td>티에스이</td><td class="c">테스트 부품</td><td class="c">2.0조</td><td class="c">525 → 527억</td><td class="c">+29%</td><td class="c">-14%</td><td class="c">-44%</td><td class="c">➖ 유지</td></tr>
+<tr><td>SFA반도체</td><td class="c">메모리 OSAT</td><td class="c">1.6조</td><td class="c">-62 → -66억</td><td class="c">흑자전환 추정</td><td class="c">+11%</td><td class="c">-17%</td><td class="c">❌ 적자</td></tr>
+<tr><td>하나마이크론</td><td class="c">메모리 OSAT</td><td class="c">1.5조</td><td class="c">1,423 → 714억</td><td class="c">+8%</td><td class="c">-21%</td><td class="c">-58%</td><td class="c">❌ 반토막</td></tr>
+<tr><td>와이씨</td><td class="c">메모리 테스터</td><td class="c">1.3조</td><td class="c">151 → 124억</td><td class="c">+71%</td><td class="c">+24%</td><td class="c">-6%</td><td class="c">➖ 주가 먼저</td></tr>
+<tr><td>두산테스나</td><td class="c">비메모리 테스트</td><td class="c">1.3조</td><td class="c">99 → 10억</td><td class="c">-</td><td class="c">-17%</td><td class="c">-61%</td><td class="c">❌ 급감</td></tr>
+<tr><td>티에프이</td><td class="c">테스트 부품</td><td class="c">7,235억</td><td class="c">61 → 150억</td><td class="c">+70%</td><td class="c">-9%</td><td class="c">-34%</td><td class="c">✅ 2.5배</td></tr>
+<tr><td>타이거일렉</td><td class="c">검사 PCB</td><td class="c">4,685억</td><td class="c">69 → 85억</td><td class="c">-</td><td class="c">-17%</td><td class="c">-37%</td><td class="c">✅ 증가</td></tr>
+<tr><td>네패스</td><td class="c">비메모리 OSAT</td><td class="c">4,160억</td><td class="c">146 → 168억</td><td class="c">+41%</td><td class="c">-12%</td><td class="c">-52%</td><td class="c">✅ 증가</td></tr>
+<tr><td>네패스아크</td><td class="c">비메모리 테스트</td><td class="c">2,044억</td><td class="c">51 → 44억</td><td class="c">-</td><td class="c">-18%</td><td class="c">-71%</td><td class="c">➖ 유지</td></tr>
+<tr><td>LB세미콘</td><td class="c">비메모리 OSAT</td><td class="c">1,521억</td><td class="c">131 → 24억</td><td class="c">+102%</td><td class="c">-20%</td><td class="c">-63%</td><td class="c">❌ 급감</td></tr></table></div>
+<p class="small">영업이익은 연결 우선(없으면 별도). 27E 증가는 에프앤가이드 컨센서스 26E 대비(12/11 수집, '-'는 컨센서스 없음). 50일선·고점 대비는 12/17 장중 가격, 고점은 6월 이후 최고 종가.</p>
+<p class="d">- <b>리포트와 숫자가 같은 방향:</b> <span class="m">티에프이(3분기 이익 2.5배), 이오테크닉스, 타이거일렉, 네패스</span>. 테스트 소모품·장비 쪽은 물량 증가가 이미 이익에 찍히기 시작했다.</p>
+<p class="d">- <b>리포트가 앞서가는 곳:</b> 외주 확대의 '대표 수혜'로 꼽힌 <b>하나마이크론(3분기 이익 -50%)·SFA반도체(적자 지속)</b>, 비메모리 쪽 <b>LB세미콘·두산테스나(이익 급감)</b>. 외주 물량이 넘어오는 건 27년 이야기라 4분기·1분기 실적으로 확인이 필요하다.</p>
+<p class="d">- <b>주가가 먼저 간 곳:</b> 와이씨는 3분기 이익이 줄었는데 50일선 +24%, 고점 -6%로 11개 중 가장 강하다. 27E +71% 기대를 주가가 먼저 반영 중. SFA반도체도 적자인데 50일선 위.</p>
+<div class="note"><span class="nt">요약</span>증권사 리포트는 "27년 물량이 후공정으로 온다"는 큰 그림을 잘 설명하지만, 종목별로는 숫자가 따라온 곳(테스트 부품·장비)과 아직 기대만 있는 곳(OSAT)이 섞여 있다. 리포트로 방향을 잡고, 실적·컨센서스·주가로 '지금 확인되는지'를 거르는 게 이 페이지의 방식.</div>
+
+<div class="hr"></div><div class="part">PART 3 · 이 페이지를 만든 방법</div><div class="hr"></div>
+<div class="flow"><span>증권사 리포트 PDF</span> → <span class="me">페이지 단위로 자르기 (그림 + 글자)</span> → <span>임베딩 저장</span> → <span>질문</span> → <span class="me">HyDE: 가상 리포트 문단으로 검색어 보강</span> → <span>관련 페이지 30장</span> → <span class="me">리랭킹: 상위 6장</span> → <span>근거 붙은 요약</span> → <span class="me">DB 숫자(실적·컨센서스·주가)로 대조</span></div>
+<p class="d">- <b>왜 페이지 단위인가:</b> 리포트는 한 페이지에 표·차트·설명이 같이 있다. 글자 수로 자르면 차트와 설명이 떨어진다. 페이지 그림과 글자를 같이 임베딩하면 표 속 숫자도 검색된다.</p>
+<p class="d">- <b>이번 샘플의 한계:</b> 시험 모드라 단어가 겹치는 페이지를 찾았고(의미 검색 아님), 그림만 있는 페이지는 못 찾는다. 참고 리포트 32건 중 반도체는 4건(BNK 5/30, 유진 10/22, 신한 26년 전망, IBK 11/2)이며 대부분 IBK 11/2 자료에서 근거가 나왔다. 최신 리포트가 매일 쌓이면 같은 질문으로 여러 증권사 시각을 비교할 수 있다.</p>
+<p class="d">- 같은 업종 공부: <a href="sector_semi_sobujang.html">반도체 소부장 섹터 인뎁스 (12/12)</a> · <a href="219130.html">타이거일렉</a> · <a href="131290.html">티에스이</a></p>
+<div class="end">리포트 근거: IBK투자증권 「반도체 후공정 생산 증가에 주목해야 할 때」(2026.11.02) p.2·5·6·9·11·15·17·29, 신한투자증권 「2026년 산업 전망 - 반도체」(2025.10.31) p.10, 유진투자증권 「반도체/소부장」(2025.10.22) p.8. 원문 문장·그림은 옮기지 않고 내용을 다시 정리했다.<br>숫자: 각사 2026 3분기 보고서(연결 우선), 에프앤가이드 컨센서스(12/11 수집), 주가 네이버 실시간(12/17 장중).<br>개인 공부 기록이며 투자 권유가 아닙니다.</div>
+</div>
+</body>
+</html>
