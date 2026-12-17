@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이번 주 증권사 종목 리포트 - 산업별 정리 (12/11~12/17) - 오늘의 시장</title>
+<style>
+/* Layout: 네이버 블로그 글 한 편처럼. 가운데 좁은 본문, ■ 소제목, 개조식 문장, 회색 테두리 표, 민트 형광펜 */
+:root{
+  --bg:#FFFFFF; --fg:#222222; --sub:#464646; --muted:#888888; --line:#E3E3E3; --cell:#F7F7F7;
+  --mark:#C2F4DB; --point:#00A36C; --warn:#D9534F;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.85}
+.post{max-width:760px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cat{font-size:13px;color:var(--point)}
+h1{font-size:28px;font-weight:700;margin:6px 0 10px;line-height:1.4;text-wrap:balance}
+.meta{font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+p{margin:0 0 4px;color:var(--sub)}
+.gap{height:22px}
+h2{font-size:19px;font-weight:700;margin:34px 0 10px;color:var(--fg)}
+h3{font-size:16px;font-weight:700;margin:18px 0 4px;color:var(--fg)}
+.d{padding-left:12px;text-indent:-12px}
+.m{background:var(--mark);padding:0 2px}
+b{color:var(--fg)}
+.hr{width:120px;height:1px;background:#BBBBBB;margin:40px auto}
+.box{overflow-x:auto;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid #D6D6D6;padding:8px 10px;text-align:left;vertical-align:top;color:var(--sub)}
+th{background:var(--cell);color:var(--fg);font-weight:700;text-align:center}
+td.c{text-align:center}
+.flow{font-size:15px;border:1px solid #D6D6D6;padding:14px 16px;margin:12px 0;line-height:2.1;color:var(--sub);overflow-x:auto}
+.flow span{white-space:nowrap}
+.flow .me{background:var(--mark);font-weight:700;color:var(--fg);padding:0 3px}
+.quote{border-left:3px solid #BBBBBB;padding:4px 0 4px 14px;margin:14px 0;color:var(--sub);font-size:15px}
+a{color:#1F6FA8;text-decoration:underline;word-break:break-all}
+.chart{border:1px solid #D6D6D6;padding:12px;margin:12px 0 6px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:500px;height:auto}
+.chart text{font-family:var(--font);font-size:12px;fill:#666666}
+.part{margin:44px 0 -18px;font-size:13px;font-weight:700;color:var(--point);letter-spacing:.5px;border-bottom:2px solid var(--point);padding-bottom:4px}
+.part span{font-weight:400;color:var(--muted);margin-left:6px}
+.note{background:#FFF9E6;border:1px dashed #E2C46B;padding:8px 12px;margin:14px 0 4px;font-size:14px;line-height:1.7;color:#5C4A16}
+.note .nt{display:block;font-size:12px;font-weight:700;color:#A67C00;margin-bottom:2px}
+.tog{display:inline-block;font-size:13px;color:var(--muted);margin:-14px 0 18px;cursor:pointer}
+body:has(#nt:not(:checked)) .note{display:none}
+.small{font-size:13px;color:var(--muted)}
+.end{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.topbar{max-width:760px;margin:0 auto;padding:14px 16px 0;display:flex;gap:18px;font-size:13px}
+.topbar a{color:#888;text-decoration:none}
+.topbar a:hover{color:#1F6FA8;text-decoration:underline}
+</style>
+<style>
+.pick{border:2px solid var(--point);padding:6px 16px 14px;margin:22px 0}
+.pick h3{margin-top:12px;color:var(--point)}
+.fig{border:1px solid #D6D6D6;padding:10px;margin:12px 0 4px;background:#fff}
+.fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../company.html">← 기업분석 목록</a><a href="../index.html">오늘의 시장 홈</a></div>
+<div class="post">
+<div class="cat">섹터 분석 · 리포트 종합 · 최근 1주일 증권사 종목 리포트 115개 종목 → 산업 먼저, 종목은 그다음</div>
+<h1>이번 주 증권사 종목 리포트를 산업별로 - 오늘(12/17)은 반도체·보안·전력이 끌고, 자동차부품은 '로봇'으로 다시 보인다</h1>
+<div class="meta">2026. 12. 17. (주가는 12/17 종가, 리포트는 12/11~12/17 발간 종목 리포트, 기사는 12/17 18시까지) · 개인 공부 기록용이며, 매수/매도 추천 아닙니다.</div>
+<label class="tog"><input type="checkbox" id="nt" checked> 요약 보기 (화면 공유할 땐 끄기)</label>
+
+<div class="part">PART 0 · 오늘 시장과 산업 지도</div><div class="hr"></div>
+<h2>■ 오늘 시장</h2>
+<p class="d">- 코스피 <b>+2.3% 5,153</b>, 코스닥 +1%대. 기관이 8,300억 넘게 순매수했고 외국인 연속 매도는 멈칫. 전날 트럼프의 "대중 반도체 수출 확대" 발언, 미국 AI주 반등에 삼성전자·SK하이닉스가 끌었다. 다음 관심은 <b>마이크론 실적</b>.</p>
+<p class="d">- 산업별(전체 종목 중앙값): <span class="m">반도체 +2.5%, 인터넷(보안·SI) +2.5%</span>, 금융 +1.5%, 전자제품 +1.1%, 건설·철강 +1.0% / 약세는 배터리 -0.8%, 게임·방산 -0.4%, 화장품 -0.3%.</p>
+<p class="d">- 오늘 기사 키워드: <b>보안</b>(잇단 해킹 사고로 안랩 +14%), <b>JP모건 헬스케어 콘퍼런스(1월) 초청 바이오</b>, <b>지주사 주주환원</b>(삼성물산 +4%), <b>로봇 부품</b>(자화전자 상한가).</p>
+
+<h2>■ 이번 주 리포트가 많이 나온 산업</h2>
+<div class="box"><table>
+<tr><th>산업</th><th>리포트 종목</th><th>오늘(해당 종목 중앙)</th><th>1개월(중앙)</th><th>한 줄</th></tr>
+<tr><td>에너지(전력·원전·연료전지)</td><td class="c">15</td><td class="c">+1.3%</td><td class="c">+8.1%</td><td>HD현대일렉 증설, 원전 2기+SMR 발주 임박, 연료전지 부품 본격화</td></tr>
+<tr><td>헬스케어</td><td class="c">13</td><td class="c">+0.2%</td><td class="c">+2.7%</td><td>대형 제약 4곳 커버리지 개시(대신), JPM 앞 기술이전 기대, HK이노엔 유럽 47개국 수출(장 마감 후)</td></tr>
+<tr><td>반도체·기판</td><td class="c">11</td><td class="c">+3.7%</td><td class="c">+5.8%</td><td>테스트·ABF 기판 병목, SoCAMM 확산 vs 범용 메모리 가격 정점 논쟁</td></tr>
+<tr><td>인터넷(보안·SI·AI 에이전트)</td><td class="c">10</td><td class="c">+4.4%</td><td class="c">+21.7%</td><td>AI發 해킹 → 은행 보안 예산 +60%, AI 에이전트가 플랫폼 접점 재편</td></tr>
+<tr><td>자동차부품 → 로봇</td><td class="c">8</td><td class="c">+0.3%</td><td class="c">+14.1%</td><td>커넥터·감속기·램프 회사들이 휴머노이드 공급망으로</td></tr>
+<tr><td>지주·금융</td><td class="c">7</td><td class="c">+1.2~2.4%</td><td class="c">-9~+10%</td><td>주주환원 확대(SK스퀘어·KB 60%)인데 은행주는 한 달 -10%</td></tr>
+<tr><td>화장품</td><td class="c">5</td><td class="c">-0.4%</td><td class="c">+20.3%</td><td>ODM 목표가 상향(코스맥스), 패치(제닉) 신규 고객</td></tr>
+</table></div>
+<div class="note"><span class="nt">요약</span>리포트 수는 에너지·헬스케어가 많았지만, 오늘 돈이 실제로 간 곳은 반도체와 보안(인터넷). 한 달로 보면 보안·화장품·로봇 부품이 강했고, 은행·NAVER·게임·미디어는 약했다.</div>
+
+<div class="hr"></div><div class="part">PART 1 · 산업별 → 종목</div><div class="hr"></div>
+
+<h2>■ 1. 반도체·기판 - 메모리 가격은 논쟁, 병목(테스트·ABF)은 합의</h2>
+<p class="d">- <b>산업:</b> 범용 메모리 가격 하락 시점은 엇갈린다(키움: D램 2Q27·낸드 1Q27 하락 전환 / DS: 27년 계약가 하락 걱정 안 함). 대신 <b>HBM 비중 급증</b>과 <b>ABF 기판 리드타임 48~56주(정상 12주)</b>, 테스트 소켓 단가 인상은 공통. LG이노텍도 FC-BGA 투자 확대를 공식화(iM, 12/16) — 기판 10조 투자전.</p>
+<p class="d">- <b>오늘:</b> 업종 +2.5%, 리포트 종목 중앙 +3.7%. 기사: 삼성 미국 HBM 거점 181조 투자, 마이크론 실적 대기.</p>
+<p class="d">- <b>판단:</b> 산업은 '가격 → 물량·난이도'로 넘어가는 중. 종목은 병목(테스트·기판 장비)에 있으면서 주가가 50일선 위인 곳부터. 자세한 후공정 정리는 <a href="sector_post_process.html">반도체 후공정 페이지</a>.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>아이씨티케이</td><td class='c'>35,350</td><td class='c'>+11.0%</td><td class='c'>+112.1%</td><td class='c'>+60.3%</td><td>하드웨어를 겸비해야 진짜 양자암 <span class='small'>· 하나 12/14</span></td><td class='c'>60,000</td></tr>
+<tr><td>다원넥스뷰</td><td class='c'>16,790</td><td class='c'>+6.5%</td><td class='c'>+8.5%</td><td class='c'>+26.5%</td><td>양승수 Corp day 후기 프로브 <span class='small'>· 메리츠 12/15</span></td><td class='c'></td></tr>
+<tr><td>ISC</td><td class='c'>120,000</td><td class='c'>+5.0%</td><td class='c'>-16.3%</td><td class='c'>-14.9%</td><td>Semiconductor USCPA 백길현 CPU·ASIC 비중 40%+, 테스 <span class='small'>· 유안타 12/16</span></td><td class='c'>147,000</td></tr>
+<tr><td>기가비스</td><td class='c'>91,800</td><td class='c'>+4.7%</td><td class='c'>+16.9%</td><td class='c'>+3.8%</td><td>양승수 NDR 후기 길어지는 호황 <span class='small'>· 메리츠 12/17</span></td><td class='c'></td></tr>
+<tr><td>한솔아이원스</td><td class='c'>8,600</td><td class='c'>+4.5%</td><td class='c'>-1.8%</td><td class='c'>-13.6%</td><td>김승규 가공부터 코팅까지 한 큐에 <span class='small'>· IBK 12/11</span></td><td class='c'>12,500</td></tr>
+<tr><td>삼성전자</td><td class='c'>179,000</td><td class='c'>+2.9%</td><td class='c'>-8.5%</td><td class='c'>-11.6%</td><td>반도체 4Q26 Pre 스팟 가격 너머의 투자포인트 <span class='small'>· DS투자 12/17</span></td><td class='c'>530,000</td></tr>
+<tr><td>LG이노텍</td><td class='c'>323,000</td><td class='c'>+2.9%</td><td class='c'>+10.2%</td><td class='c'>-2.8%</td><td>전기전자 Overweight 투자공시와 PCB 업종에 대한 의 <span class='small'>· 하이투자 12/16</span></td><td class='c'></td></tr>
+<tr><td>엠케이전자</td><td class='c'>11,080</td><td class='c'>+2.8%</td><td class='c'>+3.1%</td><td class='c'>-9.7%</td><td>목진원 큰 그림이 숫자가 되는 2027년 <span class='small'>· NH 12/11</span></td><td class='c'></td></tr>
+<tr><td>대덕전자</td><td class='c'>85,600</td><td class='c'>+2.0%</td><td class='c'>+1.3%</td><td class='c'>-14.4%</td><td>박강호 4Q26 Preview 4Q 실적 상향, 2027 <span class='small'>· 대신 12/11</span></td><td class='c'>150,000 (하향)</td></tr>
+<tr><td>미래산업</td><td class='c'>6,260</td><td class='c'>+1.5%</td><td class='c'>+23.5%</td><td class='c'>+0.7%</td><td>AI 반도체 테스트 핸들러와 이형부품삽입기 제조사 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>쓰리에이로직스</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>늦어지는 외형 성장 <span class='small'>· 신한 12/14</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 2. 인터넷 - '보안'이 2027년 키워드, AI 에이전트는 플랫폼 지도를 다시 그린다</h2>
+<p class="d">- <b>산업:</b> 오픈AI·앤트로픽·구글과 AI 보안 제휴, <b>27년 주요 은행 정보보호 예산 +60%</b>(메리츠, 삼성에스디에스). 롯데그룹 등 대기업도 보안 투자 확대 불가피(하이, 롯데이노베이트). 보안은 기업 IT를 넘어 자율주행·로봇(피지컬 AI)으로 — 차량당 보안 ECU 25년 3개 → 28년 34개(SK, 아우토크립트).</p>
+<p class="d">- AI 에이전트: 피클·Meta Muse·정부 '모두의 AI'·NAVER Bird가 12월에 연이어 출시. 검색·커머스 접점이 에이전트로 이동(SK증권). 데이터 호출 수혜는 쿠콘(MCP 호출 증가, 27년 매출 820억·영업이익 220억 전망 기사).</p>
+<p class="d">- <b>오늘:</b> 업종 +2.5%, 기사 '잇단 해킹 사고에 보안株 급등…안랩 14%↑'. 다만 '증시 피난처 보안주 삐끗, 옥석 가리기'(12/17 아침) 기사도 같이 나왔다.</p>
+<p class="d">- <b>판단:</b> 한 달 +22%(중앙)로 이미 많이 왔다. 실적으로 받쳐지는 대형(삼성에스디에스)과 이익이 붙는 곳(쿠콘) 위주, 적자·테마성은 빠르게 식을 수 있다. NAVER는 목표가 하향, 주가 50일선 -13%로 아직 약하다.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>삼성에스디에스</td><td class='c'>291,500</td><td class='c'>+7.0%</td><td class='c'>+36.2%</td><td class='c'>+30.9%</td><td>하루에 하나 1215 <span class='small'>· 하나 12/15</span></td><td class='c'></td></tr>
+<tr><td>쿠콘</td><td class='c'>37,100</td><td class='c'>+6.2% <span class='small'>(거래량 6.0배)</span></td><td class='c'>+82.3%</td><td class='c'>+60.3%</td><td>박장욱 Company Report AI 에이전트 시대, 데 <span class='small'>· 대신 12/16</span></td><td class='c'></td></tr>
+<tr><td>롯데이노베이트</td><td class='c'>19,950</td><td class='c'>+5.7%</td><td class='c'>+21.7%</td><td class='c'>+15.1%</td><td>보안 투자확대 수혜 및 데이터센터 성장성 <span class='small'>· 하이투자 12/14</span></td><td class='c'></td></tr>
+<tr><td>아크릴</td><td class='c'>15,550</td><td class='c'>+4.4% <span class='small'>(거래량 2.4배)</span></td><td class='c'>+36.9%</td><td class='c'>+19.1%</td><td>준비된 AX 토탈 솔루션 기업 <span class='small'>· 신한 12/15</span></td><td class='c'></td></tr>
+<tr><td>NAVER</td><td class='c'>149,200</td><td class='c'>+1.0%</td><td class='c'>-11.2%</td><td class='c'>-12.7%</td><td>버드, 날개를 달아줘 <span class='small'>· 하나 12/17</span></td><td class='c'>260,000 (하향)</td></tr>
+<tr><td>YG PLUS</td><td class='c'>3,100</td><td class='c'>-1.3%</td><td class='c'>-9.4%</td><td class='c'>+0.8%</td><td>YG PLUS 엔터 인터넷 레저 송지원 YG PLUS MD부터 공연 제작까지, 넓어 <span class='small'>· 흥국 12/14</span></td><td class='c'>3,800</td></tr>
+<tr><td>비아이매트릭스</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>기업용 AI 실증을 지나 본사업으로 <span class='small'>· IBK 12/14</span></td><td class='c'></td></tr>
+<tr><td>아우토크립트</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>증권 허선재 피지컬AI 보안의 대 <span class='small'>· SK증권 12/15</span></td><td class='c'></td></tr>
+<tr><td>유라클</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>스몰캡 김학준 외형보다 중요한 변화된 <span class='small'>· 키움 12/15</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 3. 에너지 - 전력기기는 증설, 원전은 발주, 연료전지는 매출 시작</h2>
+<p class="d">- <b>산업:</b> HD현대일렉트릭 증설 발표(삼성, 12/17, 무차입 투자 기사). 원전은 11차 전기본 대형 2기+SMR 1기 발주 임박, 12차 전기본에서 수요 상향, 미국 진출 가시화(삼성, 한전기술). 연료전지: LS머트리얼즈 연료전지향 울트라커패시터 27년 급증(키움), 두산퓨얼셀 美 하이엑시엄 428억 수주. 북미 배전변압기 호황은 상사(현대코퍼레이션)까지.</p>
+<p class="d">- <b>오늘:</b> 업종 +0.7%로 평범, HD현대일렉 +4.2%(50일선 +18%, 한 달 +33%)만 강했다. 한전KPS는 7.3조 서남권 해상풍력 참여 기사.</p>
+<p class="d">- <b>판단:</b> 산업 방향은 가장 확실한 축. 다만 대장(HD현대일렉) 외 종목은 대부분 50일선 아래(리포트 종목 중 50일선 위 13%) → 대장 중심, 나머지는 50일선 회복 확인. LS에코에너지·현대코퍼레이션은 목표가 하향이 같이 나왔다.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>HD현대일렉트릭</td><td class='c'>551,000</td><td class='c'>+4.2%</td><td class='c'>+33.1%</td><td class='c'>+18.2%</td><td>때마침 발표된 증설 <span class='small'>· 삼성증권 12/17</span></td><td class='c'></td></tr>
+<tr><td>두산퓨얼셀</td><td class='c'>28,900</td><td class='c'>+3.6%</td><td class='c'>+14.9%</td><td class='c'>-2.8%</td><td>Credit 이현수 두산그룹, 회복과 과제 두산퓨얼셀과 두산로보 <span class='small'>· 유안타 12/14</span></td><td class='c'></td></tr>
+<tr><td>LS머트리얼즈</td><td class='c'>10,640</td><td class='c'>+1.8%</td><td class='c'>+14.5%</td><td class='c'>-4.5%</td><td>유틸리티 스몰캡 조재원 되찾은 성 <span class='small'>· 키움 12/17</span></td><td class='c'></td></tr>
+<tr><td>한전기술</td><td class='c'>79,600</td><td class='c'>+1.5%</td><td class='c'>+19.2%</td><td class='c'>-2.3%</td><td>한국형 원전 시장 확대 <span class='small'>· 삼성증권 12/11</span></td><td class='c'>100,000</td></tr>
+<tr><td>지엔씨에너지</td><td class='c'>30,700</td><td class='c'>+1.5%</td><td class='c'>-5.8%</td><td class='c'>-11.3%</td><td>지엔원에너지 2027년, 사상 최대의 수주가 실적으로 <span class='small'>· 삼성증권 12/16</span></td><td class='c'></td></tr>
+<tr><td>한국가스공사</td><td class='c'>36,250</td><td class='c'>+1.3%</td><td class='c'>-5.1%</td><td class='c'>-1.0%</td><td>미수금 회수가 필요한 상황 <span class='small'>· 삼성증권 12/11</span></td><td class='c'>50,000</td></tr>
+<tr><td>한전KPS</td><td class='c'>36,350</td><td class='c'>+1.3%</td><td class='c'>+4.5%</td><td class='c'>-4.7%</td><td>안정적인 실적 기반과 주주환원 <span class='small'>· 삼성증권 12/11</span></td><td class='c'>51,000</td></tr>
+<tr><td>두산에너빌리티</td><td class='c'>48,800</td><td class='c'>+1.0%</td><td class='c'>+13.0%</td><td class='c'>-6.7%</td><td>클라스 Weekly Hot Stocks 두산에너빌리 <span class='small'>· 유안타 12/14</span></td><td class='c'></td></tr>
+<tr><td>LS에코에너지</td><td class='c'>41,250</td><td class='c'>+0.9%</td><td class='c'>+8.1%</td><td class='c'>-10.3%</td><td>이민재 내년부터 확대되는 신사업 <span class='small'>· NH 12/17</span></td><td class='c'>77,000 (하향)</td></tr>
+<tr><td>현대코퍼레이션</td><td class='c'>22,150</td><td class='c'>+0.7%</td><td class='c'>+1.1%</td><td class='c'>-2.0%</td><td>신동현 011760 끝까지 업황 <span class='small'>· 현대차증권 12/17</span></td><td class='c'>37,000 (하향)</td></tr>
+<tr><td>대성에너지</td><td class='c'>6,560</td><td class='c'>+0.6%</td><td class='c'>-4.4%</td><td class='c'>-4.1%</td><td>AI 대구경북 지역 도시가스를 공급하는 기업 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>한국전력</td><td class='c'>27,500</td><td class='c'>+0.5%</td><td class='c'>+8.4%</td><td class='c'>-1.0%</td><td>유틸리티 10월 전력통계월보 낮은 SMP에도 방심은 <span class='small'>· 하나 12/14</span></td><td class='c'></td></tr>
+<tr><td>SK이터닉스</td><td class='c'>32,550</td><td class='c'>+0.5%</td><td class='c'>+5.5%</td><td class='c'>-8.7%</td><td>누적 현금흐름에 기반한 인프라 AMC로 <span class='small'>· 삼성증권 12/16</span></td><td class='c'></td></tr>
+<tr><td>OCI</td><td class='c'>55,200</td><td class='c'>+0.2%</td><td class='c'>+6.4%</td><td class='c'>-2.5%</td><td>매수 NDR 후기 계약으로 확인되는 체질 개선 <span class='small'>· BNK 12/14</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 4. 자동차부품 → 로봇 - 차 부품 회사가 휴머노이드 공급망으로</h2>
+<p class="d">- <b>산업:</b> 이번 주 자동차부품 리포트의 공통 단어는 '로봇'. 한국단자: 글로벌 휴머노이드 B사로부터 <b>액추에이터용 커넥터 수주</b>, 27년 하반기 납품(하나). 네오오토: 자동차 정밀 기어 → 휴머노이드 관절 유성 감속기(IBK). 에스엘·현대모비스: 그룹 로보틱스 역량(삼성). 스마트폰 부품 자화전자도 '휴머노이드 Top 3 밸류체인 진입 기대'(교보)로 오늘 상한가.</p>
+<p class="d">- 본업: 하이브리드 확대(SJG세종 6분기 연속 매출 증가), 현대위아는 방산 매각 공백을 멕시코 HEV 엔진·열관리로 상쇄.</p>
+<p class="d">- <b>오늘:</b> 업종 -0.2%인데 한국단자 +9.3%(거래량 2.9배), 자화전자 +29.8%(11배). 기사: 현대차그룹 임원 인사 '기술 경쟁력·미래사업 속도'.</p>
+<p class="d">- <b>판단:</b> 로봇 매출은 28년 이후라 아직 숫자가 아니다. 본업 실적(구리·환율 원가 회복, HEV)이 받쳐주는 곳만 본다 — 한국단자는 1Q27 이익률 5%대 → 2Q 7% 회복 전망이 근거. 네오오토는 한 달 +59%로 과열.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>한국단자</td><td class='c'>57,800</td><td class='c'>+9.3% <span class='small'>(거래량 2.9배)</span></td><td class='c'>+30.6%</td><td class='c'>+16.3%</td><td>지금 사야하는 자동차 중소형주 2선 <span class='small'>· 하나 12/16</span></td><td class='c'></td></tr>
+<tr><td>에스엠벡셀</td><td class='c'>2,585</td><td class='c'>+3.4%</td><td class='c'>+6.4%</td><td class='c'>-4.2%</td><td>AI 자동차부품과 전지를 함께 생산하는 제조사 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>현대모비스</td><td class='c'>390,000</td><td class='c'>+2.1%</td><td class='c'>+14.5%</td><td class='c'>+11.0%</td><td>자동차 로보틱스 Weekly 주식매수청구기한 임박 <span class='small'>· 하이투자 12/14</span></td><td class='c'></td></tr>
+<tr><td>SJG세종</td><td class='c'>6,530</td><td class='c'>+0.5%</td><td class='c'>+13.6%</td><td class='c'>+7.9%</td><td>SJG 세종 유진 스몰캡 박종선 IR 後記 HEV 확대, <span class='small'>· 유진 12/14</span></td><td class='c'></td></tr>
+<tr><td>네오오토</td><td class='c'>14,790</td><td class='c'>+0.1%</td><td class='c'>+59.4%</td><td class='c'>+48.8%</td><td>Neooto New equipment installed <span class='small'>· 삼성증권 12/11</span></td><td class='c'>11,930</td></tr>
+<tr><td>코리아에프티</td><td class='c'>5,510</td><td class='c'>-1.8%</td><td class='c'>+11.0%</td><td class='c'>+8.9%</td><td>100억원 받고, 50억원 더 <span class='small'>· 하나 12/11</span></td><td class='c'></td></tr>
+<tr><td>에스엘</td><td class='c'>51,200</td><td class='c'>-2.3%</td><td class='c'>+36.5%</td><td class='c'>+12.1%</td><td>CES 참전, 준비된 로봇 Value Chain <span class='small'>· 삼성증권 12/15</span></td><td class='c'>66,000 (상향)</td></tr>
+<tr><td>현대위아</td><td class='c'>49,650</td><td class='c'>-3.6%</td><td class='c'>+0.1%</td><td class='c'>-0.5%</td><td>장문수 011210 신사업 구체화가 <span class='small'>· 현대차증권 12/14</span></td><td class='c'>75,000</td></tr></table></div>
+
+
+<h2>■ 5. 헬스케어 - 대형 제약 재평가 시작, JPM(1월) 앞 기술이전 기대</h2>
+<p class="d">- <b>산업:</b> 대신증권이 한미약품(TP 66만)·녹십자(19만)·유한양행(11만)·SK바이오팜(13만) 커버리지 개시 — '이익 체질 변화 + 신약 가치'. 기술이전: 디앤디파마텍(MASH·비만, IR 12/23), 지아이이노베이션(GI-101A), 압타바이오가 JPM에서 딜 추진. HK이노엔 케이캡 일본 독점 계약(12/16)에 이어 <b>오늘 장 마감 후 유럽 47개국 기술수출</b> 발표.</p>
+<p class="d">- <b>오늘:</b> 업종 0.0%. 'JP모건 헬스케어 콘퍼런스 초청 기업 강세' 기사 — 디앤디파마텍 +10.2%. 한미약품은 새 대표(R&D 전문가 최인영) 선임.</p>
+<p class="d">- <b>판단:</b> 1월 JPM까지는 이벤트성 기대가 이어질 수 있지만 실적 근거는 대형 제약·로열티 쪽. HK이노엔은 50일선 +12%에 내일 뉴스 반영 — 갭 상승 뒤 추격은 조심.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>디앤디파마텍</td><td class='c'>37,350</td><td class='c'>+10.2%</td><td class='c'>+2.6%</td><td class='c'>-3.8%</td><td>기업설명회IR 개최 20261223 <span class='small'>·  12/17</span></td><td class='c'></td></tr>
+<tr><td>지씨지놈</td><td class='c'>12,100</td><td class='c'>+3.8%</td><td class='c'>+49.0%</td><td class='c'>+31.4%</td><td>양지윤 아이 캔 서치 에브리씽 <span class='small'>· NH 12/15</span></td><td class='c'></td></tr>
+<tr><td>한미약품</td><td class='c'>462,500</td><td class='c'>+2.8%</td><td class='c'>+9.7%</td><td class='c'>+4.7%</td><td>홍가혜 Initiation 입증된 역량, 신약가치 <span class='small'>· 대신 12/11</span></td><td class='c'>660,000</td></tr>
+<tr><td>지아이이노베이션</td><td class='c'>10,230</td><td class='c'>+0.8%</td><td class='c'>+49.6%</td><td class='c'>+26.3%</td><td>NDR 후기 근거 있는 자신감 <span class='small'>· 신한 12/11</span></td><td class='c'></td></tr>
+<tr><td>녹십자</td><td class='c'>122,000</td><td class='c'>+0.7%</td><td class='c'>-7.4%</td><td class='c'>-6.0%</td><td>홍가혜 Initiation 달라지는 이익의 체질 <span class='small'>· 대신 12/11</span></td><td class='c'>190,000</td></tr>
+<tr><td>삼성바이오로직스</td><td class='c'>1,405,000</td><td class='c'>+0.4%</td><td class='c'>+2.8%</td><td class='c'>+1.7%</td><td>안현국 EPS LIVE #241 진짜모멘텀 보유 종목에 <span class='small'>· 한화투자 12/16</span></td><td class='c'></td></tr>
+<tr><td>유한양행</td><td class='c'>74,900</td><td class='c'>+0.1%</td><td class='c'>-7.6%</td><td class='c'>-5.4%</td><td>홍가혜 Initiation 이익 성장에 더해질 신 <span class='small'>· 대신 12/11</span></td><td class='c'>110,000</td></tr>
+<tr><td>SK바이오팜</td><td class='c'>85,400</td><td class='c'>+0.0%</td><td class='c'>-1.4%</td><td class='c'>+2.1%</td><td>홍가혜 Initiation XCOPRI의 성공, 다음 <span class='small'>· 대신 12/11</span></td><td class='c'>130,000</td></tr>
+<tr><td>압타바이오</td><td class='c'>4,150</td><td class='c'>+0.0%</td><td class='c'>-2.5%</td><td class='c'>-18.6%</td><td>장기관점에서 임상 진행을 지켜보자 상상인 261211 <span class='small'>· 상상인 12/11</span></td><td class='c'></td></tr>
+<tr><td>아이엠바이오로직스</td><td class='c'>14,400</td><td class='c'>-0.3%</td><td class='c'>+9.9%</td><td class='c'>+0.5%</td><td>NDR 후기 27년 타임라인이 몰려있다 <span class='small'>· 교보 12/14</span></td><td class='c'></td></tr>
+<tr><td>대웅제약</td><td class='c'>94,400</td><td class='c'>-0.6%</td><td class='c'>-5.2%</td><td class='c'>-5.5%</td><td>홍가혜 Initiation 회복의 조건 <span class='small'>· 대신 12/11</span></td><td class='c'>140,000</td></tr>
+<tr><td>HK이노엔</td><td class='c'>42,050</td><td class='c'>-0.8% <span class='small'>(거래량 6.4배)</span></td><td class='c'>+12.6%</td><td class='c'>+11.8%</td><td>케이캡 일본 시장 진출 본격화 <span class='small'>· 대신 12/16</span></td><td class='c'>60,000</td></tr>
+<tr><td>이엔셀</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>탐방노트 희귀질환 치료제 EN001과 GLP 1 <span class='small'>· 하나 12/16</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 6. 지주·금융 - 주주환원은 커지는데 은행주는 한 달 -10%</h2>
+<p class="d">- <b>산업:</b> SK스퀘어: 하이닉스 배당 유입 3.3조(+831%) → 27년부터 자사주·배당 대폭 확대(BNK). KB금융: 27년 ROE 11%, 주주환원율 60% 가시권(키움). JB금융: 4분기 순익 컨센 상회(사옥 매각익 포함, 하나). 기업은행: KDB생명 합병 이슈. 삼성물산: 건설(P5)·바이오 실적에 2차 재평가(흥국).</p>
+<p class="d">- <b>오늘:</b> '실적·주주환원 기대에 지주사株 강세, 삼성물산 4%↑'. 은행 +1%대 반등이지만 리포트 종목 모두 50일선 아래(한 달 -8~-11%). 국책은행 이전 논란 기사.</p>
+<p class="d">- <b>판단:</b> 지주사는 주가가 이미 반응(삼성물산·SK·LG 50일선 위), 은행은 리포트와 주가가 어긋남 → 50일선 회복 전까지 관찰.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>LG</td><td class='c'>102,100</td><td class='c'>+3.0%</td><td class='c'>+13.8%</td><td class='c'>+4.9%</td><td>2027년 전망 Biz플랫폼 변혁의 시대 <span class='small'>· 미래에셋 12/16</span></td><td class='c'></td></tr>
+<tr><td>SK스퀘어</td><td class='c'>722,000</td><td class='c'>+2.7%</td><td class='c'>-2.4%</td><td class='c'>-7.5%</td><td>매수 지분의 주식가치에 더해질 주주환원 가치 <span class='small'>· BNK 12/16</span></td><td class='c'>1,000,000 (하향)</td></tr></table></div>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>JB금융지주</td><td class='c'>22,700</td><td class='c'>+1.6%</td><td class='c'>-10.6%</td><td class='c'>-10.6%</td><td>고점대비 42 하락한 주가 4분기는 컨센서스 상회 예상 <span class='small'>· 하나 12/16</span></td><td class='c'>37,000</td></tr>
+<tr><td>KB금융</td><td class='c'>137,300</td><td class='c'>+1.2%</td><td class='c'>-10.9%</td><td class='c'>-9.9%</td><td>은행 김은갑 높아진 ROE 주주환원율 60 <span class='small'>· 키움 12/17</span></td><td class='c'>230,000</td></tr>
+<tr><td>기업은행</td><td class='c'>17,630</td><td class='c'>+1.1%</td><td class='c'>-8.1%</td><td class='c'>-7.8%</td><td>금융 OW KDB생명 이슈 Comment <span class='small'>· 하이투자 12/11</span></td><td class='c'></td></tr>
+<tr><td>한국금융지주</td><td class='c'>136,800</td><td class='c'>+1.0%</td><td class='c'>+8.5%</td><td class='c'>-4.4%</td><td>김성훈 071050 바람이 잦아들 <span class='small'>· 현대차증권 12/11</span></td><td class='c'>312,000 (하향)</td></tr>
+<tr><td>캡스톤파트너스</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>윤유동 상반기엔 딥엑스 하반기엔 당근 <span class='small'>· NH 12/11</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 7. 화장품 - ODM이 강하다</h2>
+<p class="d">- <b>산업:</b> 코스맥스 목표가 41만 원 상향(NH, 'MAXimum Growth'), 제닉 4분기 신규 고객 2곳·SKU 확대(상상인), 실리콘투 유럽 확대(교보), 네오팜 제로이드 글로벌 진출(하나).</p>
+<p class="d">- <b>오늘:</b> 업종 -0.3%인데 제닉 +11%. 한 달로는 리포트 종목 중앙 +20%, 80%가 50일선 위 — 산업 흐름은 좋다. 기사: 무신사·올리브영 힘겨루기, K뷰티 M&A 줄다리기.</p>
+<p class="d">- <b>판단:</b> 브랜드보다 ODM·유통(물량이 느는 쪽). 코스맥스는 50일선 +20%로 눌림 대기.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>제닉</td><td class='c'>18,480</td><td class='c'>+11.0%</td><td class='c'>+21.3%</td><td class='c'>+11.0%</td><td>조경진 IBKS Spot Comment 탐방 <span class='small'>· IBK 12/11</span></td><td class='c'></td></tr>
+<tr><td>코스맥스</td><td class='c'>352,500</td><td class='c'>+1.1%</td><td class='c'>+20.3%</td><td class='c'>+19.9%</td><td>정지윤 MAXimum Growth <span class='small'>· NH 12/14</span></td><td class='c'>410,000 (상향)</td></tr>
+<tr><td>달바글로벌</td><td class='c'>141,000</td><td class='c'>-0.4%</td><td class='c'>+7.1%</td><td class='c'>-2.0%</td><td>돋보이는 수익성 관리 <span class='small'>· 하나 12/11</span></td><td class='c'></td></tr>
+<tr><td>네오팜</td><td class='c'>23,900</td><td class='c'>-0.6% <span class='small'>(거래량 2.1배)</span></td><td class='c'>+8.6%</td><td class='c'>+4.3%</td><td> <span class='small'>· 하나 12/15</span></td><td class='c'></td></tr>
+<tr><td>실리콘투</td><td class='c'>30,250</td><td class='c'>-1.0%</td><td class='c'>+26.0%</td><td class='c'>+4.1%</td><td>교보증권 권우정 애널리스트데이 후기 유럽은 물 <span class='small'>· 교보 12/14</span></td><td class='c'></td></tr></table></div>
+
+<h2>■ 8. 나머지 산업 (리포트 1~4건)</h2>
+<p class="d">- <b>전자제품:</b> LG전자 +7.8%(애플과 스마트홈 판매 기사), MLCC 리드타임 장기화로 가격 인상 가능성(메리츠 수동부품 동향) → 삼성전기.</p>
+<p class="d">- <b>건설:</b> 반도체 Capex 조기 집행·데이터센터 PM 수혜(한미글로벌, 美 자회사 매각 후 SMR·원전), GS건설 동해 AIDC.</p>
+<p class="d">- <b>항공:</b> 유가 급락으로 제주항공 목표가 상향. <b>조선·방산:</b> 한화오션 LNG선 11척(29년 인도 2척 증가), K-DEX 후기 대드론·방공 수출 기대 — 오늘은 약세.</p>
+<p class="d">- <b>미디어:</b> CJ CGV -10.7%(거래량 6.3배, 뚜렷한 악재 기사는 확인 안 됨; 같은 날 이재현 회장 'CJ웨이브' 3년 전략 발표). 스튜디오드래곤 '100일의 거짓말' 흥행.</p>
+<div class="box"><table><tr><th>종목</th><th>종가</th><th>오늘</th><th>1개월</th><th>50일선 대비</th><th>리포트 (증권사·날짜)</th><th>목표가</th></tr><tr><td>자화전자</td><td class='c'>21,500</td><td class='c'>+29.8% <span class='small'>(거래량 11.2배)</span></td><td class='c'>+54.3%</td><td class='c'>+20.4%</td><td>교보증권 박희철 휴머노이드 로보틱스 Top 3 밸류 <span class='small'>· 교보 12/17</span></td><td class='c'></td></tr>
+<tr><td>LG전자</td><td class='c'>161,500</td><td class='c'>+7.8%</td><td class='c'>+19.4%</td><td class='c'>+6.5%</td><td>신영 ESG ESG 탐방노트 <span class='small'>· 신영 12/14</span></td><td class='c'></td></tr>
+<tr><td>HDC랩스</td><td class='c'>7,430</td><td class='c'>+5.2%</td><td class='c'>+5.5%</td><td class='c'>+4.2%</td><td>AI 홈네크워크와 부동산관리 AX 솔루션 기업 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>쏘카</td><td class='c'>9,830</td><td class='c'>+5.0% <span class='small'>(거래량 2.4배)</span></td><td class='c'>-2.2%</td><td class='c'>-1.6%</td><td>스몰캡 IPO 최종경 카셰어링과 쏘픽 그리고 자율주행 <span class='small'>· 흥국 12/17</span></td><td class='c'>12,500 (하향)</td></tr>
+<tr><td>LF</td><td class='c'>24,100</td><td class='c'>+5.0%</td><td class='c'>+10.6%</td><td class='c'>+7.5%</td><td>박세연 ESG VIP자산운용이 경영권 영향 목적을 <span class='small'>· 한화투자 12/15</span></td><td class='c'></td></tr>
+<tr><td>삼성물산</td><td class='c'>293,000</td><td class='c'>+4.1%</td><td class='c'>+7.7%</td><td class='c'>+1.9%</td><td>상사 유통 지주 박종렬 2차 리레이팅을 위한 준비 <span class='small'>· 흥국 12/15</span></td><td class='c'></td></tr>
+<tr><td>한선엔지니어링</td><td class='c'>11,980</td><td class='c'>+3.4%</td><td class='c'>+17.9%</td><td class='c'>-0.4%</td><td>나승두 이유 있는 실적 성 <span class='small'>· SK증권 12/15</span></td><td class='c'></td></tr>
+<tr><td>삼성전기</td><td class='c'>976,000</td><td class='c'>+3.2%</td><td class='c'>+10.9%</td><td class='c'>-4.3%</td><td>양승수 전기전자 IT HW 12월 글로벌 수동부품 동향 <span class='small'>· 메리츠 12/15</span></td><td class='c'></td></tr>
+<tr><td>신도리코</td><td class='c'>45,950</td><td class='c'>+2.9%</td><td class='c'>+18.7%</td><td class='c'>+17.1%</td><td>엄수진 ESG 出애굽記 못지않은 脫저PBR記 ①신 <span class='small'>· 한화투자 12/14</span></td><td class='c'></td></tr>
+<tr><td>쿠쿠홀딩스</td><td class='c'>26,200</td><td class='c'>+2.1%</td><td class='c'>-4.2%</td><td class='c'>-1.3%</td><td>이승영 안정적 주주환원 지속 <span class='small'>· NH 12/15</span></td><td class='c'>35,000</td></tr>
+<tr><td>덕산네오룩스</td><td class='c'>19,070</td><td class='c'>+1.7%</td><td class='c'>-6.5%</td><td class='c'>-13.6%</td><td>김종배 213420 세트 수요 부 <span class='small'>· 현대차증권 12/11</span></td><td class='c'>31,000 (하향)</td></tr>
+<tr><td>한국석유</td><td class='c'>9,230</td><td class='c'>+1.7%</td><td class='c'>-5.9%</td><td class='c'>-10.5%</td><td>스몰캡 IPO 최종경 전략과 운영 성과 그리고 사업 다각 <span class='small'>· 흥국 12/15</span></td><td class='c'>13,000 (하향)</td></tr>
+<tr><td>한미글로벌</td><td class='c'>17,130</td><td class='c'>+1.5%</td><td class='c'>+7.1%</td><td class='c'>+2.1%</td><td>신동현 053690 AI가 끌어올릴 <span class='small'>· 현대차증권 12/17</span></td><td class='c'>29,000 (하향)</td></tr>
+<tr><td>대성산업</td><td class='c'>4,215</td><td class='c'>+1.1%</td><td class='c'>+18.9%</td><td class='c'>+6.5%</td><td>AI 석유가스 유통과 집단에너지를 영위하는 기업 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>오리온</td><td class='c'>116,600</td><td class='c'>+1.0%</td><td class='c'>-1.8%</td><td class='c'>+2.2%</td><td>하희지 271560 11월 잠정 실적 Rev <span class='small'>· 현대차증권 12/14</span></td><td class='c'>170,000 (하향)</td></tr>
+<tr><td>GS건설</td><td class='c'>29,350</td><td class='c'>+0.9%</td><td class='c'>-2.8%</td><td class='c'>-0.2%</td><td>동해 AIDC, 일회성 수주를 넘어 포트폴리오 전 <span class='small'>· 삼성증권 12/16</span></td><td class='c'></td></tr>
+<tr><td>고려아연</td><td class='c'>974,000</td><td class='c'>+0.8%</td><td class='c'>+23.4%</td><td class='c'>+8.3%</td><td>금속 제련의 강자 재무제표의 무게를 견뎌라 <span class='small'>· 신한 12/16</span></td><td class='c'>1,500,000</td></tr>
+<tr><td>스튜디오드래곤</td><td class='c'>27,750</td><td class='c'>+0.7%</td><td class='c'>-9.9%</td><td class='c'>+5.8%</td><td>김회재 Issue&amp;News 기대감과 기다림 <span class='small'>· 대신 12/11</span></td><td class='c'>45,000</td></tr>
+<tr><td>이마트</td><td class='c'>68,800</td><td class='c'>+0.3%</td><td class='c'>+6.5%</td><td class='c'>-0.3%</td><td>남성현 효율적 배분 <span class='small'>· IBK 12/15</span></td><td class='c'>100,000</td></tr>
+<tr><td>롯데쇼핑</td><td class='c'>71,200</td><td class='c'>+0.3%</td><td class='c'>-15.2%</td><td class='c'>-14.3%</td><td> <span class='small'>· 하나 12/15</span></td><td class='c'></td></tr>
+<tr><td>율촌화학</td><td class='c'>9,320</td><td class='c'>+0.1%</td><td class='c'>+1.9%</td><td class='c'>-16.0%</td><td>AI 포장재와 배터리 파우치용 필름 소재 기업 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>나노신소재</td><td class='c'>82,700</td><td class='c'>+0.0%</td><td class='c'>+25.9%</td><td class='c'>+23.1%</td><td>CNT 도전재 성장에 더해지는 태양전지 소재 상상인 261214 <span class='small'>· 상상인 12/14</span></td><td class='c'></td></tr>
+<tr><td>SK텔레콤</td><td class='c'>71,900</td><td class='c'>+0.0%</td><td class='c'>-8.9%</td><td class='c'>-4.3%</td><td>장문영 017670 높아진 투자 매력 <span class='small'>· 현대차증권 12/16</span></td><td class='c'></td></tr>
+<tr><td>하이트진로</td><td class='c'>16,310</td><td class='c'>-0.1%</td><td class='c'>-0.7%</td><td class='c'>+1.3%</td><td>주영훈 효율적인 비용 관리 <span class='small'>· NH 12/11</span></td><td class='c'>23,000</td></tr>
+<tr><td>코나아이</td><td class='c'>34,250</td><td class='c'>-0.1%</td><td class='c'>+82.5%</td><td class='c'>+35.8%</td><td>국비는 두 배, 이익은 +41%, 2027년이 달라 <span class='small'>· 하나 12/10</span></td><td class='c'></td></tr>
+<tr><td>한화오션</td><td class='c'>51,600</td><td class='c'>-0.4%</td><td class='c'>+15.1%</td><td class='c'>-0.4%</td><td>장성호 LNG선 11척 수주라 쓰고, 2029 <span class='small'>· IBK 12/15</span></td><td class='c'></td></tr>
+<tr><td>롯데칠성</td><td class='c'>101,700</td><td class='c'>-0.4%</td><td class='c'>-4.4%</td><td class='c'>-0.7%</td><td>하희지 005300 원가 부담의 점진 <span class='small'>· 현대차증권 12/11</span></td><td class='c'>140,000</td></tr>
+<tr><td>엠앤씨솔루션</td><td class='c'>14,690</td><td class='c'>-0.4%</td><td class='c'>+15.9%</td><td class='c'>+8.7%</td><td>AI 무기체계 구동장치를 공급하는 방산부품 기업 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>코스모화학</td><td class='c'>8,200</td><td class='c'>-0.8%</td><td class='c'>+1.4%</td><td class='c'>-9.7%</td><td>AI 황산코발트이산화티타늄 제조사 <span class='small'>· 한국IR협의회 12/17</span></td><td class='c'></td></tr>
+<tr><td>시프트업</td><td class='c'>28,250</td><td class='c'>-1.1%</td><td class='c'>+5.2%</td><td class='c'>-1.6%</td><td>게임 TGA 2026 리뷰 신작 3종 공개 <span class='small'>· 하나 12/14</span></td><td class='c'></td></tr>
+<tr><td>디어유</td><td class='c'>20,250</td><td class='c'>-1.2%</td><td class='c'>-11.0%</td><td class='c'>-0.4%</td><td>엔터 K Pop에서 나아가 글로벌로 확장 <span class='small'>· DS투자 12/15</span></td><td class='c'>33,000</td></tr>
+<tr><td>영원무역</td><td class='c'>63,800</td><td class='c'>-1.2%</td><td class='c'>-10.1%</td><td class='c'>-9.6%</td><td>유정현 고배당 고금리 Issue Comment 전향 <span class='small'>· 대신 12/14</span></td><td class='c'>110,000</td></tr>
+<tr><td>도우인시스</td><td class='c'>17,000</td><td class='c'>-1.3%</td><td class='c'>+20.0%</td><td class='c'>-10.3%</td><td>전기전자 디스플레이 권민규 고성장 <span class='small'>· 키움 12/14</span></td><td class='c'></td></tr>
+<tr><td>세아베스틸지주</td><td class='c'>37,100</td><td class='c'>-1.5%</td><td class='c'>+16.9%</td><td class='c'>+8.8%</td><td>이재광 방산 우주 철강 철강 밸류체인 톺아보기 공급과잉 속 <span class='small'>· LS증권 12/17</span></td><td class='c'></td></tr>
+<tr><td>컴투스</td><td class='c'>29,050</td><td class='c'>-1.9%</td><td class='c'>-0.2%</td><td class='c'>-6.2%</td><td>최승호 078340 제우스 장기 흥행 지 <span class='small'>· 현대차증권 12/11</span></td><td class='c'></td></tr>
+<tr><td>노머스</td><td class='c'>12,360</td><td class='c'>-1.9%</td><td class='c'>+4.2%</td><td class='c'>+8.9%</td><td>2027년은 공연의 해 <span class='small'>· 신한 12/11</span></td><td class='c'>16,500</td></tr>
+<tr><td>SK케미칼</td><td class='c'>45,350</td><td class='c'>-2.3%</td><td class='c'>+16.3%</td><td class='c'>+6.3%</td><td>성장에 주주환원 추가 <span class='small'>· DB금융 12/15</span></td><td class='c'>70,000</td></tr>
+<tr><td>제주항공</td><td class='c'>10,370</td><td class='c'>-2.7%</td><td class='c'>+25.2%</td><td class='c'>+44.7%</td><td>박수영 항공 089590 여전한 업사 <span class='small'>· 한화투자 12/16</span></td><td class='c'>15,000 (상향)</td></tr>
+<tr><td>한화에어로스페이스</td><td class='c'>634,000</td><td class='c'>-3.2%</td><td class='c'>+1.1%</td><td class='c'>-11.7%</td><td>K DEX 후기 27년 수출 기대 품목 미리보기 <span class='small'>· 키움 12/16</span></td><td class='c'></td></tr>
+<tr><td>선익시스템</td><td class='c'>73,000</td><td class='c'>-3.4%</td><td class='c'>+7.2%</td><td class='c'>-2.5%</td><td>강민구 실적 성장에 모멘텀까지 핫해 <span class='small'>· IBK 12/14</span></td><td class='c'>124,000 (하향)</td></tr>
+<tr><td>아스트</td><td class='c'>4,915</td><td class='c'>-4.9%</td><td class='c'>+10.6%</td><td class='c'>+4.2%</td><td>정지수 탐방노트 다시 활주로 위로 <span class='small'>· 메리츠 12/17</span></td><td class='c'></td></tr>
+<tr><td>CJ CGV</td><td class='c'>4,760</td><td class='c'>-10.7% <span class='small'>(거래량 6.3배)</span></td><td class='c'>-10.4%</td><td class='c'>-8.5%</td><td>CJ CGV CJ CGV 긴 터널의 끝에서 <span class='small'>· 키움 12/15</span></td><td class='c'></td></tr>
+<tr><td>HL D&I</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>HL D&amp;I 신동현 HL D&amp;I 014790 흔들리지 않을 실적 <span class='small'>· 현대차증권 12/17</span></td><td class='c'>3,400</td></tr>
+<tr><td>보원케미칼</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>외형 성장은 현재진행형, 증설효과 본격화 기대 <span class='small'>· BNK 12/14</span></td><td class='c'></td></tr>
+<tr><td>아이비젼웍스</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>IPO 주관사 업데이트 수주잔고 베이 <span class='small'>· 하나 12/11</span></td><td class='c'></td></tr>
+<tr><td>케이지에이</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>케이이지에이 매출 부진 지속 <span class='small'>· 삼성증권 12/15</span></td><td class='c'></td></tr>
+<tr><td>키스트론</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td class='c'>-</td><td>견조한 성장세 <span class='small'>· 신한 12/17</span></td><td class='c'></td></tr></table></div>
+
+<div class="hr"></div><div class="part">PART 2 · 그래서 볼 종목 <span>산업 흐름 + 리포트 + 오늘 주가가 같은 방향</span></div><div class="hr"></div>
+<div class="pick">
+<h3>산업이 강하고 종목도 강한 곳 (눌림 기다리기)</h3>
+<p class="d">- <b>HD현대일렉트릭</b>(전력) — 증설 발표 + 50일선 +18%. 산업 축이 가장 확실, 대장.</p>
+<p class="d">- <b>삼성에스디에스</b>(보안·SI) — 은행 보안 예산 +60%, 오늘 +7%·50일선 +31%. 많이 올랐지만 대형 실적주.</p>
+<p class="d">- <b>코스맥스</b>(화장품 ODM) — 목표가 상향, 50일선 +20%.</p>
+<h3>산업 전환의 초입, 오늘 거래량이 붙은 곳</h3>
+<p class="d">- <b>한국단자</b>(차 커넥터 → 휴머노이드) — 오늘 +9.3%·거래량 2.9배, 본업 이익률 회복이 받침.</p>
+<p class="d">- <b>HK이노엔</b>(제약) — 일본·유럽 연속 계약, 내일 반영. 갭 상승이면 추격 대신 첫 눌림.</p>
+<p class="d">- <b>기가비스</b>(반도체 기판 장비) — ABF 병목, 50일선 위 복귀.</p>
+<h3>리포트는 좋은데 주가가 아직인 곳 (50일선 회복 확인 후)</h3>
+<p class="d">- ISC(테스트 소켓), KB금융·JB금융(은행), NAVER(AI 에이전트), 대덕전자(기판).</p>
+</div>
+<div class="note"><span class="nt">요약</span>산업 순서로 보면 ① 반도체 병목 ② 보안 ③ 전력 ④ 로봇 부품(차 부품 출신) ⑤ 대형 제약·로열티. 오늘 주가가 같이 움직인 건 ①②와 한국단자·LG전자. 은행·NAVER는 리포트만 좋다.</div>
+
+<div class="end">자료: DOC_POOL 텔레그램에 올라온 증권사 종목 리포트(12/11~12/17) 첫 장 요약·목표가, 네이버 금융 기사(12/17 18시까지), 주가는 12/17 종가. 목표가는 리포트 첫 장에서 읽었고 읽지 못한 것은 비워 두었습니다. 리포트 원문은 싣지 않습니다. 같은 날 정리: <a href="sector_post_process.html">반도체 후공정 - 최신 리포트 정리</a></div>
+</div>
+</body>
+</html>
