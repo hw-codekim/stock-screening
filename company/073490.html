@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIG아큐버 (073490) - 5G SA 전환·27년 주파수 경매의 품질 측정 장비 - 오늘의 시장</title>
+<style>
+/* Layout: 네이버 블로그 글 한 편처럼. 가운데 좁은 본문, ■ 소제목, 개조식 문장, 회색 테두리 표, 민트 형광펜 */
+:root{
+  --bg:#FFFFFF; --fg:#222222; --sub:#464646; --muted:#888888; --line:#E3E3E3; --cell:#F7F7F7;
+  --mark:#FFF3A3; --point:#444444; --warn:#D9534F;
+  --font:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  color-scheme:light;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.85}
+.post{max-width:760px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.cat{font-size:13px;color:var(--point)}
+h1{font-size:28px;font-weight:700;margin:6px 0 10px;line-height:1.4;text-wrap:balance}
+.meta{font-size:13px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+p{margin:0 0 4px;color:var(--sub)}
+.gap{height:22px}
+h2{font-size:19px;font-weight:700;margin:34px 0 10px;color:var(--fg)}
+h3{font-size:16px;font-weight:700;margin:18px 0 4px;color:var(--fg)}
+.d{padding-left:12px;text-indent:-12px}
+.m{background:linear-gradient(transparent 8%,var(--mark) 8%);font-weight:700;color:var(--fg);padding:0 2px}
+b{color:var(--fg)}
+.hr{width:120px;height:1px;background:#BBBBBB;margin:40px auto}
+.box{overflow-x:auto;margin:12px 0 6px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+th,td{border:1px solid #D6D6D6;padding:8px 10px;text-align:left;vertical-align:top;color:var(--sub)}
+th{background:var(--cell);color:var(--fg);font-weight:700;text-align:center}
+td.c{text-align:center;vertical-align:middle}
+th,td{word-break:keep-all;overflow-wrap:normal}
+th{white-space:nowrap}
+td .sm{font-size:12.5px;color:var(--muted)}
+.flow{font-size:15px;border:1px solid #D6D6D6;padding:14px 16px;margin:12px 0;line-height:2.1;color:var(--sub);overflow-x:auto}
+.flow span{white-space:nowrap}
+.flow .me{background:var(--mark);font-weight:700;color:var(--fg);padding:0 3px}
+.quote{border-left:3px solid #BBBBBB;padding:4px 0 4px 14px;margin:14px 0;color:var(--sub);font-size:15px}
+a{color:#1F6FA8;text-decoration:underline;word-break:break-all}
+.chart{border:1px solid #D6D6D6;padding:12px;margin:12px 0 6px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:500px;height:auto}
+.chart text{font-family:var(--font);font-size:12px;fill:#666666}
+.part{margin:44px 0 -18px;font-size:13px;font-weight:700;color:var(--point);letter-spacing:.5px;border-bottom:2px solid var(--point);padding-bottom:4px}
+.part span{font-weight:400;color:var(--muted);margin-left:6px}
+.note{background:#FFF9E6;border:1px dashed #E2C46B;padding:8px 12px;margin:14px 0 4px;font-size:14px;line-height:1.7;color:#5C4A16}
+.note .nt{display:block;font-size:12px;font-weight:700;color:#A67C00;margin-bottom:2px}
+.tog{display:inline-block;font-size:13px;color:var(--muted);margin:-14px 0 18px;cursor:pointer}
+body:has(#nt:not(:checked)) .note{display:none}
+.small{font-size:13px;color:var(--muted)}
+.end{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.topbar{max-width:760px;margin:0 auto;padding:14px 16px 0;display:flex;gap:18px;font-size:13px}
+.topbar a{color:#888;text-decoration:none}
+.topbar a:hover{color:#1F6FA8;text-decoration:underline}
+.quote{margin:6px 0 14px;padding:8px 12px;border-left:3px solid #444444;background:#F5F5F5;color:#555;font-style:italic;font-size:14px}
+.figrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}.figrow .fig{flex:1 1 30%;margin:0;min-width:150px}.figrow .fig p{font-size:12px;text-align:center;margin:4px 0 0;color:#888}
+.sec{margin:80px 0 4px;padding:16px 0 12px;border-top:4px solid #222;border-bottom:1px solid #222;font-size:25px;font-weight:700;color:#222;letter-spacing:-.3px}
+.sec .no{font-size:15px;color:#9A9A9A;margin-right:10px}
+.sec .ds{display:block;font-size:13.5px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:0}
+.subc{margin:44px 0 -18px;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#444}
+.subc::before{content:"";width:4px;height:16px;background:#E2A400}
+.subc::after{content:"";flex:1;border-bottom:1px dashed #C8C8C8}
+.toc{border:1px solid #D6D6D6;background:#FAFAFA;padding:10px 14px;margin:0 0 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.toc b{width:100%;font-size:13px;color:#666}
+.toc a{color:#333;text-decoration:none;border-bottom:1px solid #CCC}
+table.nv th{background:#F2F2F2;font-weight:700;color:#333;white-space:nowrap}
+table.nv td.r{text-align:right;white-space:nowrap}
+table.nv tr.tot td{background:#FAFAFA}
+.up{color:#D9534F}.dn{color:#2F6EBA}
+.hsm{font-size:13px;font-weight:400;color:var(--muted)}
+</style>
+<style>
+.pick{border:2px solid var(--point);padding:6px 16px 14px;margin:22px 0}
+.pick h3{margin-top:12px;color:var(--fg)}
+.fig{border:1px solid #D6D6D6;padding:10px;margin:12px 0 4px;background:#fff}
+.fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../company.html">← 기업분석 목록</a><a href="../index.html">오늘의 시장 홈</a></div>
+<div class="post">
+<div class="cat">기업분석 · 통신 시험·계측 장비 · LIG아큐버 (073490, 코스닥)</div>
+<h1>LIG아큐버(073490) - 5G 단독망(SA) 전환과 27년 주파수 경매의 품질 측정 장비 수혜. 연환산 영업이익 224억(사상 최대), 시가총액 3,590억</h1>
+<div class="toc"><b>목차</b><a href="#s01">01 산업분석</a><a href="#s02">02 통신장비 업체 비교</a><a href="#s03">03 기업개요</a><a href="#s04">04 기업분석</a><a href="#s05">05 투자 아이디어·리스크</a><a href="#s06">06 결론</a></div>
+
+<div class="sec" id="s01"><span class="no">01</span>산업분석<span class="ds">통신사 투자는 정체, 투자 '이벤트'는 집중</span></div>
+<div class="subc">수요</div>
+<h2>■ 무선 기지국 시장은 정체, 성장은 코어망·검증 쪽</h2>
+<p>글로벌 무선 기지국(RAN) 매출은 2021~2024년 약 90억 달러 감소한 뒤 2025년 바닥을 확인했다. Dell'Oro는 2026년 매출을 전년과 비슷한 수준으로, 2030년까지 연평균 성장률을 1%로 본다. 통신사 전체 설비투자가 다시 크게 늘어나는 국면은 아니다.</p>
+<p>투자 내용은 바뀌고 있다. 5G 초기에는 대부분의 통신사가 LTE 코어망을 그대로 쓰는 비단독망(NSA)으로 상용화했다. 네트워크 슬라이싱·초저지연 같은 5G 기능은 5G 전용 코어망을 쓰는 <b>단독망(SA)</b>에서만 구현된다. 5G SA에 투자하는 통신사는 2020년 61곳에서 2025년 11월 181곳으로 3배가 됐다. 같은 기간 5G 투자 사업자 전체는 412곳에서 649곳으로 1.6배 늘었다. 2026년 3월 말 SA 상용화 사업자는 95곳이고, 5G 서비스 중 SA 비중은 29%다.</p>
+<div class="fig"><img src="img/kirs_20260703_acuver_p14_sa_operators.png" alt="한국IR협의회 「매출 및 이익 성장 재개」(2026.07.03) p.14 글로벌 5G/5G SA 투자 사업자 수 (GSA)" loading="lazy"></div>
+<p class="small">출처: 한국IR협의회 기업리서치센터 「매출 및 이익 성장 재개」(2026.07.03) p.14 글로벌 5G/5G SA 투자 사업자 수 (GSA 자료) 원본</p>
+<p>SA 전환의 핵심은 기지국 교체가 아니라 <span class="m">LTE 코어망을 5G 전용 코어망으로 바꾸는 것</span>이다. 기존 5G 기지국·안테나·RF 장비는 대부분 그대로 쓴다. 투자는 코어망 장비·소프트웨어에 몰리고, 새 코어망이 제대로 도는지 확인하는 품질 검증·모니터링·최적화 장비가 뒤따른다.</p>
+<h2>■ 투자 순서 - 시험 장비가 먼저, 기지국은 나중</h2>
+<p>이동통신 투자는 표준화 → 주파수 할당 → 통신사 투자 결정 → 망 구축 → 최적화·운영 순서로 진행된다. 시험·계측 장비는 표준화와 단말 개발 단계에서 먼저 팔린다. 상용화 직전에는 코어망 검증 장비가, 상용화 이후에는 품질 측정·최적화 장비와 커버리지를 메우는 소형 기지국(스몰셀)이 들어간다.</p>
+<div class="flow"><span>표준화·단말 개발 (시험 장비·채널 에뮬레이터)</span> → <span>주파수 할당</span> → <span>코어망 구축 (코어 프로브·모니터링)</span> → <span>상용화·운영 (품질 측정·최적화)</span> → <span>커버리지 보강 (스몰셀)</span></div>
+<p class="small">자료: 한국IR협의회 「매출 및 이익 성장 재개」(2026.07.03) p.11, IBK투자증권 「정상화를 넘어선 도약의 시작」(2026.11.25) p.2 정리</p>
+
+<div class="subc">투자 이벤트</div>
+<h2>■ 2026~2027년 투자 이벤트 - 국내 SA 의무화, 미국 경매, 위성 직접통신</h2>
+<p>통신사 설비투자 총액은 정체지만, 2026~2027년에는 품질 검증·시험 장비 수요를 만드는 이벤트가 한국과 미국에 몰려 있다.</p>
+<p>국내는 정부가 의무로 정했다. 과기정통부는 2025년 12월 3G·LTE 주파수 370MHz를 통신 3사에 재할당하면서 <b>기존 5G 무선국을 2026년 말까지 SA 코어망에 연결</b>하도록 했다. 이후 새로 짓는 무선국도 SA로 구축해야 한다. 이행하지 않으면 시정명령 등 행정조치가 가능하다. 대가로 재할당 기준가격은 3.6조 원에서 약 5천억 원 깎은 3.1조 원이 됐다.</p>
+<div class="fig"><img src="img/ibk_20261125_acuver_p2_realloc.png" alt="IBK투자증권 「정상화를 넘어선 도약의 시작」(2026.11.25) p.2 그림 2. 2025년 12월 이동통신 주파수 재할당 조건" loading="lazy"></div>
+<p class="small">출처: IBK투자증권 「정상화를 넘어선 도약의 시작」(2026.11.25) p.2 그림 2 (과학기술정보통신부 보도자료) 원본</p>
+<div class="box"><table class="nv">
+<tr><th>지역</th><th>이벤트</th><th>규모 (현지 통화)</th><th>원화 환산</th><th>시기</th><th>수요가 생기는 장비</th></tr>
+<tr><td>한국</td><td>3G·LTE 370MHz 재할당, 대가로 5G SA 의무</td><td>재할당 대가 3.1조 원<br><span class="sm">(기준가 3.6조에서 약 5천억 할인)</span></td><td class="r">3.1조</td><td>2026년 말까지 SA 코어 연동</td><td>코어 프로브, 품질 측정</td></tr>
+<tr><td>한국</td><td>5G 추가 주파수 공급 검토<br><span class="sm">(3.7~4.0GHz 300MHz 거론)</span></td><td>미정</td><td class="r">-</td><td>5G 재할당 2028년, 정책은 2027년 정리 예상</td><td>단말 시험, 스몰셀</td></tr>
+<tr><td>미국</td><td>Upper C-band 경매(Auction 115)<br><span class="sm">3.98~4.14GHz 160MHz, 면허 3,248개</span></td><td>직전 C-band 경매(2021) 낙찰 총액 약 811억 달러</td><td class="r">약 109조<br><span class="sm">(직전 경매 기준)</span></td><td>2027.4.27 입찰 시작, 법정 기한 7.4</td><td>단말·기지국 시험, 망 최적화</td></tr>
+<tr><td>미국</td><td>SpaceX, EchoStar 주파수 인수<br><span class="sm">AWS-4·H블록, 이후 3.45GHz·600MHz 추가</span></td><td>약 170억 달러 (1차)</td><td class="r">약 23조</td><td>2026.5 FCC 승인</td><td>위성-단말 직접통신(D2D) 시험</td></tr>
+<tr><td>미국</td><td>AT&amp;T 오픈랜 전환</td><td>5년간 140억 달러</td><td class="r">약 19조</td><td>무선 트래픽 70% 오픈랜 전환 목표</td><td>다중 벤더 연동 시험</td></tr>
+</table></div>
+<p class="small">자료: 과기정통부(2025.12.10), FCC(Upper C-band 규칙 2026.7.22 채택, Auction 115 일정), EchoStar IR(2025.9.8), FCC 승인 명령(2026.5.12), 미래에셋증권 「예상보다 빠른 실적 턴어라운드」(2026.07.24) p.5. 환율 1달러=1,345원. 미국 경매 금액은 새 경매 예상치가 아니라 2021년 C-band 경매(Auction 107) 실적이다.</p>
+<p>미국은 주파수 경매가 핵심이다. Upper C-band 입찰은 <b>2027년 4월 27일</b> 시작한다. 기존 C-band(3.7~3.98GHz)와 합치면 3.70~4.14GHz의 440MHz가 연속 대역이 된다. 새 대역이 열리면 단말 제조사와 장비사는 출시 전에 시험을 해야 하고, 통신사는 망을 깐 뒤 품질을 측정해야 한다. 위성 쪽에서는 SpaceX가 자체 주파수를 확보해 위성-휴대폰 직접통신(D2D)을 키우고 있다. 위성 통신은 지연시간(왕복 500~1,500km), 도플러 효과, 잦은 핸드오버 때문에 실험실에서 모의 시험을 하는 수요가 지상망보다 많다.</p>
+<p>6G는 국제 표준이 2028~2029년, 상용화가 2030년 전후로 예상된다. 지금은 연구개발 단계다. 7~24GHz 어퍼미드(FR3) 대역이 후보로 검토되고 있어, 표준화 단계에서 시험 장비 수요가 먼저 생긴다.</p>
+
+<div class="subc">제품</div>
+<h2>■ 제품 종류 - 품질 측정·코어 모니터링·시험·스몰셀</h2>
+<div class="box"><table>
+<tr><th>제품</th><th>하는 일</th><th>팔리는 시점</th><th>해외 주력사</th><th>국내 상장사</th></tr>
+<tr><td><b>무선망 최적화</b><br><span class="sm">(드라이브 테스트)</span></td><td>단말로 전파 품질·음영 지역을 측정하고 분석</td><td>망 구축 이후 상시, 새 주파수 개통 시 급증</td><td>Keysight(Nemo), Rohde &amp; Schwarz(ROMES·QualiPoc), Infovista(TEMS)</td><td>-</td></tr>
+<tr><td><b>코어망 모니터링</b><br><span class="sm">(프로브·빅데이터)</span></td><td>코어망 트래픽을 실시간 수집해 장애 진단</td><td>SA 코어 구축 직후</td><td>NetScout, Viavi</td><td>-</td></tr>
+<tr><td><b>통신 T&amp;M</b><br><span class="sm">(채널 에뮬레이터·기지국 계측)</span></td><td>실험실에서 실제 망 환경을 모의, 기지국 유지보수</td><td>표준화·단말 개발, 위성(NTN) 시험</td><td>Keysight(2025년 Spirent 인수), Rohde &amp; Schwarz, Anritsu, Viavi</td><td>-</td></tr>
+<tr><td><b>스몰셀</b></td><td>실내·음영 지역을 메우는 초소형 기지국</td><td>상용화 이후 커버리지·용량 보강</td><td>Nokia, Ericsson, Airspan</td><td>쏠리드(중계기·인빌딩)</td></tr>
+</table></div>
+<p class="small">자료: 각 사 제품 소개, 한국IR협의회 「매출 및 이익 성장 재개」(2026.07.03) p.15 정리. 측정·시험 장비는 대량 생산이 아니라 통신사 요구에 맞춘 주문형이라 재고 부담이 낮고, 통신사·칩셋 인증 이력이 진입장벽이다.</p>
+<p>장비 업체 매출과 함께 볼 지표는 ① 글로벌 RAN 매출(Dell'Oro 분기 발표), ② 5G SA 상용화 사업자 수(GSA), ③ 국내외 주파수 경매 일정·낙찰액, ④ 통신 3사 설비투자 가이던스다. 원재료 가격은 매입액 대부분이 반도체 유통 상품이라 장비 마진에 주는 영향이 작다(04장 판가·원가 참조).</p>
+
+<div class="sec" id="s02"><span class="no">02</span>통신장비 업체 비교<span class="ds">수혜가 어디로 가는가와 투자 매력도</span></div>
+<div class="subc">국내</div>
+<h2>■ 국내 SA 전환 수혜 - 기지국·RF가 아니라 품질관리·스몰셀</h2>
+<p>한국IR협의회는 국내 SA 전환의 직접 수혜를 코어망(삼성전자·에릭슨·노키아), 품질관리·망 최적화·계측, 스몰셀·실내망으로 나눴다. 기지국과 RF·안테나는 기존 장비를 다시 쓰므로 직접 수혜가 제한적이라고 봤다.</p>
+<div class="fig"><img src="img/kirs_20260703_acuver_p15_sa_valuechain.png" alt="한국IR협의회 「매출 및 이익 성장 재개」(2026.07.03) p.15 국내 5G SA 전환에 따른 통신장비 밸류체인별 변화" loading="lazy"></div>
+<p class="small">출처: 한국IR협의회 기업리서치센터 「LIG아큐버 - 매출 및 이익 성장 재개」(2026.07.03) p.15 원본</p>
+<p class="d">· <b>쏠리드</b>: 중계기·인빌딩·오픈랜 무선장비. 26E 매출 3,238억, 영업이익률 9.6%. 국내 실내망 수혜.</p>
+<p class="d">· <b>RFHIC</b>: GaN RF 반도체·전력증폭기. 통신 외 방산 레이더 매출이 크다. 27E 영업이익률 23.5%로 업종 최고 수준.</p>
+<p class="d">· <b>케이엠더블유</b>: 기지국 RF·안테나. 26E 적자, 27E 영업이익 537억 회복 전망. 기지국 하드웨어 투자에 민감하다.</p>
+<p class="d">· <b>오이솔루션</b>: 광트랜시버. 무선 기지국용 매출에 데이터센터 광통신 기대가 더해졌다.</p>
+<div class="subc">해외</div>
+<h2>■ 해외 시험·계측 업체</h2>
+<p class="d">· <b>Keysight</b>(미국): 시험·계측 세계 1위. 2025년 Spirent를 인수해 네트워크 시험·보증까지 넓혔다. 시가총액 약 561억 달러(약 75조 원), 선행 PER 19.2배, 영업이익률 23.8%.</p>
+<p class="d">· <b>Viavi</b>(미국): 네트워크 시험·모니터링. 시가총액 약 90억 달러(약 12.1조 원), 선행 PER 16.1배.</p>
+<p class="d">· <b>Anritsu</b>(일본): 단말·기지국 시험기. 시가총액 약 3,215억 엔(약 2.7조 원), 지난 실적 기준 PER 22.2배.</p>
+<p class="d">· <b>Rohde &amp; Schwarz</b>(독일, 비상장), <b>Infovista</b>(프랑스, 비상장): 드라이브 테스트·품질 측정 경쟁사.</p>
+<p class="small">자료: Yahoo Finance(2026.12.18 조회), 환율 1달러=1,345원, 100엔=830원.</p>
+<div class="subc">비교</div>
+<h2>■ LIG아큐버의 진입장벽</h2>
+<p class="d">· <b>26년 업력과 통신사 레퍼런스</b>: 2000년 무선망 최적화 장비로 시작해 2G~5G까지 국내외 통신사·장비사에 공급했다. 해외 판매법인 Accuver가 미국·일본·영국·폴란드·홍콩·중국에 있다.</p>
+<p class="d">· <b>특허 246건</b>(국내 155, 해외 91), 출원 중 43건.</p>
+<p class="d">· <b>측정부터 스몰셀까지 한 회사</b>: 시험(T&amp;M) → 코어 검증(Big Data) → 운영 최적화 → 스몰셀까지 투자 순서 전체에 제품이 있다. 국내 상장사 중 같은 구성은 없다.</p>
+<p class="d">· <b>점유율 상승</b>: 하나증권은 최근 실적 개선이 업황보다 중국 장비 규제와 경쟁사 기술·영업력 약화에 따른 점유율 상승에서 나왔다고 해석했다(2026.11.17).</p>
+<h2>■ 업체 비교 - 투자 매력도</h2>
+<div class="box"><table class="nv">
+<tr><th>회사</th><th>SA 전환 위치</th><th>시가총액</th><th>27E PER</th><th>27E 영업이익률</th><th>특징</th></tr>
+<tr><td><b>LIG아큐버</b></td><td>품질 측정·코어 검증·스몰셀</td><td class="r">3,590억</td><td class="r"><b>17.1배</b></td><td class="r">11.2%</td><td>SA 직접 수혜, 매출 45%는 저마진 반도체 유통</td></tr>
+<tr><td>쏠리드</td><td>스몰셀·실내망</td><td class="r">6,264억</td><td class="r">12.8배</td><td class="r">13.0%</td><td>실내망 수혜, 가장 낮은 배수</td></tr>
+<tr><td>RFHIC</td><td>RF 부품(제한적)</td><td class="r">2.16조</td><td class="r">26.4배</td><td class="r">23.5%</td><td>방산 레이더 비중 큼</td></tr>
+<tr><td>케이엠더블유</td><td>RF·안테나(제한적)</td><td class="r">1.04조</td><td class="r">20.5배</td><td class="r">19.6%</td><td>26E 적자, 회복 기대 선반영</td></tr>
+<tr><td>오이솔루션</td><td>광트랜시버</td><td class="r">3,342억</td><td class="r">28.8배</td><td class="r">11.5%</td><td>26E 적자</td></tr>
+<tr><td>Keysight</td><td>시험·계측</td><td class="r">약 75조</td><td class="r">19.2배<br><span class="sm">(선행)</span></td><td class="r">23.8%<br><span class="sm">(지난 실적)</span></td><td>글로벌 1위</td></tr>
+<tr><td>Viavi</td><td>시험·모니터링</td><td class="r">약 12.1조</td><td class="r">16.1배<br><span class="sm">(선행)</span></td><td class="r">14.9%<br><span class="sm">(지난 실적)</span></td><td>코어·광 모니터링</td></tr>
+</table></div>
+<p class="small">자료: 국내는 FnGuide 컨센서스와 2026.12.18 시가총액(27E PER = 시가총액 ÷ 27E 순이익), 해외는 Yahoo Finance 선행 PER.</p>
+<div class="fig"><img src="img/hana_20260421_acuver_p2_pbr_peers.png" alt="하나증권 「5G SA 시대 돌입, 늦게 오른 만큼 많이 오를 것」(2026.04.21) p.2 도표 3 국내 통신장비 업체 PBR 비교" loading="lazy"></div>
+<p class="small">출처: 하나증권 「5G SA 시대 돌입, 늦게 오른 만큼 많이 오를 것」(2026.04.21) p.2 도표 3 원본. 4월 기준이며 현재 PBR은 2.06배.</p>
+<p>국내 통신장비 4곳(쏠리드·RFHIC·케이엠더블유·오이솔루션)의 27E PER 중앙값은 23.5배다. 그중 <b>LIG아큐버가 가장 매력적</b>이다. SA 전환의 직접 수혜 구간(품질 측정·코어 검증·스몰셀)에 모두 제품이 있는데, 27E PER 17.1배로 중앙값보다 27% 낮다. 기지국·RF 업체처럼 하드웨어 교체 사이클을 기다릴 필요도 없다. 쏠리드가 배수는 더 낮지만 수혜가 스몰셀 하나에 한정된다. 할인 요인은 매출의 45%를 차지하는 저마진 반도체 유통(03장)과 불규칙한 대형 납품(04장)이다.</p>
+
+<div class="sec" id="s03"><span class="no">03</span>기업개요<span class="ds">시세·주주·사업</span></div>
+<div class="subc">시세·주주</div>
+<h2>■ 시세 및 주주현황 <span class="hsm">[기준: 2026.12.18]</span></h2>
+<div class="box"><table class="nv">
+<tr><th>주가 / 전일대비</th><td>47,200원 / <span class="up">+1.1%</span></td><th>52주 최고 / 최저</th><td>62,500원 / 21,800원</td></tr>
+<tr><th>시가총액</th><td><b>3,600억원</b></td><th>거래량 / 거래대금</th><td>183,480주 / 87억원</td></tr>
+<tr><th>발행주식수 / 유동비율</th><td>7,602,957주 / 69.8%</td><th>외국인지분율</th><td>9.19%</td></tr>
+<tr><th>수익률 (1M / 3M / 6M / 1Y)</th><td colspan="3"><span class="up">+45.7%</span> / <span class="up">+45.9%</span> / <span class="up">+50.1%</span> / <span class="up">+114.1%</span></td></tr>
+<tr><th>PER (TTM / 선행)</th><td>18.89배 / 17.1배 (27E)</td><th>PBR / 배당수익률</th><td>2.06배 / 0.21%</td></tr>
+<tr><th>베타 (6개월, 코스닥)</th><td colspan="3">1.17</td></tr>
+</table></div>
+<div class="box"><table class="nv">
+<tr><th>주요주주</th><th>관계</th><th>보유주식수</th><th>지분율</th><th>기준일</th></tr>
+<tr><td>㈜엘아이지</td><td>최대주주</td><td class="r">2,281,154</td><td class="r">30.00%</td><td class="c">2026-09-30</td></tr>
+<tr><td>곽영수</td><td>계열회사 임원</td><td class="r">4,800</td><td class="r">0.06%</td><td class="c">2026-09-30</td></tr>
+<tr><td>허순재</td><td>계열회사 임원</td><td class="r">3,000</td><td class="r">0.04%</td><td class="c">2026-09-30</td></tr>
+<tr><td>조상열</td><td>계열회사 임원</td><td class="r">3,000</td><td class="r">0.04%</td><td class="c">2026-09-30</td></tr>
+<tr><td>유민호</td><td>계열회사 임원</td><td class="r">1,035</td><td class="r">0.01%</td><td class="c">2026-09-30</td></tr>
+<tr><td>신익현</td><td>계열회사 임원</td><td class="r">200</td><td class="r">0.00%</td><td class="c">2026-09-30</td></tr>
+<tr><td>천종필</td><td>계열회사 임원</td><td class="r">0</td><td class="r">0.00%</td><td class="c">2026-09-30</td></tr>
+<tr class="tot"><td colspan="3">최대주주 등 합계</td><td class="r"><b>30.16%</b></td><td></td></tr>
+</table></div>
+<p class="small">자료: KRX·우리 시세 데이터, DART 정기보고서. 유동비율 = 100 - 최대주주 등 지분. 베타는 코스닥 지수 대비 일간 수익률 기준.</p>
+<h2>■ 내부자 매매·오버행</h2>
+<p class="d">· <b>최대주주 ㈜LIG 30.0%</b>(LIG그룹 지주사). 2020년 11월 LIG넥스원이 최대주주가 되면서 그룹에 편입됐고, 2022년 지주사 ㈜LIG로 바뀌었다. 2026년 3월 이노와이어리스에서 LIG아큐버로 사명을 변경했다.</p>
+<p class="d">· <b>2026년 내부자 매매는 매수 2건뿐</b>: 계열사 임원 유민호(2/19)와 허순재(4/30, 3,000주)의 장내매수다. 매도는 없다.</p>
+<p class="d">· <b>전환사채·신주인수권부사채 없음, 자기주식 없음.</b> 2023년 1월 제3자배정 유상증자(86.6만 주, 주당 30,450원, 264억, 1년 보호예수)는 2024년 1월에 보호예수가 끝났다.</p>
+<p class="d">· 대차잔고 25.8만 주(발행주식의 3.4%, 12/17)로 공매도 대기 물량은 크지 않다. 신용잔고율은 12/7 1.36%에서 12/15 2.54%로 2배 가까이 늘었다.</p>
+<h2>■ 자금 조달 - 순현금 약 280억, 대신 운전자본이 늘었다</h2>
+<p>2026년 9월 말 현금 533억에 단기 금융자산 30억이 있고, 단기차입금은 280억(25년 말 200억)이다. <b>순현금은 약 280억</b>(주당 약 3,700원)이다. 외부 자금 조달 계획은 없다.</p>
+<p>최근 2년 동안 M&amp;A로 사업을 넓혔다. 2024년 1월 차량용 반도체 유통사 명성라이픽스 지분 90%를 391억에 현금으로 인수했다(이후 잔여 지분까지 취득해 비지배지분이 0). V2X 시험 솔루션 업체 웨이티즈도 자회사로 두고 있다. 2025년 3월에는 스몰셀 자회사 큐셀네트웍스를 소규모합병으로 흡수했다(신주 발행 없음).</p>
+<div class="subc">펀더멘털</div>
+<h2>■ 펀더멘털</h2>
+<div class="box"><table class="nv">
+<tr><th>(억 원, 원, 배, %)</th><th>2023</th><th>2024</th><th>2025</th><th>2026E</th><th>2027E</th><th>2028E</th></tr>
+<tr><td>매출액</td><td class="r">1,374</td><td class="r">1,897</td><td class="r">1,861</td><td class="r">2,460</td><td class="r">2,979</td><td class="r">3,376</td></tr>
+<tr><td>영업이익</td><td class="r">103</td><td class="r">24</td><td class="r">-11</td><td class="r">220</td><td class="r">335</td><td class="r">413</td></tr>
+<tr><td>당기순이익</td><td class="r">108</td><td class="r">29</td><td class="r">-12</td><td class="r">151</td><td class="r">210</td><td class="r">337</td></tr>
+<tr><td>영업이익률</td><td class="r">7.5%</td><td class="r">1.3%</td><td class="r">-0.6%</td><td class="r">8.9%</td><td class="r">11.2%</td><td class="r">12.2%</td></tr>
+<tr><td>ROE</td><td class="r">7.3%</td><td class="r">1.5%</td><td class="r">-0.7%</td><td class="r">9.7%</td><td class="r">12.5%</td><td class="r">13.8%</td></tr>
+<tr><td>부채비율</td><td class="r">31.9%</td><td class="r">35.7%</td><td class="r">36.4%</td><td class="r">-</td><td class="r">-</td><td class="r">-</td></tr>
+<tr><td>EPS</td><td class="r">1,430</td><td class="r">333</td><td class="r">-158</td><td class="r">2,249</td><td class="r">3,446</td><td class="r">4,419</td></tr>
+<tr><td>BPS</td><td class="r">21,824</td><td class="r">22,269</td><td class="r">21,991</td><td class="r">24,307</td><td class="r">27,664</td><td class="r">32,010</td></tr>
+<tr><td>PER</td><td class="r">18.5</td><td class="r">62.1</td><td class="r">-142.1</td><td class="r">21.1</td><td class="r">13.7</td><td class="r">10.7</td></tr>
+<tr><td>PBR</td><td class="r">1.21</td><td class="r">0.93</td><td class="r">1.02</td><td class="r">1.95</td><td class="r">1.71</td><td class="r">1.48</td></tr>
+<tr><td>주당배당금</td><td class="r">350</td><td class="r">120</td><td class="r">100</td><td class="r">100</td><td class="r">-</td><td class="r">-</td></tr>
+</table></div>
+<p class="small">자료: DART 연결, 추정 연도는 FnGuide 컨센서스. 추정 연도 PER·PBR은 현재가 47,350원 기준.</p>
+<div class="subc">사업·제품</div>
+<h2>■ 사업 개요</h2>
+<p>보고 부문은 이동통신과 오토모티브 둘이다. 2026년 1~3분기 누적 매출 1,865억 중 이동통신이 1,032억(55%), 오토모티브가 833억(45%)이다. 영업이익은 <b>이동통신 110억(이익률 10.7%), 오토모티브 42억(5.1%)</b>이다. 이익은 대부분 이동통신에서 나온다.</p>
+<div class="box"><table class="nv">
+<tr><th>제품군</th><th>1~3Q26 누적</th><th>비중</th><th>3Q25</th><th>2Q26</th><th>3Q26</th><th>3Q YoY</th></tr>
+<tr><td>Big Data (코어 프로브)</td><td class="r">389억</td><td class="r">20.9%</td><td class="r">25</td><td class="r">62</td><td class="r"><b>312</b></td><td class="r"><span class="up">+1,143%</span></td></tr>
+<tr><td>무선망 최적화</td><td class="r">284억</td><td class="r">15.2%</td><td class="r">92</td><td class="r">82</td><td class="r">98</td><td class="r"><span class="up">+6%</span></td></tr>
+<tr><td>스몰셀</td><td class="r">137억</td><td class="r">7.3%</td><td class="r">51</td><td class="r">93</td><td class="r">12</td><td class="r"><span class="dn">-77%</span></td></tr>
+<tr><td>방산</td><td class="r">106억</td><td class="r">5.7%</td><td class="r">9</td><td class="r">49</td><td class="r">50</td><td class="r"><span class="up">+488%</span></td></tr>
+<tr><td>통신 T&amp;M</td><td class="r">33억</td><td class="r">1.8%</td><td class="r">10</td><td class="r">11</td><td class="r">4</td><td class="r"><span class="dn">-63%</span></td></tr>
+<tr><td>용역·기타</td><td class="r">83억</td><td class="r">4.5%</td><td class="r">10</td><td class="r">19</td><td class="r">26</td><td class="r"><span class="up">+169%</span></td></tr>
+<tr><td>오토모티브 (반도체 유통·V2X)</td><td class="r">833억</td><td class="r">44.7%</td><td class="r">219</td><td class="r">323</td><td class="r">273</td><td class="r"><span class="up">+24%</span></td></tr>
+<tr class="tot"><td><b>합계</b></td><td class="r"><b>1,865억</b></td><td class="r">100%</td><td class="r">416</td><td class="r">637</td><td class="r"><b>774</b></td><td class="r"><span class="up">+86%</span></td></tr>
+</table></div>
+<p class="small">자료: DART 2026년 3분기보고서 매출실적·부문 정보(연결). 분기 값은 억 원.</p>
+<h2>■ 제품 라인업</h2>
+<div class="box"><table>
+<tr><th>제품군</th><th>대표 제품</th><th>내용</th></tr>
+<tr><td>무선망 최적화</td><td>XCAL, XCAP, Diagnostic Monitor</td><td>단말 칩셋 로그로 무선 품질을 측정하는 장비와 분석 소프트웨어</td></tr>
+<tr><td>Big Data</td><td>AEGIS(코어 프로브), AEGIS-O, XDV·XDB, VQML</td><td>코어망 트래픽 실시간 수집·장애 진단. AEGIS-O는 오픈랜 장비 간 호환성 평가</td></tr>
+<tr><td>통신 T&amp;M</td><td>XCAT 채널 에뮬레이터, <b>XCAT-SPACE</b>, Optic Master</td><td>실험실 망 모의 시험. XCAT-SPACE는 저궤도 위성-단말 직접통신(NTN·D2D) 시험용</td></tr>
+<tr><td>스몰셀</td><td>4G·5G 스몰셀, QEMS(관리 시스템)</td><td>일본 소프트뱅크·NTT도코모·라쿠텐, 국내 LG유플러스 공급. 외주 생산</td></tr>
+<tr><td>방산</td><td>전자전 신호처리·수신 플랫폼, 위성 탑재체 제어기, 지상시험장비(EGSE)</td><td>주 고객 LIG D&amp;A. 2026년부터 미사일 신호처리·MRO, 중동 수출용 함대공유도탄 SW 개조 참여</td></tr>
+<tr><td>오토모티브</td><td>명성라이픽스(차량용 반도체 유통), 웨이티즈(V2X 시험)</td><td>MPS·Microchip 칩을 현대모비스 등에 공급. 웨이티즈 매출은 25년 15억</td></tr>
+</table></div>
+<p class="small">자료: DART 3분기보고서, 한국IR협의회(2026.07.03) p.5~9, 대신증권 「통신에서 방산, 우주까지. 성장 싸이클 진입」(2026.09.14) p.6</p>
+<h2>■ 투자 순서에서의 위치</h2>
+<div class="flow"><span class="me">표준화·단말 개발 (XCAT·XCAT-SPACE)</span> → <span>주파수 할당</span> → <span class="me">코어망 구축 (AEGIS 코어 프로브)</span> → <span class="me">상용화·운영 (XCAL 최적화)</span> → <span class="me">커버리지 보강 (스몰셀)</span></div>
+<p>01장의 투자 순서 다섯 단계 중 주파수 할당을 뺀 네 단계에 제품이 있다. 2026년 3분기 실적은 이 중 세 번째 단계(코어 구축)에서 나왔다. IBK투자증권은 그다음 단계인 운영 최적화와 스몰셀 매출이 2027년부터 이어진다고 본다.</p>
+
+<div class="sec" id="s04"><span class="no">04</span>기업분석<span class="ds">재무·수주·고객·전망</span></div>
+<div class="subc">재무</div>
+<h2>■ 재무 - 매출·연환산·현금흐름</h2>
+<div class="fig"><img src="img/acuver_ch_annual.png" alt="LIG아큐버 연간 매출·영업이익과 컨센서스" loading="lazy"></div>
+<div class="fig"><img src="img/acuver_ch_trend.png" alt="LIG아큐버 분기 매출·영업이익과 연환산 추이" loading="lazy"></div>
+<h3>이익률</h3>
+<div class="fig"><img src="img/acuver_ch_margin.png" alt="LIG아큐버 분기 매출총이익률·영업이익률, 연환산 영업이익률" loading="lazy"></div>
+<h3>현금흐름</h3>
+<div class="fig"><img src="img/acuver_ch_cashflow.png" alt="LIG아큐버 OCF·CAPEX·FCF" loading="lazy"></div>
+<div class="box"><table class="nv">
+<tr><th>(억 원)</th><th>2023</th><th>2024</th><th>2025</th><th>연환산</th></tr>
+<tr><td>영업현금흐름(OCF)</td><td class="r">47</td><td class="r">180</td><td class="r">-85</td><td class="r">-41</td></tr>
+<tr><td>설비투자(CAPEX)</td><td class="r">22</td><td class="r">71</td><td class="r">13</td><td class="r">27</td></tr>
+<tr><td>잉여현금흐름(FCF)</td><td class="r">25</td><td class="r">110</td><td class="r">-98</td><td class="r">-68</td></tr>
+</table></div>
+<p>연환산 매출은 2,483억으로 사상 최대다. 직전 고점은 2024년 3분기의 1,935억이다. 연환산 영업이익 224억도 직전 5G 투자기(2019년 154억)를 넘어섰다. 26년 2분기부터 두 분기 연속 흑자인데, 1분기 적자·4분기 대규모 흑자라는 계절성은 남아 있다(25.1Q -48억 → 25.4Q 78억).</p>
+<p>이익률 개선은 매출총이익률보다 <b>판관비율 하락</b>에서 나왔다. 3분기 매출총이익률은 25.0%로 2분기(26.6%)보다 낮았지만, 판관비율은 25년 3분기 26.4%에서 12.9%로 떨어졌다. 판관비는 분기 100~110억으로 거의 고정이어서 매출이 늘면 이익이 크게 늘어나는 구조다.</p>
+<p>현금흐름은 아직 약하다. 연환산 영업현금흐름은 -41억이다. 25년 말 대비 매출채권이 458억에서 666억으로 208억, 재고가 301억에서 471억으로 170억 늘었다. 3분기에 몰린 대형 납품 대금이 4분기에 들어오는지가 확인 지점이다.</p>
+<div class="subc">판가·원가</div>
+<h2>■ 가동률·판가·원가</h2>
+<p>자체 생산은 경기 성남 공장 한 곳이다. 무선망 최적화·Big Data·T&amp;M 하드웨어만 직접 만들고 스몰셀·방산·오토모티브는 외주 생산이다. 3분기 평균 가동률은 75.6%(무선망 최적화 80.5%, T&amp;M 75.1%, Big Data 31.0%)다. Big Data는 소프트웨어 비중이 높아 가동률이 낮아도 매출이 크게 나온다. 증설 계획은 없다.</p>
+<div class="box"><table class="nv">
+<tr><th>주요 원재료 (평균 구매단가, 원)</th><th>2024</th><th>2025</th><th>1~3Q26</th></tr>
+<tr><td>IC</td><td class="r">10,018</td><td class="r">11,852</td><td class="r">11,799</td></tr>
+<tr><td>Case</td><td class="r">1,015,377</td><td class="r">194,039</td><td class="r">106,126</td></tr>
+<tr><td>Cable</td><td class="r">46,044</td><td class="r">32,101</td><td class="r">217,581</td></tr>
+<tr><td>Connector</td><td class="r">8,897</td><td class="r">5,600</td><td class="r">1,086</td></tr>
+</table></div>
+<p class="small">자료: DART 2026년 3분기보고서. 1~3분기 원재료 매입 423억 중 IC·Case·Cable·Connector는 3.4%(14억)이고, 96.6%는 '기타'(주로 오토모티브 유통 반도체)다. 주문형 다품종 소량이라 품목 단가 변동은 의미가 작다.</p>
+<p>원재료 가격보다 마진을 좌우하는 것은 <b>제품 구성</b>이다. IBK투자증권은 Big Data를 하드웨어와 소프트웨어를 함께 파는 고마진 제품으로 본다. 오토모티브 유통은 부문 이익률이 5.1%다. 따라서 Big Data·시험장비 매출 비중이 이익률을 결정한다.</p>
+<div class="subc">인력</div>
+<h2>■ 직원 수 증감</h2>
+<div class="fig"><img src="img/acuver_ch_employees.png" alt="LIG아큐버 직원 수와 1인당 매출" loading="lazy"></div>
+<p>직원 수는 2025년 446명으로 늘었는데, 큐셀네트웍스 합병(2025.3) 영향이다. 2026년 6월 430명으로 줄어드는 동안 1인당 연환산 매출은 4.2억에서 5.8억으로 올랐다. 인력을 늘리지 않고 매출이 늘고 있다.</p>
+<div class="subc">수주</div>
+<h2>■ 2026년 수주 - 공시 1건, 291.8억 (25년 매출의 15.7%)</h2>
+<div class="box"><table class="nv">
+<tr><th>No</th><th>계약내용</th><th>계약상대방</th><th>계약금</th><th>대금지급조건</th><th>시작일</th><th>종료일</th></tr>
+<tr><td class="c">1</td><td>Core Probe 공급 (Big Data, 자체·외주 생산)</td><td>㈜LG유플러스</td><td class="r">291.8억<br><span class="sm">(25년 매출 대비 15.7%)</span></td><td class="c">선급금 없음</td><td class="c">2026-09-03</td><td class="c">2027-03-31</td></tr>
+</table></div>
+<p class="small">자료: DART 단일판매·공급계약체결(2026.09.03). 정정 공시 없음. 정기보고서의 수주상황은 '해당사항 없음'으로, 수주잔고는 공시하지 않는다.</p>
+<p>이 계약은 2027년 3월까지 납품이 예정돼 있어 4분기~1분기 매출로 잡힌다. IBK투자증권은 공시되지 않은 소규모 계약까지 합쳐 <b>2027년 상반기까지 Big Data 매출 400~500억</b>을 예상한다.</p>
+<div class="subc">3Q26 실적</div>
+<h2>■ 3Q26 실적 - 매출 774억(+86%), 영업이익 93억. LG유플러스 코어 프로브 일괄 납품</h2>
+<p>3분기 매출 774억(+86% YoY), 영업이익 93억(영업이익률 12.0%)으로 두 분기 연속 시장 예상을 넘었다. 4월 하나증권 추정치(매출 604억·영업이익 55억)보다 매출이 28%, 이익이 69% 많았다.</p>
+<p class="d">· <b>Big Data 312억(전년 25억)</b>: IBK투자증권에 따르면 LG유플러스가 SA 전용 코어망을 구축하면서 상반기에 수주한 코어 프로브를 3분기에 한꺼번에 납품해 약 300억이 잡혔다. 지역별로 보면 3분기 국내 매출이 617억(전년 259억)으로 늘었고 해외는 156억(전년 157억)으로 그대로였다. 국내 대형 납품이었다는 해석과 맞는다.</p>
+<p class="d">· <b>스몰셀 12억(-77%)·T&amp;M 4억(-63%)</b>: 2분기 93억이던 스몰셀이 급감했다. 3분기 일본 매출은 26억으로 2분기(1~2Q 누적 119억)보다 크게 줄었다.</p>
+<p class="d">· <b>방산 50억(+488%)</b>: 두 분기 연속 50억 안팎을 유지했다.</p>
+<div class="fig"><img src="img/daishin_20260914_acuver_p3_segment_region.png" alt="대신증권 「통신에서 방산, 우주까지. 성장 싸이클 진입」(2026.09.14) p.3 그림 2 사업부문별 매출액 추이, 그림 3 지역별 매출액 추이" loading="lazy"></div>
+<p class="small">출처: 대신증권 「통신에서 방산, 우주까지. 성장 싸이클 진입」(2026.09.14) p.3 그림 2·3 원본. 2024년부터 오토모티브(연보라)가 더해지며 국내 비중이 커졌다.</p>
+<div class="subc">고객</div>
+<h2>■ 고객 - 국내·해외</h2>
+<p>주요 매출처는 현대모비스, LG유플러스, 휴맥스네트웍스, LIG D&amp;A, Truly Opto다. 5대 매출처 비중은 2025년 47.2%에서 2026년 1~3분기 57.5%로 높아졌다. 1~3분기 국가별 매출은 국내 68.9%, 미국 8.3%, 일본 7.8%, 기타 15.0%다.</p>
+<p class="d">· <b>국내</b>: LG유플러스가 핵심이다. Big Data·시험장비·스몰셀을 모두 산다. SKT는 SA 전환을 대규모 외부 투자 없이 진행 중이고, KT는 2021년에 이미 SA로 구축했다(IBK). 방산은 LIG D&amp;A가 주 고객이며 KAI 등으로 넓히고 있다.</p>
+<p class="d">· <b>해외</b>: 스몰셀은 일본 소프트뱅크·NTT도코모(과거 라쿠텐), 시험장비는 삼성·애플 등 단말 제조사와 미국·유럽 통신사가 고객이다(하나증권). SpaceX에 시험장비를 납품한 이력이 있다(IBK·미래에셋).</p>
+<div class="subc">전망</div>
+<h2>■ 전망 - 27년 영업이익 286~461억, 증권사 간 차이 1.6배</h2>
+<div class="box"><table class="nv">
+<tr><th>증권사 (날짜)</th><th>26E 매출</th><th>26E 영업이익</th><th>27E 매출</th><th>27E 영업이익</th><th>27E 순이익</th></tr>
+<tr><td>미래에셋 (11/16)</td><td class="r">2,673</td><td class="r">251</td><td class="r">3,387</td><td class="r"><b>461</b></td><td class="r">320</td></tr>
+<tr><td>하나 (11/17)</td><td class="r">2,626</td><td class="r">237</td><td class="r">3,117</td><td class="r">357</td><td class="r">322</td></tr>
+<tr><td>대신 (9/14)</td><td class="r">2,290</td><td class="r">220</td><td class="r">2,663</td><td class="r">320</td><td class="r">256</td></tr>
+<tr><td>IBK (11/25)</td><td class="r">2,537</td><td class="r">234</td><td class="r">2,774</td><td class="r">286</td><td class="r">225</td></tr>
+<tr class="tot"><td>FnGuide 컨센서스</td><td class="r">2,460</td><td class="r">220</td><td class="r">2,979</td><td class="r">335</td><td class="r">210</td></tr>
+</table></div>
+<p class="small">자료: 각 증권사 리포트, FnGuide(12월). 억 원. 컨센서스 27E EPS 3,446원은 순이익 약 262억에 해당해, 순이익 행(210억)과 집계 대상이 다르다.</p>
+<div class="fig"><img src="img/mirae_20261116_acuver_p2_annual_mix.png" alt="미래에셋증권 「SpaceX향 최적화 장비 공급 확대 기대」(2026.11.16) p.2 그림 1 연간 실적 추이" loading="lazy"></div>
+<p class="small">출처: 미래에셋증권 「SpaceX향 최적화 장비 공급 확대 기대」(2026.11.16) p.2 그림 1 원본. 가장 낙관적인 추정으로, 2027~2028년 스몰셀·빅데이터 확대를 반영했다.</p>
+<p>2027년 증가 요인은 다섯 가지다. ① 9월 계약 잔여분을 포함한 Big Data 납품(1Q27 집중). ② 미국 Upper C-band 경매(4월) 이후 단말·망 시험 수요. ③ 국내 5G SA 개통(2026년 12월) 이후 요금제·가입자 확대에 따른 스몰셀 수요. IBK는 27E 스몰셀 288억(26E 211억)을 예상한다. ④ 방산 26E 187억 → 27E 275억(IBK). ⑤ 위성 D2D 시험 장비다.</p>
+<div class="fig"><img src="img/ibk_20261125_acuver_p3_xcat_space.png" alt="IBK투자증권 「정상화를 넘어선 도약의 시작」(2026.11.25) p.3 그림 3 D2D 위성 통신 에뮬레이터 XCAT-SPACE 작동 개념" loading="lazy"></div>
+<p class="small">출처: IBK투자증권 「정상화를 넘어선 도약의 시작」(2026.11.25) p.3 그림 3 원본</p>
+<p>XCAT-SPACE는 저궤도 위성(500~1,500km)과 단말 사이의 왕복 지연·도플러 효과를 실험실에서 모의한다. 현재 저궤도 위성으로 의미 있는 D2D 서비스를 하는 곳은 SpaceX뿐이다. IBK·미래에셋은 기존 납품 이력을 바탕으로 SpaceX와 공급 협의가 진행 중이라고 파악했다. <b>계약은 확인되지 않았고 어느 증권사 추정에도 반영되지 않았다.</b></p>
+<div class="subc">공시·뉴스</div>
+<h2>■ 관련 기사·공시</h2>
+<div class="box"><table>
+<tr><th>날짜</th><th>구분</th><th>내용</th></tr>
+<tr><td class="c">12/18</td><td>기사</td><td><a href="https://n.news.naver.com/mnews/article/417/0001168477" target="_blank" rel="noopener">LIG아큐버, 5G 특수에 역대 최대 영업익 넘본다</a> (시대신문)</td></tr>
+<tr><td class="c">12/11</td><td>공시</td><td>현금배당 기준일 설정(12/31)</td></tr>
+<tr><td class="c">12/07</td><td>기사</td><td><a href="https://n.news.naver.com/mnews/article/030/0003493795" target="_blank" rel="noopener">비전페스트서 6G 개방형 서비스 검증 기술 선보인다</a> (전자신문)</td></tr>
+<tr><td class="c">12/06</td><td>기사</td><td><a href="https://n.news.naver.com/mnews/article/277/0005852436" target="_blank" rel="noopener">스페이스X가 쏘아올린 공…국내 통신장비주 성장 기회</a> (아시아경제)</td></tr>
+<tr><td class="c">11/13</td><td>공시</td><td>3분기보고서 - 누적 매출 1,865억, 영업이익 147억</td></tr>
+<tr><td class="c">09/03</td><td>공시</td><td>단일판매·공급계약 - LG유플러스 Core Probe 291.8억</td></tr>
+<tr><td class="c">03/26</td><td>공시</td><td>상호 변경(이노와이어리스 → LIG아큐버), 대표이사 변경</td></tr>
+</table></div>
+<p class="small">자료: DART, 네이버 뉴스</p>
+
+<div class="sec" id="s05"><span class="no">05</span>투자 아이디어·리스크</div>
+<div class="subc">투자 아이디어</div>
+<h2>■ 투자 아이디어</h2>
+<p class="d"><b>1. 국내 5G SA 의무화의 직접 수혜.</b> 정부가 2026년 말까지 SA 코어 연동을 의무로 정했고, 그 첫 매출이 3분기 Big Data 312억이다. 잔여 계약 292억이 2027년 3월까지 납품되고, 상용화 이후 최적화·스몰셀 단계가 남아 있다.</p>
+<p class="d"><b>2. 2027년 주파수 이벤트.</b> 미국 Upper C-band(160MHz) 입찰이 4월 27일 시작하고, 국내도 5G 추가 주파수 공급을 검토 중이다. 새 대역은 단말·망 시험 장비 수요로 바로 이어진다. 시험 장비는 회사 평균보다 마진이 높은 제품군이다.</p>
+<p class="d"><b>3. 영업 레버리지.</b> 판관비가 연 450억 안팎으로 고정돼 있다. 3분기 판관비율은 12.9%(전년 26.4%)였다. 연환산 영업이익 224억은 이미 사상 최대이고, 27E 컨센서스는 335억(+52%)이다.</p>
+<p class="d"><b>4. 통신 사이클과 무관한 방산·우주.</b> LIG D&amp;A라는 그룹 내 고객이 있다. 방산 매출은 24년 78억 → 25년 127억 → 27E 275억(IBK)으로 늘어난다. 수출 프로젝트에 들어가면 반복 공급으로 이어진다.</p>
+<p class="d"><b>5. 위성 D2D 옵션.</b> SpaceX 납품 이력과 전용 에뮬레이터(XCAT-SPACE)를 갖고 있다. 실적 추정에 들어가 있지 않아, 계약이 나오면 이익과 배수가 함께 오를 수 있다.</p>
+<div class="subc">리스크</div>
+<h2>■ 리스크</h2>
+<p class="d"><b>1. Big Data 매출의 불규칙성.</b> 3분기 312억은 상반기 수주분을 한꺼번에 납품한 결과다. IBK는 27년 Big Data 매출을 461억으로 26년(466억)과 같게 본다. 3분기 같은 분기가 매번 나오지는 않는다. 점검: 4Q26·1Q27 Big Data 매출(IBK 4Q 77억·1Q27 297억 예상), 추가 공급계약 공시.</p>
+<p class="d"><b>2. 통신사 투자 총액은 늘지 않는다.</b> 글로벌 RAN 매출은 2026년 정체, 2030년까지 연 1% 성장 전망이다. 실적이 일정과 정책(SA 의무, 경매)에 좌우되고, 일정이 밀리면 실적도 밀린다. 점검: 통신 3사 2027년 설비투자 가이던스, Auction 115 일정·낙찰액, 국내 5G 추가 할당 발표.</p>
+<p class="d"><b>3. 스몰셀 부진.</b> 3분기 스몰셀 12억(-77%), 일본 매출 26억이다. 2027년 성장 요인 중 하나가 아직 숫자로 확인되지 않았다. 점검: 4분기 스몰셀 매출, 일본 매출 회복.</p>
+<p class="d"><b>4. 운전자본과 현금흐름.</b> 연환산 영업현금흐름 -41억이다. 매출채권은 올해 208억, 재고는 170억 늘었고 단기차입금은 200억에서 280억으로 늘었다. 점검: 4분기 매출채권 회수, 연간 영업현금흐름 흑자 전환.</p>
+<p class="d"><b>5. 저마진 유통 사업이 배수를 낮춘다.</b> 매출의 45%가 이익률 5% 안팎의 차량용 반도체 유통이다. 점검: 오토모티브 비중·부문 이익률, 추가 M&amp;A의 성격.</p>
+<p class="d"><b>6. 단기 급등과 레버리지.</b> 11/24 35,050원 → 12/18 47,200원(+35%)으로, 이미 IBK(4.4만)·미래에셋(4.2만) 목표가를 넘었다. 신용잔고율은 2주 만에 1.36%에서 2.54%로 늘었다. 점검: 신용잔고율 추이, 10일선(4.47만) 이탈 여부.</p>
+<p class="d"><b>7. SpaceX 기대의 미실현.</b> 공급 협의는 증권사 파악일 뿐이다. 계약 없이 기대가 꺼지면 주가가 되돌릴 수 있다. 점검: 공급계약 공시나 회사 IR 확인.</p>
+
+<div class="sec" id="s06"><span class="no">06</span>결론<span class="ds">목표가·밸류에이션·수급</span></div>
+<div class="subc">목표가</div>
+<h2>■ 목표가 5.9만 원 (12개월, +25%)</h2>
+<p><b>27E 순이익 250억 × PER 18배 = 시가총액 4,500억, 주당 5.9만 원.</b></p>
+<div class="box"><table class="nv">
+<tr><th>근거</th><th>수치</th><th>판단</th></tr>
+<tr><td>성장률</td><td>27E 영업이익 +52%(220억 → 335억, 컨센서스), 순이익 +39~66%</td><td>PEG 0.3~0.5. 성장 대비 18배는 부담이 크지 않다</td></tr>
+<tr><td>경쟁사·업종 멀티플</td><td>국내 통신장비 4곳 27E PER 중앙값 23.5배, Keysight 선행 19.2배, Viavi 16.1배</td><td>국내 중앙값보다 23% 할인, 글로벌 시험·계측 수준</td></tr>
+<tr><td>과거 멀티플</td><td>직전 5G 투자기 평균 PER 2019년 약 14배, 2020년 약 25배(연평균 주가 ÷ 순이익). IBK 밴드 하단 15배</td><td>과거 사이클 중간값 수준</td></tr>
+<tr><td>할인 요인</td><td>매출 45% 저마진 유통, 불규칙한 대형 납품, 영업현금흐름 적자</td><td>국내 업종 배수 대비 할인에 반영</td></tr>
+</table></div>
+<div class="box"><table>
+<tr><th>시나리오</th><th>이익 가정</th><th>배수</th><th>시가총액</th><th>주가</th><th>지금 대비</th></tr>
+<tr><td>비관 - Big Data 일회성, 스몰셀 부진 지속</td><td>27E 순이익 210억 (컨센서스 순이익)</td><td class="c">PER 13배</td><td class="c">2,730억</td><td class="c">3.6만</td><td class="c">-24%</td></tr>
+<tr><td><b>기본 = 목표가</b></td><td>27E 순이익 250억 (컨센 210억~EPS 환산 262억, IBK 225억~대신 256억)</td><td class="c"><b>PER 18배</b></td><td class="c">4,500억</td><td class="c"><b>5.9만</b></td><td class="c"><b>+25%</b></td></tr>
+<tr><td>낙관 - 미국 경매 시험장비 급증, SpaceX 계약</td><td>27E 순이익 320억 (하나·미래에셋)</td><td class="c">PER 22배</td><td class="c">7,040억</td><td class="c">9.3만</td><td class="c">+96%</td></tr>
+<tr><td>참고: 증권사 평균</td><td colspan="2">하나 8.0만 · IBK 4.4만 · 미래에셋 4.2만</td><td class="c">-</td><td class="c">5.5만</td><td class="c">+17%</td></tr>
+</table></div>
+<p class="small">주식 수 760.3만 주, 현재가 47,200원(12/18 KRX 종가). 순현금 약 280억(주당 약 3,700원)은 더하지 않았다(보수적으로). 과거 PER은 당시 주식 수 673.8만 주 기준 자체 계산.</p>
+<div class="subc">증권사</div>
+<h2>■ 증권사 시각 (최신 날짜순)</h2>
+<div class="box"><table>
+<tr><th>날짜</th><th>증권사</th><th>목표가</th><th>한 줄</th></tr>
+<tr><td class="c">11/25</td><td>IBK</td><td class="c">4.4만<br><span class="sm">(신규)</span></td><td>27E EPS 2,956원 × PER 15배(19~22년 5G 확대기 밴드 하단). SpaceX 계약이 밸류에이션의 핵심</td></tr>
+<tr><td class="c">11/17</td><td>하나</td><td class="c">8.0만<br><span class="sm">(유지)</span></td><td>3분기 서프라이즈. 27E 영업이익 357억. 점유율 상승 효과로 시장 개화 시 역대급 실적</td></tr>
+<tr><td class="c">11/16</td><td>미래에셋</td><td class="c">4.2만<br><span class="sm">(↑3.5만)</span></td><td>27E BPS 28,420원 × PBR 1.5배. SpaceX향 최적화 장비 공급 협의 진행 중으로 파악</td></tr>
+<tr><td class="c">09/14</td><td>대신</td><td class="c">-<br><span class="sm">(N.R)</span></td><td>통신에서 방산·우주까지. 27E 영업이익 320억</td></tr>
+<tr><td class="c">07/24</td><td>미래에셋</td><td class="c">5.0만<br><span class="sm">(신규)</span></td><td>26E BPS × PBR 2.1배(2H19~2020 평균)</td></tr>
+<tr><td class="c">07/03</td><td>한국IR협의회</td><td class="c">-</td><td>SA 전환 수혜는 코어망·품질관리, 기지국·RF는 제한적</td></tr>
+</table></div>
+<p>목표가 범위가 4.2만~8.0만 원으로 넓다. 배수(PER 15배 vs PBR 1.5~3.5배)와 27년 이익(순이익 225~322억)이 증권사마다 다르기 때문이다. 현재가는 낮은 두 곳의 목표가를 이미 넘었다.</p>
+<div class="subc">주가·수급</div>
+<h2>■ 주가·수급</h2>
+<div class="fig"><img src="img/acuver_ch_price.png" alt="LIG아큐버 1년 주가와 50일선·150일선" loading="lazy"></div>
+<div class="box"><table class="nv">
+<tr><th>순매수 (12/07~12/18)</th><th>최근 10일</th><th>최근 5일</th></tr>
+<tr><td>외국인</td><td class="r"><span class="dn">-55억</span></td><td class="r"><span class="dn">-50억</span></td></tr>
+<tr><td>기관 합계</td><td class="r"><span class="up">+18억</span></td><td class="r"><span class="up">+24억</span></td></tr>
+<tr><td>　투신</td><td class="r"><span class="dn">-17억</span></td><td class="r"><span class="up">+0억</span></td></tr>
+<tr><td>　연기금</td><td class="r"><span class="up">+24억</span></td><td class="r"><span class="up">+11억</span></td></tr>
+<tr><td>　사모</td><td class="r"><span class="up">+2억</span></td><td class="r"><span class="up">+6억</span></td></tr>
+<tr><td>　금융투자</td><td class="r"><span class="up">+0억</span></td><td class="r"><span class="up">+0억</span></td></tr>
+<tr><td>개인</td><td class="r"><span class="up">+45억</span></td><td class="r"><span class="up">+21억</span></td></tr>
+<tr><td>공매도 비중 (12/18)</td><td class="r">3.6%</td><td class="r">10일 최고 5.2% (12/15)</td></tr>
+<tr><td>대차잔고 (12/17)</td><td class="r">25.8만 주 (3.4%)</td><td class="r">5일 전 대비 -8.7%</td></tr>
+<tr><td>신용잔고율 (12/15)</td><td class="r">2.54%</td><td class="r">-</td></tr>
+</table></div>
+<p class="small">자료: KRX 투자자별 매매(우리 수집), 공매도·대차·신용은 KRX/금융투자협회.</p>
+<p>올해 4월 22일 종가 57,400원(1년 최고)에서 7월 2만 원대로 내려왔다가, 11월 26~30일 3거래일 동안 +39% 올랐다. 거래량은 평소의 4~6배였다. IBK 커버리지 개시(11/25)와 SpaceX 관련 기사가 이어졌지만 해당 기간 회사 공시는 없었다. 이후 4.1만~4.85만 원에서 움직이고 있다.</p>
+<div class="box"><table>
+<tr><th>기준</th><th>가격</th><th>지금 대비</th></tr>
+<tr><td>10일선</td><td class="c">44,660</td><td class="c">+6%</td></tr>
+<tr><td><b>50일선</b></td><td class="c"><b>34,468</b></td><td class="c"><b>+37%</b></td></tr>
+<tr><td>200일선</td><td class="c">35,722</td><td class="c">+32%</td></tr>
+<tr><td>150일선</td><td class="c">32,845</td><td class="c">+44%</td></tr>
+<tr><td>4/22 고점</td><td class="c">57,400</td><td class="c">-18%</td></tr>
+</table></div>
+<p>현재 수급은 <b>외국인 매도(10일 -55억), 연기금·개인 매수</b>다. 50일선과의 거리가 37%로 단기 과열 구간이고, 신용잔고율이 빠르게 늘고 있다. 대응: 신규 진입은 10일선(4.47만 원) 지지 확인 후 분할. 12/9 저점(4.1만 원)을 이탈하면 보류한다.</p>
+
+<div class="end">리포트 근거: IBK투자증권 「LIG아큐버 - 정상화를 넘어선 도약의 시작」(2026.11.25) · 하나증권 「벌써 좋아지면 내년엔 얼마를 기대할 수 있을까」(2026.11.17), 「5G SA 시대 돌입, 늦게 오른 만큼 많이 오를 것」(2026.04.21) · 미래에셋증권 「SpaceX향 최적화 장비 공급 확대 기대」(2026.11.16), 「예상보다 빠른 실적 턴어라운드」(2026.07.24) · 대신증권 「통신에서 방산, 우주까지. 성장 싸이클 진입」(2026.09.14) · 한국IR협의회 「매출 및 이익 성장 재개」(2026.07.03). 공시: DART 2026년 3분기보고서, 단일판매·공급계약(2026.09.03), 합병·타법인주식 양수·유상증자 공시. 산업: Dell'Oro RAN 보고서 요약, FCC Upper C-band(Auction 115) 자료, EchoStar IR, 과기정통부 주파수 재할당 발표. 해외 업체 시세는 Yahoo Finance(2026.12.18). 그래프는 리포트 원본 페이지를 그대로 잘라 실었고, 실적·주가 차트와 표는 우리 데이터로 만들었습니다. 리포트 원문 전체는 싣지 않습니다. 매수·매도 추천이 아닙니다. 작성 2026.12.18</div>
+</div>
+</body>
+</html>
