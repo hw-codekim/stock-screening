@@ -14,16 +14,23 @@ const wlPct = v => v == null ? "-" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
 const wlCls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
 const wlCap = c => c ? (c >= 10000 ? `${(c / 10000).toFixed(c >= 100000 ? 0 : 1)}조` : `${Math.round(c).toLocaleString()}억`) : "-";
 
+// 수급 (2026-12-19): 최근 5일 외국인·기관 순매수(억), 의미 있게 들어온 종목은 배지
+const wlFlowCell = (v, sig, cap) => v == null ? "<td>-</td>" :
+    `<td class="${sig ? "wl-sig" : wlCls(v)}" title="시총 대비 ${cap ?? "-"}%">${v > 0 ? "+" : ""}${v.toLocaleString()}억${sig ? " ✔" : ""}</td>`;
+const wlBadges = it => (it.fsig ? '<span class="wl-badge f">외국인 유입</span>' : "") + (it.isig ? '<span class="wl-badge i">기관 유입</span>' : "");
+
 function wlTable(t) {
-    const head = `<h2 class="dp-h">⭐ ${t.title} <span>${t.desc} · ${t.items.length}종목</span></h2>`;
+    const nf = t.items.filter(it => it.fsig || it.isig).length;
+    const head = `<h2 class="dp-h">⭐ ${t.title} <span>${t.desc} · ${t.items.length}종목${nf ? ` · 최근 5일 수급 유입 ${nf}종목` : ""}</span></h2>`;
     if (!t.items.length) return head + '<p class="placeholder">아직 종목이 없습니다.</p>';
     const rows = t.items.map((it, i) => `<tr><td class="n">${i + 1}</td>
-        <td><a href="stock-search.html#${it.code}" class="wl-name">${it.name}</a> <span class="wl-code">${it.code}</span></td>
+        <td><a href="stock-search.html#${it.code}" class="wl-name">${it.name}</a> <span class="wl-code">${it.code}</span>${wlBadges(it)}</td>
         <td class="sec">${it.sm}</td><td>${wlCap(it.cap)}</td><td class="b">${it.close.toLocaleString()}</td>
         ${WL_COLS.map(([k]) => `<td class="${wlCls(it[k])}">${wlPct(it[k])}</td>`).join("")}
+        ${wlFlowCell(it.f5, it.fsig, it.fcap)}${wlFlowCell(it.i5, it.isig, it.icap)}
         <td><a href="#wl-c-${it.code}" class="wl-jump">차트</a></td></tr>`).join("");
     return head + `<div class="dp-wrap"><table class="dp-table wl-table"><thead><tr><th></th><th>종목</th><th>업종</th><th>시총</th><th>종가</th>
-        ${WL_COLS.map(([, l]) => `<th>${l}</th>`).join("")}<th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+        ${WL_COLS.map(([, l]) => `<th>${l}</th>`).join("")}<th>외국인 5일</th><th>기관 5일</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function wlRender() {
@@ -33,7 +40,7 @@ function wlRender() {
     const byCode = Object.fromEntries(items.map(it => [it.code, it]));
     document.getElementById("wl-charts").innerHTML = items.length ? `<div class="kc-grid wl-grid">${items.map(it => `
         <div class="kc-card wl-card" id="wl-c-${it.code}">
-            <div class="kc-card-label"><div class="kc-card-left"><span class="wl-tier">${it.tier}</span> <a href="stock-search.html#${it.code}" class="kc-card-name">${it.name}</a></div>
+            <div class="kc-card-label"><div class="kc-card-left"><span class="wl-tier">${it.tier}</span> <a href="stock-search.html#${it.code}" class="kc-card-name">${it.name}</a>${wlBadges(it)}</div>
             <span class="${wlCls(it.m1)}">1M ${wlPct(it.m1)}</span></div>
             <div class="wl-chart" data-code="${it.code}"></div></div>`).join("")}</div>` : "";
     const draw = el => { if (!el.dataset.done) { el.dataset.done = "1"; wlDraw(el, byCode[el.dataset.code]); } };

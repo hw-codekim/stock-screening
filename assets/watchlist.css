@@ -40,3 +40,7 @@
 .wl-chart { height: 240px; }
 .dp-wrap { overflow-x: auto; }
 #wl-tables .dp-wrap { max-height: none; }
+.wl-badge { font-size: 0.66rem; border-radius: 3px; padding: 1px 5px; margin-left: 5px; font-weight: 600; white-space: nowrap; }
+.wl-badge.f { background: #E6F0FF; color: #1F4E9E; }
+.wl-badge.i { background: #FFF1E0; color: #A35A00; }
+.wl-table td.wl-sig { background: #FFF6E5; color: #B4342A; font-weight: 700; }
