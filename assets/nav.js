@@ -32,6 +32,7 @@
             ["ma-breadth.html", "이평선"],
             ["market-indicators.html", "시장지표"],
             ["option-pcr.html", "옵션PCR"],
+            ["index-value.html", "밸류"],
         ] },
         { name: "기업분석", href: "company.html", pages: [["company.html", "기업분석"]] },
         // 수급(2026-12-12 사용자 요청): 종목서칭에 있던 수급 페이지를 모두 옮김, 기타 왼쪽
