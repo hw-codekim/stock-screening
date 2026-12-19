@@ -1,5 +1,5 @@
 // 지수 밸류 — data/index_valuation.json (collector/export_index_valuation.py, 2026-12-19)
-// 탭(코스피 / 코스닥): 요약 카드 → PBR·지수 차트(기간 평균선) → 최근 30거래일 표
+// 탭(코스피 / 코스닥): 요약 카드 → PBR·지수 차트(기간 평균선) (표는 12/19 사용자 요청으로 뺌)
 let ivChart = null;
 
 async function ivLoad() {
@@ -67,28 +67,7 @@ function ivRender(body, s, label) {
             ${ivCard("PBR 1배 지수", ivNum(book[L], 0), `현재 지수 대비 ${ivSigned(chg(book[L], s.close[L]))}`)}
         </div>
         <div class="op-chart" id="iv-chart"></div>
-        <div class="id-wrap">
-            <table class="id-table">
-                <thead><tr>
-                    <th>날짜</th><th>${label}</th><th>등락</th><th class="sep">PBR</th><th>PBR 1배<br>지수</th><th class="sep">시가총액<br>(조)</th><th>커버율</th><th>종목 수</th>
-                </tr></thead>
-                <tbody>
-                    ${Array.from({ length: Math.min(30, n) }, (_, k) => L - k).map(i => {
-                        const r = i > 0 ? chg(s.close[i], s.close[i - 1]) : null;
-                        return `
-                    <tr>
-                        <td>${d(s.dates[i])}</td>
-                        <td>${ivNum(s.close[i])}</td>
-                        <td class="${r > 0 ? "up" : r < 0 ? "down" : ""}">${ivSigned(r)}</td>
-                        <td class="sep b">${p[i].toFixed(2)}</td>
-                        <td>${ivNum(book[i], 0)}</td>
-                        <td class="sep">${ivNum(s.cap[i])}</td>
-                        <td>${s.coverage[i]}%</td>
-                        <td>${s.n[i]}</td>
-                    </tr>`; }).join("")}
-                </tbody>
-            </table>
-        </div>`;
+`;
 
     if (ivChart) ivChart.dispose();
     ivChart = echarts.init(document.getElementById("iv-chart"));
