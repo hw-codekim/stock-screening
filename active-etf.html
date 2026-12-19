@@ -29,7 +29,7 @@ details.ae-more summary { cursor: pointer; font-weight: 600; }
     <div class="header-left">
         <div>
             <h1>ETF수급</h1>
-            <div class="sub">국내 주식형 액티브 ETF가 최근 5거래일 동안 더 산 종목 (최근 날짜가 위)</div>
+            <div class="sub">국내 주식형 액티브 ETF가 최근 5거래일 동안 더 산 종목 (최근 날짜가 위, 같은 날은 추정 매수 금액 순)</div>
         </div>
         <nav class="site-nav"></nav>
         <script src="assets/nav.js?v=17"></script>
@@ -49,7 +49,7 @@ details.ae-more summary { cursor: pointer; font-weight: 600; }
     </details>
 
     <div class="site-footer">
-        판단 기준: ETF 1CU(설정 단위)당 보유 주식 수가 전 거래일보다 5% 이상 늘었거나 새로 편입된 종목. 비중은 주가만 올라도 커지므로 쓰지 않습니다.
+        판단 기준: ETF 1CU(설정 단위)당 보유 주식 수가 전 거래일보다 5% 이상 늘었거나 새로 편입된 종목. 비중은 주가만 올라도 커지므로 쓰지 않습니다. 추정 매수 금액 = 늘어난 1CU 주식 수 × CU 수(상장좌수 ÷ 1CU 좌수) × 그날 종가이며, 1억 미만(작은 ETF의 소량 조정)은 뺐습니다. 설정·환매로 좌수가 바뀐 것은 1CU 기준이라 매수로 잡히지 않습니다.
         구성종목은 한국투자증권 API로 ETF마다 상위 30종목까지만 받습니다. 30종목이 꽉 찬 ETF는 신규 편입 여부를 판단하지 않습니다(30위 안으로 들어온 것이 매수인지 주가 상승인지 구분 불가).
         일부 ETF는 1CU 주식 수 이력이 쌓이기 전까지 비중 × 1좌 NAV ÷ 종가로 대신 계산합니다.
         대상: 네이버 ETF 목록에서 이름에 '액티브'가 있는 국내 시장지수·업종테마 ETF(채권·해외·혼합·원자재·커버드콜 제외). 날짜는 ETF 구성 공시 기준일이며, 매 영업일 장마감 후 갱신됩니다.
@@ -63,6 +63,7 @@ details.ae-more summary { cursor: pointer; font-weight: 600; }
 (function () {
     const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
     const md = d => d.slice(5).replace("-", "/");
+    const eok = v => v == null || v === 0 ? "-" : v.toLocaleString() + "억";
     const cap = v => v == null ? "-" : (v >= 10000 ? (v / 10000).toFixed(1) + "조" : Math.round(v).toLocaleString() + "억");
     fetch("data/active_etf.json?t=" + Date.now()).then(r => r.json()).then(d => {
         const days = d.dates || [];
@@ -75,15 +76,16 @@ details.ae-more summary { cursor: pointer; font-weight: 600; }
         if (!order.length) html = '<p class="placeholder">최근 5거래일 동안 더 산 종목이 없습니다.</p>';
         order.forEach(day => {
             html += `<div class="ae-day">${md(day)} 마지막 매수 · ${byDay[day].length}종목</div>`;
-            html += '<table class="ae-tbl"><thead><tr><th>종목</th><th class="r">시총</th><th class="r">ETF 수</th><th>산 ETF (1CU 주식 수 증가율, 날짜)</th></tr></thead><tbody>';
+            html += '<table class="ae-tbl"><thead><tr><th>종목</th><th class="r">시총</th><th class="r">그날 매수</th><th class="r">5일 합계</th><th>산 ETF (추정 매수 금액, 1CU 주식 수 증가율, 날짜)</th></tr></thead><tbody>';
             byDay[day].forEach(s => {
                 const buys = s.buys.map(b => {
                     const cls = b.inc == null ? "ae-buy new" : (b.date === day ? "ae-buy" : "ae-buy old");
                     const v = b.inc == null ? "신규" : "+" + b.inc + "%";
-                    return `<span class="${cls}">${esc(b.etf_name)} ${v} · ${md(b.date)}</span>`;
+                    const a = b.amt == null ? "" : ` ${b.amt}억`;
+                    return `<span class="${cls}">${esc(b.etf_name)}${a} (${v}) · ${md(b.date)}</span>`;
                 }).join("");
                 html += `<tr><td class="nm"><a href="https://finance.naver.com/item/main.naver?code=${esc(s.code)}" target="_blank" rel="noopener">${esc(s.name)}</a></td>`
-                      + `<td class="r">${cap(s.mktcap)}</td><td class="r">${s.n_etf}</td><td>${buys}</td></tr>`;
+                      + `<td class="r">${cap(s.mktcap)}</td><td class="r">${eok(s.amt_last)}</td><td class="r">${eok(s.amt_5d)}</td><td>${buys}</td></tr>`;
             });
             html += "</tbody></table>";
         });
