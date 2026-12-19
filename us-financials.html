@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외기업 실적</title>
+<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/us-financials.css?v=1">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <div>
+            <h1>해외기업 실적</h1>
+            <div class="sub">미국 상장 기업 연환산(최근 4분기 합) · 분기 · 연간 실적 — 티커나 종목명으로 검색</div>
+        </div>
+        <nav class="site-nav"></nav>
+        <script src="assets/nav.js?v=16"></script>
+    </div>
+    <div class="header-right">
+        <div class="header-contact">소통: <a href="mailto:codekim@naver.com">codekim@naver.com</a></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="uf-search">
+        <input id="uf-q" type="search" placeholder="티커 또는 종목명 (예: ACN, 엔비디아, Apple)" autocomplete="off" spellcheck="false">
+        <div id="uf-drop" class="uf-drop"></div>
+    </div>
+    <div id="uf-recent" class="uf-recent"></div>
+    <div id="uf-body">
+        <p class="placeholder">종목을 검색하세요.</p>
+    </div>
+    <details class="uf-help">
+        <summary>데이터 설명</summary>
+        <ul>
+            <li>자료: 미국 SEC 공시(10-Q·10-K XBRL). 미국 상장 시가총액 상위 약 1,500개 기업. 매 영업일 새로 실적을 공시한 기업만 갱신.</li>
+            <li>분기 = 공시된 3개월 값. 공시에 누계만 있으면(4분기·현금흐름 등) 누계 차이로 계산(4분기 = 연간 − 9개월 누계).</li>
+            <li>연환산(TTM) = 연속된 최근 4개 분기의 합. EPS 연환산도 4개 분기 EPS의 합(근사).</li>
+            <li>기간 표기는 회계 분기 말 연월(예: 26.11 = 2026년 11월 말 끝난 분기). 회계연도가 12월이 아닌 기업은 달력 분기와 다릅니다.</li>
+            <li>영업이익 = OperatingIncomeLoss. 은행·보험·일부 제약사처럼 영업이익 항목을 공시하지 않는 기업은 비어 있습니다. 매출총이익은 공시값 또는 매출 − 매출원가.</li>
+            <li>FCF = 영업현금흐름 − 유형자산 취득(CAPEX). 순이익 = 지배주주 순이익.</li>
+            <li>20-F로 공시하는 외국 기업(IFRS)은 연간 값만 있고, 금액은 보고 통화(예: EUR·TWD) 그대로입니다.</li>
+        </ul>
+    </details>
+</div>
+
+<button id="scroll-top-btn" class="scroll-top-btn" title="맨 위로">▲ 최상위</button>
+
+<script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="assets/us-financials.js?v=1"></script>
+</body>
+</html>

@@ -11,6 +11,7 @@
             ["q2.html", "분기실적"],
             ["forward.html", "포워드실적"],
             ["cashflow.html", "현금흐름"],
+            ["us-financials.html", "해외기업"],
         ] },
         { name: "차트", pages: [
             ["us-charts.html", "미장"],
