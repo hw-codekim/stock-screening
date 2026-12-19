@@ -34,6 +34,7 @@ async function ufInit() {
     });
     q.addEventListener("blur", () => setTimeout(() => drop.classList.remove("on"), 150));
     ufRecent();
+    ufLatest();
     const t = new URLSearchParams(location.search).get("t");
     const first = t && ufSearch(t)[0];
     if (first) ufPick(first);
@@ -90,6 +91,22 @@ function ufRecent() {
     el.onclick = ev => { const t = ev.target.dataset && ev.target.dataset.t; const it = t && ufSearch(t)[0]; if (it) ufPick(it); };
 }
 
+// 최근 1주 실적 공시(10-Q·10-K) 기업 — 누르면 그 종목을 보여 줌
+function ufLatest() {
+    const el = document.getElementById("uf-latest");
+    const today = new Date();
+    const cut = new Date(today.getTime() - 7 * 864e5).toISOString().slice(0, 10);
+    const rows = ufIndex.filter(it => it[4] && it[4] >= cut).sort((a, b) => (b[4] > a[4] ? 1 : b[4] < a[4] ? -1 : (b[6] ?? -1e9) - (a[6] ?? -1e9)));
+    if (!rows.length) { el.style.display = "none"; return; }
+    el.innerHTML = `<div class="ttl">최근 1주 실적 공시 ${rows.length}개<small>날짜 = SEC 보고서 제출일 · 숫자 = 최근 분기 EPS 전년동기比</small></div>
+        <div class="list">${rows.map((it, i) => {
+            const y = it[6];
+            return `<button data-i="${i}" title="${it[1]} · ${ufLbl(it[5])} 분기 · 매출 ${it[7] == null ? "-" : ufPct(it[7])}"><b>${it[0][0]}</b><span>${it[2] || it[1]}</span>`
+                + `<span class="d">${it[4].slice(5).replace("-", "/")}</span><span class="y ${y == null ? "" : y > 0 ? "up" : "down"}">${y == null ? "" : ufPct(y)}</span></button>`;
+        }).join("")}</div>`;
+    el.onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) { ufPick(rows[+b.dataset.i]); window.scrollTo({ top: el.offsetTop + el.offsetHeight - 10, behavior: "smooth" }); } };
+}
+
 // ── 그리기 ──────────────────────────────────────────────
 function ufRender() {
     const d = ufCur, body = document.getElementById("uf-body");
@@ -120,7 +137,8 @@ function ufRender() {
         <div class="uf-charts">
             <div class="uf-chart wide"><div class="ttl">매출 · 영업이익 · 영업이익률</div><div class="c" id="uf-c1"></div></div>
             <div class="uf-chart"><div class="ttl">순이익 · EPS</div><div class="c" id="uf-c2"></div></div>
-            <div class="uf-chart"><div class="ttl">영업현금흐름 · CAPEX · FCF</div><div class="c" id="uf-c3"></div></div>
+            <div class="uf-chart"><div class="ttl">매출 YoY · EPS YoY</div><div class="c" id="uf-c4"></div></div>
+            <div class="uf-chart wide"><div class="ttl">영업현금흐름 · CAPEX · FCF</div><div class="c" id="uf-c3"></div></div>
         </div>
         <div class="uf-wrap" id="uf-table"></div>`;
     document.getElementById("uf-tabs").onclick = ev => {
@@ -186,7 +204,22 @@ function ufDraw() {
             { name: "FCF", type: "line", data: cut("fcf").map(E8), symbolSize: 4, lineStyle: { width: 2, color: "#2E7D32" }, itemStyle: { color: "#2E7D32" } },
         ],
     }));
-    ufCharts = [c1, c2, c3];
+    // 매출·EPS 전년동기比(연간은 전년比). EPS는 분모가 작으면 크게 튀어 오른쪽 축을 따로 씀
+    const lagC = ufMode === "annual" ? 1 : 4;
+    const yoyC = k => S[k].map((v, i) => (i - lagC >= 0 && v != null && S[k][i - lagC] ? +((v - S[k][i - lagC]) / Math.abs(S[k][i - lagC]) * 100).toFixed(1) : null)).slice(from);
+    const c4 = echarts.init(document.getElementById("uf-c4"));
+    c4.setOption(base({
+        tooltip: { trigger: "axis", valueFormatter: v => v == null ? "-" : ufPct(v) },
+        yAxis: [{ type: "value", name: "매출 %", nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } },
+                { type: "value", name: "EPS %", position: "right", splitLine: { show: false }, nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } }],
+        series: [
+            { name: "매출 YoY", type: "bar", data: yoyC("rev"), itemStyle: { color: "#9FB7D6" } },
+            { name: "EPS YoY", type: "line", yAxisIndex: 1, data: yoyC("eps"), symbolSize: 4, connectNulls: false,
+              lineStyle: { width: 2, color: "#B4342A" }, itemStyle: { color: "#B4342A" },
+              markLine: { silent: true, symbol: "none", data: [{ yAxis: 0 }], lineStyle: { color: "#999", type: "dashed" }, label: { show: false } } },
+        ],
+    }));
+    ufCharts = [c1, c2, c4, c3];
 
     // 표: 최근 12개(연간은 전부), 오른쪽이 최신
     const k0 = ufMode === "annual" ? from : Math.max(from, n - 12);

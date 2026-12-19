@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>해외기업 실적</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/us-financials.css?v=1">
+<link rel="stylesheet" href="assets/us-financials.css?v=2">
 </head>
 <body>
 
@@ -29,12 +29,14 @@
         <div id="uf-drop" class="uf-drop"></div>
     </div>
     <div id="uf-recent" class="uf-recent"></div>
+    <div id="uf-latest" class="uf-latest"></div>
     <div id="uf-body">
         <p class="placeholder">종목을 검색하세요.</p>
     </div>
     <details class="uf-help">
         <summary>데이터 설명</summary>
         <ul>
+            <li>최근 1주 실적 공시 = 최근 7일 안에 10-Q·10-K(분기·연간 보고서)를 SEC에 낸 기업. 보고서는 실적 발표(보도자료)와 같은 날이거나 며칠~몇 주 뒤에 나옵니다. 옆 숫자 = 최근 분기 EPS 전년동기比(외국 기업은 연간 전년比).</li>
             <li>자료: 미국 SEC 공시(10-Q·10-K XBRL). 미국 상장 시가총액 상위 약 1,500개 기업. 매 영업일 새로 실적을 공시한 기업만 갱신.</li>
             <li>분기 = 공시된 3개월 값. 공시에 누계만 있으면(4분기·현금흐름 등) 누계 차이로 계산(4분기 = 연간 − 9개월 누계).</li>
             <li>연환산(TTM) = 연속된 최근 4개 분기의 합. EPS 연환산도 4개 분기 EPS의 합(근사).</li>
@@ -50,6 +52,6 @@
 
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-<script src="assets/us-financials.js?v=1"></script>
+<script src="assets/us-financials.js?v=2"></script>
 </body>
 </html>

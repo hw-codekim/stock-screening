@@ -11,6 +11,17 @@
 .uf-recent { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; font-size: 0.78rem; color: #888; align-items: center; }
 .uf-recent button { border: 1px solid #D7E0EC; background: #fff; color: #14315C; border-radius: 999px; padding: 2px 10px; cursor: pointer; font-size: 0.78rem; }
 
+.uf-latest { margin: 0 0 16px; border: 1px solid #E1E9F3; border-radius: 8px; background: #FAFBFD; padding: 8px 10px; }
+.uf-latest .ttl { font-size: 0.8rem; font-weight: 700; color: #14315C; margin: 0 0 6px; }
+.uf-latest .ttl small { font-weight: 400; color: #888; margin-left: 6px; }
+.uf-latest .list { display: flex; flex-wrap: wrap; gap: 6px; }
+.uf-latest button { border: 1px solid #D7E0EC; background: #fff; border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 0.78rem; color: #14151A;
+    display: inline-flex; gap: 6px; align-items: baseline; }
+.uf-latest button:hover { background: #EEF3FA; }
+.uf-latest button b { color: #14315C; }
+.uf-latest button .d { color: #999; font-size: 0.7rem; }
+.uf-latest button .y { font-weight: 700; font-variant-numeric: tabular-nums; }
+
 .uf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 4px 0 6px; }
 .uf-head h2 { margin: 0; font-size: 1.4rem; color: #14151A; }
 .uf-head .t { color: #14315C; font-weight: 700; }
