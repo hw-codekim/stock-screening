@@ -44,6 +44,7 @@
             ["pe-flow.html", "사모수급"],
             ["ivtr-flow.html", "투신수급"],
             ["pension-flow.html", "연기금수급"],
+            ["active-etf.html", "ETF수급"],
         ] },
         { name: "기타", pages: [
             ["tw-revenue.html", "대만월매출"],
