@@ -28,3 +28,15 @@
 .wl-help ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 1100px) { .wl-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .wl-grid { grid-template-columns: 1fr; } }
+
+/* 2026-12-19 후보 풀 표 + 3개월 차트 */
+.wl-table td.n { color: #aaa; width: 28px; }
+.wl-name { color: #14315C; font-weight: 600; text-decoration: none; }
+.wl-name:hover { text-decoration: underline; }
+.wl-code { color: #aaa; font-size: 0.7rem; }
+.wl-jump { font-size: 0.72rem; color: #5B7BA8; }
+.wl-tier { font-size: 0.68rem; background: #14315C; color: #fff; border-radius: 3px; padding: 1px 5px; }
+.wl-card .kc-card-name { text-decoration: none; }
+.wl-chart { height: 240px; }
+.dp-wrap { overflow-x: auto; }
+#wl-tables .dp-wrap { max-height: none; }

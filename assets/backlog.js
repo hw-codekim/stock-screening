@@ -29,7 +29,8 @@ function blRender() {
     if (blObs) blObs.disconnect();
     document.querySelectorAll(".bl-chart").forEach(el => { const c = echarts.getInstanceByDom(el); if (c) c.dispose(); });
     const key = { cap: it => -(it.cap || 0), qoq: it => -(it.last_qoq ?? -1e9), yoy: it => -(it.last_yoy ?? -1e9) }[sort];
-    const groups = blData.sectors.filter(s => !sec || s.sector === sec).map(s => ({
+    // 검색어가 있으면 업종 선택과 상관없이 전체에서 찾는다 (2026-12-19: 에너지 선택 상태에서 LG씨엔에스 검색 안 됨)
+    const groups = blData.sectors.filter(s => q || !sec || s.sector === sec).map(s => ({
         sector: s.sector,
         items: s.items.filter(it => !q || it.name.toLowerCase().includes(q) || (it.code || "").includes(q)).sort((a, b) => key(a) - key(b)),
     })).filter(g => g.items.length);
