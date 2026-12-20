@@ -35,7 +35,7 @@
             ["option-pcr.html", "옵션PCR"],
             ["index-value.html", "밸류"],
         ] },
-        { name: "기업분석", href: "company.html", pages: [["company.html", "기업분석"]] },
+        // 기업분석은 2026-12-20 사용자 요청으로 별도 사이트로 옮김(공개 웹에서 링크하지 않음)
         // 수급(2026-12-12 사용자 요청): 종목서칭에 있던 수급 페이지를 모두 옮김, 기타 왼쪽
         { name: "수급", pages: [
             ["market-flow.html", "시장수급"],
@@ -57,7 +57,6 @@
     const path = location.pathname;
     let current = path.substring(path.lastIndexOf("/") + 1) || "index.html";
     if (/\/analysis\/[^/]+\.html$/.test(path)) current = "analysis.html";   // 종목분석 개별 페이지
-    if (/\/company\/[^/]+\.html$/.test(path)) current = "company.html";     // 기업분석 개별 페이지
 
     const activeGroup = NAV_GROUPS.findIndex(g => g.pages.some(p => p[0] === current));   // -1 = 메뉴에 없는 페이지
 

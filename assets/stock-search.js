@@ -161,8 +161,7 @@ function ssRender(d, px) {
         <span class="code">${d.asof} 종가</span></div>
     <div class="ss-tags"><span>${mk}</span><span>${ssEsc(d.sector)} › ${ssEsc((d.mid || "").replace(/_/g, " "))}</span>
         <a href="https://finance.naver.com/item/main.naver?code=${d.code}" target="_blank" rel="noopener">네이버</a>
-        <a href="https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">DART</a>
-        ${d.company ? `<a href="company/${d.code}.html">기업분석 페이지</a>` : ""}</div>
+        <a href="https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm=${encodeURIComponent(d.name)}" target="_blank" rel="noopener">DART</a></div>
     <div class="ss-kpis">
         ${ssKpi("시가총액", ssCap(d.cap))}
         ${ssKpi("PER", d.per == null ? "-" : d.per.toFixed(1), ps ? `3년 평균 ${ps.avg.toFixed(1)}` : "")}
