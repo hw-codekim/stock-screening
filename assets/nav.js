@@ -23,7 +23,7 @@
         ] },
         { name: "종목서칭", pages: [
             ["daily.html", "DAILY"],
-            ["watchlist.html", "관심종목"],
+            // 관심종목은 2026-12-20 사용자 요청으로 별도 사이트로 옮김
             ["buy-candidates.html", "매수후보"],
             ["canslim.html", "캔슬림"],
             ["weekly-returns.html", "주별등락률"],
