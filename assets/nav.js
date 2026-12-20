@@ -3,7 +3,7 @@
 // 메뉴를 추가·이동할 때는 아래 NAV_GROUPS 만 고치면 모든 페이지(종목분석 개별 페이지 포함)에 반영된다.
 (function () {
     // href 만 있는 상위 메뉴(TODAY)는 하위 메뉴 없이 바로 그 페이지로 간다.
-    // 종목분석(analysis.html)은 2026-10-18 사용자 요청으로 메뉴에서 뺐다(페이지 파일은 그대로).
+    // 종목분석(analysis/)은 10/18 메뉴에서 빼고 2026-12-20 파일까지 삭제(이전 방식, 자동 생성 중지).
     const NAV_GROUPS = [
         { name: "TODAY", href: "index.html", pages: [["index.html", "TODAY"]] },
         { name: "종목검색", href: "stock-search.html", pages: [["stock-search.html", "종목검색"]] },
@@ -56,7 +56,6 @@
     const base = me ? me.getAttribute("src").replace(/assets\/nav\.js.*$/, "") : "";
     const path = location.pathname;
     let current = path.substring(path.lastIndexOf("/") + 1) || "index.html";
-    if (/\/analysis\/[^/]+\.html$/.test(path)) current = "analysis.html";   // 종목분석 개별 페이지
 
     const activeGroup = NAV_GROUPS.findIndex(g => g.pages.some(p => p[0] === current));   // -1 = 메뉴에 없는 페이지
 
