@@ -48,6 +48,7 @@ async function loadToday() {
     renderStockCards("bullish-cards", data.bullish_alignment);
     renderNewHighCards("low-mdd-cards", data.low_mdd);
     renderIndexMonthly(data.index_monthly);
+    renderIndexWeekly(data.index_weekly);
     renderDaily5Top10(data.top_mktcap);
     renderDaily5TradeValue(data.top_trade_value);
     renderDaily5Sectors(data.top_sectors, data.top_sectors_rate);
@@ -150,17 +151,28 @@ function renderNewHighCards(elId, rows) {
     `).join("");
 }
 
-// ── 코스피/코스닥 월별 등락률 - 엑셀형 표 (12/26, MDD -10% 탈락 종목 자리) ──
+// ── 코스피/코스닥 월별·주별 등락률 - 엑셀형 표 두 개 나란히, 높이 같게 (12/26, MDD -10% 탈락 종목 자리) ──
+const xlCell = v => `<td style="color:${tColor(v)};">${tFmtPct(v)}</td>`;
+function xlTable(rows, foot) {
+    return `<table class="xl-table"><thead><tr><th>${rows.head}</th><th>코스피</th><th>코스닥</th></tr></thead>
+        <tbody>${rows.body}</tbody><tfoot><tr><td class="xl-month">${foot.label}</td>${xlCell(foot.kospi)}${xlCell(foot.kosdaq)}</tr></tfoot></table>`;
+}
 function renderIndexMonthly(d) {
     const el = document.getElementById("index-monthly-wrap");
     if (!d || !d.rows || !d.rows.length) { el.innerHTML = '<p class="today-empty">데이터 없음</p>'; return; }
     const last = d.rows[d.rows.length - 1];
+    document.getElementById("index-monthly-title").textContent = `${d.year}년 월별`;
     document.getElementById("index-monthly-sub").textContent =
-        `${d.year}년 · 월말 종가 / 전월말 종가, 1월은 전년 마지막 거래일 대비 · ${last.month}은 ${shortDate(d.asof)} 종가까지`;
-    const cell = v => `<td style="color:${tColor(v)};">${tFmtPct(v)}</td>`;
-    const body = d.rows.map(r => `<tr><td class="xl-month">${r.month}${r === last ? ` <span class="xl-note">(${shortDate(d.asof)}까지)</span>` : ""}</td>${cell(r.kospi)}${cell(r.kosdaq)}</tr>`).join("");
-    el.innerHTML = `<table class="xl-table"><thead><tr><th>월</th><th>코스피</th><th>코스닥</th></tr></thead>
-        <tbody>${body}</tbody><tfoot><tr><td class="xl-month">${d.year}년 누적</td>${cell(d.ytd.kospi)}${cell(d.ytd.kosdaq)}</tr></tfoot></table>`;
+        `월말·주말 종가 / 전월말·전주말 종가, 1월은 전년 마지막 거래일 대비 · 이번 달·주는 ${shortDate(d.asof)} 종가까지`;
+    const body = d.rows.map(r => `<tr><td class="xl-month">${r.month}${r === last ? ` <span class="xl-note">(${shortDate(d.asof)}까지)</span>` : ""}</td>${xlCell(r.kospi)}${xlCell(r.kosdaq)}</tr>`).join("");
+    el.innerHTML = xlTable({ head: "월", body }, { label: `${d.year}년 누적`, ...d.ytd });
+}
+function renderIndexWeekly(d) {
+    const el = document.getElementById("index-weekly-wrap");
+    if (!d || !d.rows || !d.rows.length) { el.innerHTML = '<p class="today-empty">데이터 없음</p>'; return; }
+    document.getElementById("index-weekly-title").textContent = `최근 ${d.months}개월 주별 (월요일 시작)`;
+    const body = d.rows.map(r => `<tr><td class="xl-month">${r.range}</td>${xlCell(r.kospi)}${xlCell(r.kosdaq)}</tr>`).join("");
+    el.innerHTML = xlTable({ head: "주", body }, { label: `${d.rows.length}주 누적`, ...d.cum });
 }
 
 // 날짜 문자열("2026-08-13") -> "8/13" 형태로 축약

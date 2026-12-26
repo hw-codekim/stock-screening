@@ -201,3 +201,10 @@ a.ss-link:hover { text-decoration: underline; color: #1565C0; }
 .xl-table tbody tr:nth-child(even) td:not(.xl-month) { background: #FBFCFE; }
 .xl-table tfoot td { border-top: 2px solid #14315C; font-weight: 700; }
 .xl-note { font-weight: 400; color: #999; font-size: 0.75rem; }
+
+/* 월별·주별 두 표 나란히, 전체 높이 같게 (12/26): 두 칸을 같은 높이로 늘리고 표가 칸을 꽉 채움 → 행 수가 적은 표는 행이 조금 높아짐 */
+.xl-pair { display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap; }
+.xl-block { display: flex; flex-direction: column; flex: 0 1 auto; min-width: 0; }
+.xl-fill { flex: 1; display: flex; overflow-x: auto; }
+.xl-fill .xl-table { height: 100%; }
+@media (max-width: 760px) { .xl-block { flex: 1 1 100%; } .xl-fill .xl-table { width: 100%; } }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TODAY - 오늘의 시장</title>
 <link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/today.css?v=4">
+<link rel="stylesheet" href="assets/today.css?v=5">
 </head>
 <body>
 
@@ -72,8 +72,11 @@
         </div>
 
         <div class="today-section">
-            <div class="today-section-title">코스피 / 코스닥 월별 등락률<span class="today-section-sub" id="index-monthly-sub">월말 종가 기준, 이번 달은 최근 거래일 종가까지</span></div>
-            <div class="today-table-wrap" id="index-monthly-wrap"></div>
+            <div class="today-section-title">코스피 / 코스닥 월별 · 주별 등락률<span class="today-section-sub" id="index-monthly-sub">월말·주말 종가 기준, 이번 달·주는 최근 거래일 종가까지</span></div>
+            <div class="xl-pair">
+                <div class="xl-block"><div class="sent-title" id="index-monthly-title">월별</div><div class="xl-fill" id="index-monthly-wrap"></div></div>
+                <div class="xl-block"><div class="sent-title" id="index-weekly-title">최근 3개월 주별</div><div class="xl-fill" id="index-weekly-wrap"></div></div>
+            </div>
         </div>
 
         <div class="today-section">
@@ -174,6 +177,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 <script data-goatcounter="https://stock-screening.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/today.js?v=12"></script>
+<script src="assets/today.js?v=13"></script>
 </body>
 </html>
