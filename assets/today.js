@@ -47,7 +47,7 @@ async function loadToday() {
     renderStockCards("upper-limit-cards", data.upper_limit);
     renderStockCards("bullish-cards", data.bullish_alignment);
     renderNewHighCards("low-mdd-cards", data.low_mdd);
-    renderMddDropouts(data.mdd_dropouts);
+    renderIndexMonthly(data.index_monthly);
     renderDaily5Top10(data.top_mktcap);
     renderDaily5TradeValue(data.top_trade_value);
     renderDaily5Sectors(data.top_sectors, data.top_sectors_rate);
@@ -150,29 +150,17 @@ function renderNewHighCards(elId, rows) {
     `).join("");
 }
 
-// ── MDD -10% 탈락 종목 - 섹터별 카드 (탈락일·경과 거래일, 현재 MDD) ──
-function renderMddDropouts(d) {
-    const el = document.getElementById("mdd-dropout-groups");
-    if (!d || !d.groups || !d.groups.length) { el.innerHTML = '<p class="today-empty">해당 종목 없음</p>'; return; }
-    const total = d.groups.reduce((s, g) => s + g.items.length, 0);
-    document.getElementById("mdd-dropout-sub").textContent =
-        `최근 ${d.days}거래일(${d.start.slice(2).replace(/-/g, ".")}~) 중 MDD -10% 이내였다가 빠진 종목 ${total}개, 섹터별`;
-    el.innerHTML = d.groups.map(g => `
-        <div class="dropout-sector">${g.sector}<span class="dropout-count">${g.items.length}</span></div>
-        <div class="stock-cards">
-            ${g.items.map(r => `
-            <div class="stock-card">
-                <div class="sc-head">
-                    <a class="sc-name ss-link" href="${ssHref(r)}" title="${r.name} · 종목검색">${r.name}</a>
-                    <span class="sc-change" style="color:${tColor(r.change_rate)};">${tFmtPct(r.change_rate)}</span>
-                </div>
-                <div class="sc-meta">
-                    <span>탈락 ${r.drop_date.slice(2).replace(/-/g, ".")} (${r.drop_days}일)</span>
-                    <span style="color:#2F5FA3;">${r.mdd != null ? r.mdd.toFixed(1) + "%" : "-"}</span>
-                </div>
-            </div>`).join("")}
-        </div>
-    `).join("");
+// ── 코스피/코스닥 월별 등락률 - 엑셀형 표 (12/26, MDD -10% 탈락 종목 자리) ──
+function renderIndexMonthly(d) {
+    const el = document.getElementById("index-monthly-wrap");
+    if (!d || !d.rows || !d.rows.length) { el.innerHTML = '<p class="today-empty">데이터 없음</p>'; return; }
+    const last = d.rows[d.rows.length - 1];
+    document.getElementById("index-monthly-sub").textContent =
+        `${d.year}년 · 월말 종가 / 전월말 종가, 1월은 전년 마지막 거래일 대비 · ${last.month}은 ${shortDate(d.asof)} 종가까지`;
+    const cell = v => `<td style="color:${tColor(v)};">${tFmtPct(v)}</td>`;
+    const body = d.rows.map(r => `<tr><td class="xl-month">${r.month}${r === last ? ` <span class="xl-note">(${shortDate(d.asof)}까지)</span>` : ""}</td>${cell(r.kospi)}${cell(r.kosdaq)}</tr>`).join("");
+    el.innerHTML = `<table class="xl-table"><thead><tr><th>월</th><th>코스피</th><th>코스닥</th></tr></thead>
+        <tbody>${body}</tbody><tfoot><tr><td class="xl-month">${d.year}년 누적</td>${cell(d.ytd.kospi)}${cell(d.ytd.kosdaq)}</tr></tfoot></table>`;
 }
 
 // 날짜 문자열("2026-08-13") -> "8/13" 형태로 축약
